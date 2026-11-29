@@ -1,0 +1,52 @@
+# Upstream Master Audit — 2026-11-29
+
+Incremental audit for `6b5d34ec8..upstream/master` (`f3ab08cf8`, 1 commit). The previous audit is `upstream-master-audit-2026-11-28.md`.
+
+## Summary
+
+Zero-port audit. The single new commit turns on cut-only smart trimming for macOS computer-use recordings and removes the unused playback-speed hint that the `StartRecording` agent action carried. Both halves edit a recording stack this fork does not have: the `crates/computer_use` recording, overlay, and post-process modules were deleted at the fork baseline, and the `StartRecording`/`StopRecording` actions that trigger recording in upstream have never been part of the fork's `AIAgentActionType`. Thirteen of the fifteen paths do not exist here. The two that do (`crates/ai/src/agent/action/mod.rs` and the Cursor hook adapter's `tool_input.rs`) are touched only inside the `StartRecording` variant and its match arm. In upstream, recording is triggered by a Warp-server tool call on the old agent protocol and its output is published as a Warp artifact or through the app's built-in computer-use MCP server, so there is no local or ACP boundary the change can be reduced to. No removed product surface was reintroduced; no code changed.
+
+## Commit-by-Commit
+
+### `f3ab08cf8` Enable cut-only smart trimming for macOS computer-use recordings (#17010) — rejected (fork-absent surface)
+
+Fifteen paths (184 insertions, 162 deletions). Per the upstream PR description (APP-6632): macOS recordings now remove inactive gaps through the existing shared action-window cutter, capture stays at 1x so wall-clock action offsets align with video timestamps, and the unused playback-speed hint is removed from the internal capture configuration, the AI action, request conversion, the executor, and hook output while the protobuf field remains accepted but ignored for wire compatibility. Subtitle overlays, pointer animations, and window-scoped capture stay out of scope, and Linux and Windows keep their cut-and-overlay path.
+
+Source change, by path group:
+
+- `crates/computer_use/src/lib.rs` (+23/−32). Module gates for `recording_metadata`, `recording_paths`, `screenshot_utils`, and `thumbnail` move from `#[cfg(any(macos, linux, windows))]` to `#[cfg(not(noop))]`, and `recording_post_process` moves from `#[cfg(any(linux, windows))]` to `#[cfg(not(noop))]`, which is what routes macOS through the cutter. The bodies of `post_process_recording`, `finalized_video_duration`, and `generate_video_thumbnail` switch to `not(noop)` with `cfg(noop)` fallbacks, the `RecordingHandle` fields and its `Drop` impl switch likewise, and `RecordingConfig` loses `playback_speed_multiplier: f32` together with its `4.0` default.
+- `crates/computer_use/src/recording_post_process.rs` (+35/−35). `post_process_recording` gains a `#[cfg(macos)]` branch that returns the cut file without burning overlays; the ASS overlay write, `burn_overlays_into_cut`, and `subtitles_filter_context` stay `#[cfg(any(linux, windows))]`.
+- `crates/computer_use/src/mac/recording.rs` (+4/−15). `new_ffmpeg_capture_command` drops the `-vf setpts` playback-speed filter from the avfoundation capture command.
+- `crates/computer_use/src/overlay.rs` (+6/−6). `KeepSegment`, `frame_duration`, `group_source_interval`, `build_keep_segments`, and the segment-margin constants move from `#[cfg(any(linux, windows, test))]` to `#[cfg(any(not(noop), test))]`.
+- Tests. `recording_tests.rs` (+98) adds the macOS `trims_idle_gaps_without_overlays_or_speedup` fixture test; `mac/recording_tests.rs` (+9/−39) replaces the two setpts tests with `captures_at_real_time` and adds a `-fs` output-option assertion; `recording_post_process_tests.rs` (+6/−1), `recording_prepare_tests.rs` (+1/−1), `linux/recording_tests.rs` (+1/−4), and `windows/recording_tests.rs` (−2) follow the gate and field changes. `linux/recording.rs` (−5) is a comment removal.
+- `crates/ai/src/agent/action/mod.rs` (+1/−4), `convert.rs` (−4), `app/src/ai/blocklist/action_model/execute/start_recording.rs` (−8), and `crates/ai/src/hooks/adapters/cursor/encode/tool_input.rs` (−6). `AIAgentActionType::StartRecording` loses its `playback_speed_multiplier: Option<u32>` field; the server tool-call conversion stops producing it, `StartRecordingExecutor` stops destructuring and forwarding it, and the Cursor hook `tool_input` field map stops emitting it.
+
+Runtime owner. `StartRecording` is produced only by `crates/ai/src/agent/action/convert.rs`, which converts the Warp server's `api::message::tool_call::StartRecording` message; the variant's own documentation calls the capture configuration server-owned, and the removed `RecordingConfig` default documents that the server overrides the speed through the `StartRecording` tool call. `StartRecordingExecutor` then builds the `RecordingConfig` and starts the recorder. Upstream consumers are the old Warp Agent conversation loop (`app/src/ai/agent/conversation.rs`), the removed `agent_sdk` driver (`driver/output.rs`), AgentView block, persistence, handoff, and document-presentation code, and the hook adapters. The finished recording is uploaded by `recording_finalize.rs` through the removed `agent_sdk` `FileArtifactUploader` (thumbnail keyed by `video_artifact_uid`, associated through a `ServerConversationToken`), or published by `crates/computer_use_mcp`, the app's built-in computer-use MCP server, which carries its own `SessionCommand::StartRecording` trigger.
+
+Fork anchors. `crates/computer_use` in the fork is the trimmed actor/screenshot crate: `Cargo.toml` declares only the `test-util` feature (there is no `noop` cargo feature), and `lib.rs` declares only `imp` (the `mac/` module), `noop`, and an unconditional `screenshot_utils`. The baseline tree `19659d12` already lacks every recording, overlay, thumbnail, metadata, and path module this commit edits. Zero hits across `app/` and `crates/` for `StartRecording` outside documentation, `StopRecording`, `playback_speed_multiplier`, `RecordingConfig`, `RecordingHandle`, `Recorder`, `RecordingError`, `RecordingOutput`, `ActionLogEntry`, `RecordingActionLog`, `post_process_recording`, `finalized_video_duration`, `generate_video_thumbnail`, `KeepSegment`, `build_keep_segments`, `cut_to_segments`, `burn_overlays_into_cut`, `subtitles_filter_context`, and `recording_prepare`. The fork's `AIAgentActionType` has 18 variants and ends at `UseComputer`, `InsertCodeReviewComments`, `RequestComputerUse`, `TransferShellCommandControlToUser`, and `AskUserQuestion`; `tool_input.rs` matches exactly those, so neither fork-present file has the variant or the arm the hunks edit. The retained crate serves the fork's `UseComputer` and `RequestComputerUse` executors and the `use_computer` binary (`create_actor`, `Options`, `ActionResult`, `Screenshot`, `Platform`), none of which this commit touches.
+
+Not reducible to a retained local or ACP path. The commit changes the behavior of a recorder and post-processor the fork does not compile and removes a field from a server-owned action the fork does not carry. Porting it would first require porting the recording stack itself, whose trigger (the Warp-server tool call on the old agent protocol) and sinks (Warp artifact upload, the built-in computer-use MCP server) are removed surfaces, and for which upstream has no ACP host-capability source to adapt. This matches the standing classification of the earlier audits (2026-07-24, 2026-08-03, 2026-08-05, 2026-08-20, 2026-09-11, 2026-09-18, 2026-11-18): the fork has no computer-use recording surface.
+
+Intentionally omitted: all fifteen paths, for the reasons above.
+
+Cross-cutting engineering review: no manifest, lockfile, toolchain, formatter or lint configuration, build-script, CI, or workspace-metadata path is touched; all fifteen paths are Rust source under `app/src/ai/`, `crates/ai/`, and `crates/computer_use/`. The `any(macos, linux, windows)` → `not(noop)` gate rewrites live inside the absent recording stack and are not a workspace-wide platform-gate migration: the only module the file shares with the fork, `screenshot_utils`, is already unconditional here, and the fork's crate has no `noop` feature to gate on.
+
+## Restored-Surface Scans
+
+The three skill scans were run with the literal `rg` commands against the unchanged tree: scan 1 returns 234 hits, scan 2 returns 7, scan 3 returns 16 — identical to the 2026-11-26 through 2026-11-28 documented baselines. The scan 2 hits are the agent-hooks Cursor adapter's `mcp_server_id` protocol field and the `mcp_server_denylisted` permission bit; the scan 3 hits are the retained SSH `ForwardX11=no` option, `#[cfg(windows)]` test shims, and a ConPTY comment in the zsh bootstrap. `git diff --stat main HEAD -- app crates script Cargo.toml` is empty (both resolve to `b0a3eb036`) and the working tree has no changes under those paths, so no scanned file differs from `v2026.11.28`. The only changed files are under `docs/agents-wiki/`, outside the scan pathspec.
+
+## Verification
+
+No code changed, so the tree is identical to `v2026.11.28`. It was post-`cargo clean`, so the suite compiled from scratch. All commands ran with `SDKROOT` pointed at the full Xcode SDK and `CARGO_PROFILE_DEV_DEBUG=0`, and the compile commands with `--locked` (as `.github/workflows/ci.yml` does):
+
+- `cargo fmt -- --check` — passed repo-wide (5s).
+- `cargo check -p warp --all-targets --locked --message-format short` — passed (63s; zero errors, pre-existing dead-code and unused-variable warnings only).
+- `cargo nextest run -p warp -E 'test(slash_command) | test(acp) | test(terminal_suggestions)'` — 157 passed, 3075 skipped (86s).
+- `cargo check --workspace --all-targets --locked --message-format short` — passed (53s, zero errors).
+- `cargo build -p warp --all-targets --locked --message-format short` — passed (4s on top of the test-binary build, zero errors; `target/debug/warply` linked as an arm64 Mach-O). `cargo clean` runs after the push.
+
+No errors surfaced, so nothing needed fixing. The warnings are the same pre-existing set as the 2026-11-28 run (the tree and the pinned 1.94.0 toolchain are unchanged, and the package and workspace checks report the same warning sites): unused slash-command handler bindings and dead-code sites in `warp`, the 8 `unsafe_op_in_unsafe_fn` warnings in `warpui`, and one each in `remote_server` and `ai`.
+
+## Tag
+
+`v2026.11.29` on `main` (zero-port audit; full branch shape — `merge/upstream-2026-11-29` merged `--no-ff`).
