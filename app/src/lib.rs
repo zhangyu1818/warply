@@ -1464,6 +1464,8 @@ pub fn enabled_features() -> HashSet<FeatureFlag> {
         FeatureFlag::MarkdownMermaid,
         #[cfg(feature = "editable_markdown_mermaid")]
         FeatureFlag::EditableMarkdownMermaid,
+        #[cfg(feature = "lightbox_zoom")]
+        FeatureFlag::LightboxZoom,
         #[cfg(feature = "code_find_replace")]
         FeatureFlag::CodeFindReplace,
         #[cfg(feature = "command_palette_file_search")]
