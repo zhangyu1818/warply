@@ -8,6 +8,7 @@ use crate::ai::blocklist::{BlocklistAIHistoryEvent, ResponseStreamId};
 use crate::ai::llms::LLMId;
 use crate::features::FeatureFlag;
 use chrono::Local;
+use futures::channel::oneshot;
 use settings::Setting as _;
 use std::cell::RefCell;
 use std::collections::HashSet;
@@ -15,6 +16,7 @@ use std::pin::pin;
 use std::rc::Rc;
 use warp_terminal::model::escape_sequences::{BRACKETED_PASTE_END, BRACKETED_PASTE_START};
 use warpui::App;
+use warpui::r#async::FutureExt as _;
 use warpui::{Presenter, WindowInvalidation, notification::UserNotification};
 
 use crate::ai::blocklist::agent_view::toolbar_item::AgentToolbarItemKind;
@@ -4800,13 +4802,9 @@ fn drag_drop_image_in_cli_agent_long_running_command_pastes_via_clipboard() {
     App::test((), |mut app| async move {
         initialize_app_for_terminal_view(&mut app);
 
-        // The new path actually reads the file off disk, so we need a real
-        // file. Bytes don't have to be a valid PNG.
-        let mut image_path = std::env::temp_dir();
-        image_path.push(format!(
-            "warp-test-cli-agent-drop-{}.png",
-            std::process::id()
-        ));
+        // The in-memory clipboard accepts image bytes without decoding them.
+        let image_dir = tempfile::tempdir().expect("create image directory");
+        let image_path = image_dir.path().join("image.png");
         std::fs::write(&image_path, b"fake-png-bytes").expect("write tmp image");
         let image_path_str = image_path.to_string_lossy().into_owned();
 
@@ -4814,10 +4812,15 @@ fn drag_drop_image_in_cli_agent_long_running_command_pastes_via_clipboard() {
 
         let pty_writes: Rc<RefCell<Vec<Vec<u8>>>> = Rc::new(RefCell::new(Vec::new()));
         let writes = pty_writes.clone();
+        let (paste_tx, paste_rx) = oneshot::channel();
+        let mut paste_tx = Some(paste_tx);
         app.update(|ctx| {
             ctx.subscribe_to_view(&terminal, move |_, event, _| {
                 if let Event::WriteBytesToPty { bytes } = event {
                     writes.borrow_mut().push(bytes.to_vec());
+                    if let Some(paste_tx) = paste_tx.take() {
+                        let _ = paste_tx.send(());
+                    }
                 }
             });
         });
@@ -4857,15 +4860,18 @@ fn drag_drop_image_in_cli_agent_long_running_command_pastes_via_clipboard() {
             view.drag_and_drop_files(&[image_path_str], ctx);
         });
 
-        let expected_paste_bytes: Vec<u8> = vec![0x16];
-        assert_eventually!(
-            pty_writes.borrow().len() == 1 && pty_writes.borrow()[0] == expected_paste_bytes,
-            "expected single paste-keystroke PTY write {:?}; got {:?}",
-            expected_paste_bytes,
+        let paste_result = paste_rx.with_timeout(Duration::from_secs(5)).await;
+        assert!(
+            matches!(paste_result, Ok(Ok(()))),
+            "paste notification failed: {paste_result:?}; image: {image_path:?}; PTY writes: {:?}",
             pty_writes.borrow()
         );
-
-        std::fs::remove_file(&image_path).ok();
+        let expected_paste_bytes: Vec<u8> = vec![0x16];
+        assert_eq!(
+            *pty_writes.borrow(),
+            vec![expected_paste_bytes],
+            "expected a single paste-keystroke PTY write"
+        );
     })
 }
 
@@ -5879,25 +5885,34 @@ fn cmd_enter_from_active_non_empty_agent_view_requires_confirmation() {
 
         let keystroke = warpui::keymap::Keystroke::parse("cmd-enter").expect("valid keystroke");
 
-        let handled = app
-            .dispatch_keystroke(window_id, &[terminal.id()], &keystroke, false)
-            .expect("dispatch should succeed");
-        assert!(handled, "new conversation keybinding should be handled");
+        // Flush notifications only after both presses so rendering cannot consume the confirmation window.
+        app.update(|ctx| {
+            let handled = ctx
+                .dispatch_keystroke(window_id, &[terminal.id()], &keystroke, false)
+                .expect("dispatch should succeed");
+            assert!(
+                handled,
+                "new conversation keybinding should be handled from terminal context"
+            );
 
-        terminal.read(&app, |view, ctx| {
+            let view = terminal.as_ref(ctx);
             assert_eq!(
                 view.agent_view_controller()
                     .as_ref(ctx)
                     .agent_view_state()
                     .active_conversation_id(),
-                Some(original_conversation_id)
+                Some(original_conversation_id),
+                "first keybinding press should keep the current conversation active"
+            );
+
+            let handled = ctx
+                .dispatch_keystroke(window_id, &[terminal.id()], &keystroke, false)
+                .expect("dispatch should succeed");
+            assert!(
+                handled,
+                "new conversation keybinding should be handled from terminal context"
             );
         });
-
-        let handled = app
-            .dispatch_keystroke(window_id, &[terminal.id()], &keystroke, false)
-            .expect("dispatch should succeed");
-        assert!(handled, "new conversation keybinding should be handled");
 
         terminal.read(&app, |view, ctx| {
             let new_conversation_id = view
