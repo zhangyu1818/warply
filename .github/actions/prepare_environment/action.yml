@@ -1,8 +1,6 @@
 name: Prepare Environment
 description: Prepare the macOS build environment.
 inputs:
-  ref:
-    description: If set, the ref to checkout.
   install_test_deps:
     description: If true, dependencies needed for running tests will be installed.
   install_release_deps:
