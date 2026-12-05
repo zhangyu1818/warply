@@ -338,6 +338,7 @@ default = [
     "inline_menu_headers",
     "markdown_tables",
     "markdown_mermaid",
+    "lightbox_zoom",
     "configurable_toolbar",
     "vertical_tabs",
     "tab_configs",
@@ -397,6 +398,7 @@ local_fs = [
 ]
 markdown_tables = []
 markdown_mermaid = []
+lightbox_zoom = []
 # Fix for cursor reflow bug during window resize, from Alacritty resizing logic.
 resize_fix = []
 pluggable_notifications = []
