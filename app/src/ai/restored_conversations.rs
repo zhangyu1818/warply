@@ -3,12 +3,10 @@
 use std::collections::HashMap;
 use warpui::{Entity, SingletonEntity};
 
-use crate::{
-    ai::{
-        agent::conversation::{AIConversation, AIConversationId},
-        blocklist::history_model::convert_persisted_conversation_to_ai_conversation_with_metadata,
-    },
-    persistence::model::AgentConversation,
+use {
+    crate::ai::agent::conversation::AIConversation,
+    crate::ai::blocklist::history_model::convert_persisted_conversation_to_ai_conversation_with_metadata,
+    ai_types::AIConversationId, persistence::model::AgentConversation,
 };
 
 /// Singleton model that holds restored agent conversations on app startup.

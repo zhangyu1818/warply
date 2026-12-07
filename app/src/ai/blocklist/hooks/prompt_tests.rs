@@ -10,11 +10,13 @@ use ai::hooks::{
 use warpui::{App, SingletonEntity};
 
 use super::*;
-use crate::ai::agent::{
-    AIAgentAttachment, AIAgentContext, AIAgentInput, AnyFileContent, FileContext, ImageContext,
-};
 use crate::ai::blocklist::hooks::test_utils::{
     HookTestApp, hook_test_app, let_background_work_settle, settle,
+};
+use {
+    crate::ai::agent::AIAgentAttachment, crate::ai::agent::AIAgentContext,
+    crate::ai::agent::AIAgentInput, crate::ai::agent::ImageContext,
+    ai::agent::action_result::AnyFileContent, ai::agent::action_result::FileContext,
 };
 
 fn prompt_binding() -> DeclaredBinding {

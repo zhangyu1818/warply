@@ -24,11 +24,11 @@ use warpui::{
     ui_components::components::{Coords, UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    appearance::Appearance,
-    menu::MenuVariant,
-    ui_components::{buttons::icon_button, icons::Icon},
-    view_components::{CompactDropdown, CompactDropdownEvent, CompactDropdownItem},
+use {
+    crate::menu::MenuVariant, crate::ui_components::buttons::icon_button,
+    crate::view_components::CompactDropdown, crate::view_components::CompactDropdownEvent,
+    crate::view_components::CompactDropdownItem, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons::Icon,
 };
 
 use super::{

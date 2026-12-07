@@ -18,9 +18,9 @@ use warpui::{
     },
 };
 
-use crate::{
-    appearance::Appearance,
-    menu::{Event as MenuEvent, Menu, MenuItem, MenuItemFields, MenuVariant},
+use {
+    crate::menu::Event as MenuEvent, crate::menu::Menu, crate::menu::MenuItem,
+    crate::menu::MenuItemFields, crate::menu::MenuVariant, warp_core::ui::appearance::Appearance,
 };
 
 pub const TOP_MENU_BAR_HEIGHT: f32 = 30.;

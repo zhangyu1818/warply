@@ -1,7 +1,7 @@
 use super::styles::{HEADER_BORDER, HEADER_ROW_HEIGHT};
 use settings::Setting as _;
 use std::collections::HashMap;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::{
     AppContext, Entity, ModelContext, ModelHandle, SingletonEntity, WindowId,
     units::{IntoPixels, Pixels},
@@ -18,14 +18,12 @@ use crate::terminal::input::{
     message_bar::common::standard_message_bar_height,
 };
 
-use crate::{
-    ai::blocklist::agent_view::AgentViewController,
-    appearance::Appearance,
-    settings::InputModeSettings,
-    terminal::{
-        SizeInfo, block_list_viewport::InputMode, element_size_at_last_frame,
-        input::suggestions_mode_model::InputSuggestionsModeModel,
-    },
+use {
+    crate::ai::blocklist::agent_view::AgentViewController, crate::settings::InputModeSettings,
+    crate::terminal::SizeInfo, crate::terminal::block_list_viewport::InputMode,
+    crate::terminal::element_size_at_last_frame,
+    crate::terminal::input::suggestions_mode_model::InputSuggestionsModeModel,
+    warp_core::ui::appearance::Appearance,
 };
 
 const DEFAULT_VISIBLE_RESULT_COUNT: f32 = 9.;

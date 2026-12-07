@@ -1,4 +1,5 @@
 use itertools::{Either, Itertools};
+use warp_core::ui::theme::color::internal_colors;
 use warp_editor::editor::NavigationKey;
 use warpui::FocusContext;
 use warpui::elements::ConstrainedBox;
@@ -16,21 +17,18 @@ use warpui::{
 };
 
 use crate::editor::AutosuggestionType;
-use crate::search::QueryFilter;
+use crate::search::data_source::QueryFilter;
 use crate::search::data_source::{Query, QueryResult};
 use crate::search::mixer::SearchMixer;
 use crate::search::result_renderer::QueryResultIndex;
 use crate::search::result_renderer::QueryResultRenderer;
 
-use crate::ui_components::blended_colors;
-use crate::ui_components::icons::Icon;
-use crate::{
-    appearance::Appearance,
-    editor::{
-        AutosuggestionLocation, EditorView, Event as EditorEvent,
-        PlainTextEditorViewAction as EditorAction, PropagateAndNoOpNavigationKeys,
-        SingleLineEditorOptions,
-    },
+use warp_core::ui::icons::Icon;
+use {
+    crate::editor::AutosuggestionLocation, crate::editor::EditorView,
+    crate::editor::Event as EditorEvent, crate::editor::PlainTextEditorViewAction as EditorAction,
+    crate::editor::PropagateAndNoOpNavigationKeys, crate::editor::SingleLineEditorOptions,
+    warp_core::ui::appearance::Appearance,
 };
 
 use super::mixer::SearchMixerEvent;
@@ -915,7 +913,7 @@ impl<T: Action + Clone> View for SearchBar<T> {
             let magnifying_glass = Container::new(
                 ConstrainedBox::new(
                     Icon::Search
-                        .to_warpui_icon(blended_colors::text_sub(theme, theme.surface_2()).into())
+                        .to_warpui_icon(internal_colors::text_sub(theme, theme.surface_2()).into())
                         .finish(),
                 )
                 .with_height(size)

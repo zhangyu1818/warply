@@ -2,11 +2,10 @@ use hashbrown::HashMap;
 use indexmap::IndexMap;
 use warp_util::hashed::Hashed;
 
-use super::{
-    AIAgentExchange, AIAgentExchangeId, AIAgentOutputMessageType,
-    task::{Task, TaskId},
+use {
+    super::AIAgentExchange, super::AIAgentExchangeId, super::AIAgentOutputMessageType,
+    super::task::Task, ai_types::TaskId,
 };
-
 #[derive(Debug, Clone)]
 struct ExchangeRef {
     task_id: TaskId,
@@ -310,7 +309,7 @@ impl TaskStore {
 
 #[cfg(test)]
 mod testing {
-    use crate::ai::agent::task::TaskId;
+    use ai_types::TaskId;
 
     use super::TaskStore;
 

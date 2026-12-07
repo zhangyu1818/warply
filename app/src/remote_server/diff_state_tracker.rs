@@ -19,8 +19,8 @@ use crate::code_review::diff_state::{
     GitDiffWithBaseContent, LocalDiffStateModel,
 };
 
-use super::protocol::RequestId;
 use super::server_model::ConnectionId;
+use ::remote_server::protocol::RequestId;
 
 // ── Key type ────────────────────────────────────────────────────────
 

@@ -8,15 +8,13 @@ use itertools::Itertools;
 use warpui::{Entity, EntityId, ModelContext, SingletonEntity as _, ViewHandle};
 
 use crate::BlocklistAIHistoryModel;
-use crate::ai::{
-    agent::{
-        AIAgentAction, AIAgentActionId, AIAgentActionResultType, AIAgentActionType,
-        RequestFileEditsResult, UpdatedFileContext,
-    },
-    blocklist::{
-        BlocklistAIPermissions,
-        inline_action::code_diff_view::{CodeDiffView, CodeDiffViewEvent},
-    },
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::blocklist::BlocklistAIPermissions,
+    crate::ai::blocklist::inline_action::code_diff_view::CodeDiffView,
+    crate::ai::blocklist::inline_action::code_diff_view::CodeDiffViewEvent,
+    ai::agent::action::AIAgentActionType, ai::agent::action_result::AIAgentActionResultType,
+    ai::agent::action_result::RequestFileEditsResult, ai::agent::action_result::UpdatedFileContext,
+    ai_types::AIAgentActionId,
 };
 
 use super::{ActionExecution, AnyActionExecution, ExecuteActionInput};
@@ -165,11 +163,12 @@ impl RequestFileEditsExecutor {
                             let line_count = content.lines().count();
                             UpdatedFileContext {
                                 was_edited_by_user: *was_edited,
-                                file_context: crate::ai::agent::FileContext {
+                                file_context: ai::agent::action_result::FileContext {
                                     file_name: file_location.name.clone(),
-                                    content: crate::ai::agent::AnyFileContent::StringContent(
-                                        content,
-                                    ),
+                                    content:
+                                        ai::agent::action_result::AnyFileContent::StringContent(
+                                            content,
+                                        ),
                                     line_range: None,
                                     last_modified: None,
                                     line_count,

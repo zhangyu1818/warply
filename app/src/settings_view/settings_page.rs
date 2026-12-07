@@ -1,4 +1,3 @@
-use crate::ui_components::blended_colors;
 use core::fmt::{self, Display};
 use itertools::Itertools as _;
 use pathfinder_color::ColorU;
@@ -12,12 +11,6 @@ use super::{
     features_page::FeaturesPageView,
     keybindings::KeybindingsView,
     warpify_page::WarpifyPageView,
-};
-use crate::{
-    appearance::Appearance,
-    themes::theme::Fill,
-    ui_components::icons::Icon,
-    view_components::{Dropdown, SubmittableTextInput},
 };
 use pathfinder_geometry::vector::vec2f;
 use settings::Setting;
@@ -39,6 +32,10 @@ use warpui::{
         button::{Button, ButtonVariant},
         components::{Coords, UiComponent, UiComponentStyles},
     },
+};
+use {
+    crate::view_components::Dropdown, crate::view_components::SubmittableTextInput,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons::Icon, warp_core::ui::theme::Fill,
 };
 
 pub const TOGGLE_BUTTON_RIGHT_PADDING: f32 = 5.;
@@ -582,7 +579,7 @@ pub fn build_toggle_element(
             .ui_builder()
             .paragraph(description_text)
             .with_style(UiComponentStyles {
-                font_color: Some(blended_colors::text_sub(
+                font_color: Some(internal_colors::text_sub(
                     appearance.theme(),
                     appearance.theme().surface_1(),
                 )),

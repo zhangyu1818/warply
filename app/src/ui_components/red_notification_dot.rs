@@ -7,7 +7,6 @@ use warpui::{
     },
     ui_components::components::UiComponentStyles,
 };
-
 pub struct RedNotificationDot {}
 
 impl RedNotificationDot {

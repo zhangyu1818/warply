@@ -1,16 +1,16 @@
 use crate::ai::active_agent_views_model::ActiveAgentViewsModel;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::agent_conversations_model::AgentConversationEntry;
 use crate::ai::conversation_status_ui::{STATUS_ELEMENT_PADDING, render_status_element};
-use crate::appearance::Appearance;
 use crate::menu::Menu;
-use crate::ui_components::icons::Icon;
 use crate::ui_components::menu_button::{MenuDirection, icon_button_with_context_menu};
 use crate::util::time_format::format_approx_duration_from_now_utc;
 use crate::util::truncation::truncate_from_end;
 use crate::workspace::view::conversation_list::view::ConversationListViewAction;
+use ai_types::AIConversationId;
 use pathfinder_geometry::vector::vec2f;
+use warp_core::ui::appearance::Appearance;
 use warp_core::ui::color::coloru_with_opacity;
+use warp_core::ui::icons::Icon;
 use warp_core::ui::theme::color::internal_colors;
 use warp_util::path::user_friendly_path;
 use warpui::elements::{

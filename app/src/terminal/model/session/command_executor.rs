@@ -19,8 +19,9 @@ use async_trait::async_trait;
 use warp_completer::completer::CommandOutput;
 use warpui::ModelContext;
 
-use crate::terminal::{
-    event::ExecutedExecutorCommandEvent, model::session::Sessions, shell::Shell,
+use {
+    crate::terminal::event::ExecutedExecutorCommandEvent,
+    crate::terminal::model::session::Sessions, warp_terminal::shell::Shell,
 };
 
 use super::SessionInfo;
@@ -95,11 +96,10 @@ fn new_command_executor_for_local_tty_session(
     use tmux_executor::TmuxCommandExecutor;
     use warpui::SingletonEntity as _;
 
-    use crate::{
-        features::FeatureFlag,
-        remote_server::manager::RemoteServerManager,
-        settings::DebugSettings,
-        terminal::model::session::{BootstrapSessionType, ShellLaunchData},
+    use {
+        crate::settings::DebugSettings, crate::terminal::model::session::BootstrapSessionType,
+        remote_server::manager::RemoteServerManager, warp_features::FeatureFlag,
+        warp_terminal::shell::ShellLaunchData,
     };
 
     use super::IsLegacySSHSession;
@@ -271,7 +271,7 @@ fn new_command_executor_for_local_tty_session(
 
 #[cfg(test)]
 pub mod testing {
-    use crate::terminal::shell::ShellType;
+    use warp_terminal::shell::ShellType;
 
     use anyhow::anyhow;
     use command::r#async::Command;

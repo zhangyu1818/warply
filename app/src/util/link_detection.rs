@@ -7,18 +7,19 @@ use warpui::elements::PartialClickableElement;
 use warpui::platform::Cursor;
 
 use crate::ai::acp::acp_tool_call_content_sections;
-use crate::ai::agent::{
-    AIAgentActionType, AIAgentOutput, AIAgentOutputMessageType, AIAgentTextSection,
-    ReadFilesRequest, SummarizationType,
-};
 use crate::ai::blocklist::block::TextLocation;
 use crate::ai::blocklist::block::view_impl::output::LinkActionConstructors;
-use crate::terminal::ShellLaunchData;
 use crate::terminal::links::should_directly_open_link;
 use crate::terminal::model::grid::grid_handler::{is_file_link_separator, is_url_link_separator};
+use warp_terminal::shell::ShellLaunchData;
 use warpui::Action;
 use warpui::elements::MouseStateHandle;
 use warpui::text::char_slice;
+use {
+    crate::ai::agent::AIAgentOutput, crate::ai::agent::AIAgentOutputMessageType,
+    crate::ai::agent::AIAgentTextSection, crate::ai::agent::SummarizationType,
+    ai::agent::action::AIAgentActionType, ai::agent::action::ReadFilesRequest,
+};
 
 cfg_if::cfg_if! {
     if #[cfg(feature = "local_fs")] {
@@ -336,7 +337,7 @@ fn compute_valid_file_path(
     working_directory: &Path,
     expanded_path: &str,
     files_and_folders_in_working_directory: &HashSet<PathBuf>,
-    shell_launch_data: Option<&crate::terminal::ShellLaunchData>,
+    shell_launch_data: Option<&warp_terminal::shell::ShellLaunchData>,
 ) -> Option<DetectedLinkType> {
     use crate::util::file::{ShellPathType, absolute_path_if_valid};
     // Scan for line and column number in the current word (left + right).

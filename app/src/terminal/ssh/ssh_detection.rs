@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use warp_core::settings::Setting;
+use settings::Setting;
 use warp_util::path::ShellFamily;
 
 use crate::terminal::warpify::settings::WarpifySettings;

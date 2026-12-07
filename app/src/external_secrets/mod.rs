@@ -10,7 +10,7 @@ use warp_util::path::ShellFamily;
 #[cfg(feature = "local_tty")]
 use crate::terminal::local_shell::execute_command;
 
-use crate::{terminal::shell::ShellType, ui_components::icons::Icon};
+use {warp_core::ui::icons::Icon, warp_terminal::shell::ShellType};
 
 lazy_static! {
     // Used as a delimeter to separate metadata (such as names and references)
@@ -207,14 +207,14 @@ impl SecretManager {
     ) -> ErrorMessageAndCommand {
         match error_type {
             SecretErrorType::NotInstalled => {
-                let message = format!("{} CLI is not installed", &self);
+                let message = format!("{} CLI is not installed", self);
 
                 let (link, link_message) = (
                     match self {
                         SecretManager::OnePassword => Some(ONEPASSWORD_DOCS_LINK.to_owned()),
                         SecretManager::LastPass => Some(LASTPASS_DOCS_LINK.to_owned()),
                     },
-                    Some(format!("View {} CLI installation documentation", &self)),
+                    Some(format!("View {} CLI installation documentation", self)),
                 );
 
                 ErrorMessageAndCommand {
@@ -234,7 +234,7 @@ impl SecretManager {
                 ErrorMessageAndCommand {
                     message: format!(
                         "{} didn't return secrets (likely not configured or authenticated)",
-                        &self
+                        self
                     ),
                     link,
                     link_message,

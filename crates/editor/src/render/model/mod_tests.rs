@@ -19,22 +19,20 @@ use super::{
     table_offset_map,
     test_utils::{layout_paragraph, layout_paragraphs},
 };
-use crate::{
-    content::{
-        edit::ParsedUrl,
-        text::{
-            BufferBlockStyle, CodeBlockType, FormattedTable, FormattedTextFragment,
-            table_cell_offset_maps,
-        },
-    },
-    render::model::{
-        Height, LayoutSummary, LineCount, RenderedSelection, SoftWrapPoint, TEXT_SPACING,
-        test_utils::{TEST_STYLES, laid_out_paragraph, mock_paragraph},
-    },
-};
 use markdown_parser::{FormattedTextStyles, Hyperlink};
 use string_offset::CharOffset;
 use warpui::elements::ListIndentLevel;
+use {
+    crate::content::edit::ParsedUrl, crate::content::text::BufferBlockStyle,
+    crate::content::text::CodeBlockType, crate::content::text::table_cell_offset_maps,
+    crate::render::model::Height, crate::render::model::LayoutSummary,
+    crate::render::model::LineCount, crate::render::model::RenderedSelection,
+    crate::render::model::SoftWrapPoint, crate::render::model::TEXT_SPACING,
+    crate::render::model::test_utils::TEST_STYLES,
+    crate::render::model::test_utils::laid_out_paragraph,
+    crate::render::model::test_utils::mock_paragraph, markdown_parser::FormattedTable,
+    markdown_parser::FormattedTextFragment,
+};
 
 #[test]
 fn test_height() {

@@ -8,7 +8,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use futures::future::{self, BoxFuture, FutureExt as _};
-use warp_core::HostId;
+use warp_util::host_id::HostId;
 use warpui::ModelContext;
 
 use crate::RepoMetadataError;

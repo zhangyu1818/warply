@@ -1,6 +1,6 @@
-use crate::terminal::model::cell::Cell;
 use crate::terminal::model::grid::row::Row;
 use crate::terminal::model::grid::storage::Storage;
+use warp_terminal::model::grid::cell::Cell;
 
 // Use a large value for `MAX_CACHE_SIZE` for testing.
 const MAX_CACHE_SIZE: usize = 1_000;

@@ -11,10 +11,9 @@ use url::Url;
 use warp_util::path::LineAndColumnArg;
 use warpui::{App, ModelHandle, WindowId};
 
-use crate::{
-    notebooks::link::LinkEvent,
-    terminal::{model::session::Session, shell::ShellType},
-    workspace::ActiveSession,
+use {
+    crate::notebooks::link::LinkEvent, crate::terminal::model::session::Session,
+    crate::workspace::ActiveSession, warp_terminal::shell::ShellType,
 };
 
 use super::{LinkTarget, NotebookLinks, ResolveError, SessionSource};
@@ -49,7 +48,7 @@ fn local_file_location(path: impl Into<PathBuf>, line: usize, column: Option<usi
 lazy_static! {
     // ActiveSession holds a weak reference to the session, so we need this strong one to keep it
     // alive.
-    static ref TEST_SESSION: Arc<Session> = Arc::new(Session::test().with_shell_launch_data(crate::terminal::ShellLaunchData::Executable { executable_path: PathBuf::from("/bin/bash"), shell_type: ShellType::Bash }));
+    static ref TEST_SESSION: Arc<Session> = Arc::new(Session::test().with_shell_launch_data(warp_terminal::shell::ShellLaunchData::Executable { executable_path: PathBuf::from("/bin/bash"), shell_type: ShellType::Bash }));
 }
 
 /// Initialize the app and link resolver. For test purposes, we only care about the base

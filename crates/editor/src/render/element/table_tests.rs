@@ -9,19 +9,19 @@ use warpui::{
     units::{IntoPixels, Pixels},
 };
 
-use crate::{
-    content::text::{FormattedTable, table_cell_offset_maps},
-    render::{
-        element::table::{
-            model_table_layout_report, row_geometry_from_layout_report,
-            table_cursor_relative_offset, table_horizontal_scroll_delta, table_scroll_data,
-            table_scrollbar, table_selection_relative_range,
-        },
-        model::{
-            BlockSpacing, CellLayout, LaidOutTable, RenderedSelection, TableBlockConfig,
-            TableStyle, table_offset_map::TableOffsetMap,
-        },
-    },
+use {
+    crate::content::text::table_cell_offset_maps,
+    crate::render::element::table::model_table_layout_report,
+    crate::render::element::table::row_geometry_from_layout_report,
+    crate::render::element::table::table_cursor_relative_offset,
+    crate::render::element::table::table_horizontal_scroll_delta,
+    crate::render::element::table::table_scroll_data,
+    crate::render::element::table::table_scrollbar,
+    crate::render::element::table::table_selection_relative_range,
+    crate::render::model::BlockSpacing, crate::render::model::CellLayout,
+    crate::render::model::LaidOutTable, crate::render::model::RenderedSelection,
+    crate::render::model::TableBlockConfig, crate::render::model::TableStyle,
+    crate::render::model::table_offset_map::TableOffsetMap, markdown_parser::FormattedTable,
 };
 
 fn test_laid_out_table() -> LaidOutTable {

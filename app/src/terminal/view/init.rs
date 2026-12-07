@@ -14,22 +14,18 @@ use crate::terminal::view::LONG_RUNNING_AGENT_REQUESTED_COMMAND_CONTEXT_KEY;
 use crate::terminal::view::passive_suggestions::PromptSuggestionResolution;
 use crate::util::bindings;
 use crate::util::bindings::{cmd_or_ctrl_shift, is_binding_pty_compliant};
-use crate::{
-    channel::{Channel, ChannelState},
-    features::FeatureFlag,
-    terminal::TerminalView,
-    terminal::model::{
-        escape_sequences::{self, EscCodes},
-        selection::SelectionDirection,
-    },
-    util::bindings::CustomAction,
-};
 use warpui::keymap::{BindingDescription, PerPlatformKeystroke};
 use warpui::platform::OperatingSystem;
 use warpui::{
     AppContext,
     keymap::{EditableBinding, FixedBinding},
     units::IntoLines,
+};
+use {
+    crate::terminal::TerminalView, crate::terminal::model::selection::SelectionDirection,
+    crate::util::bindings::CustomAction, warp_core::channel::Channel,
+    warp_core::channel::ChannelState, warp_features::FeatureFlag,
+    warp_terminal::model::escape_sequences, warp_terminal::model::escape_sequences::EscCodes,
 };
 
 pub const TOGGLE_BLOCK_FILTER_KEYBINDING: &str =

@@ -146,19 +146,19 @@ use warpui::{
 
 use crate::code::footer::{CodeFooterView, CodeFooterViewEvent};
 use crate::settings::{AISettings, CodeSettings};
-use crate::ui_components::{
-    blended_colors::{neutral_2, neutral_3},
-    icons::Icon,
-};
 use crate::view_components::action_button::TooltipAlignment;
+use warp_core::ui::{
+    icons::Icon, theme::color::internal_colors::neutral_2, theme::color::internal_colors::neutral_3,
+};
 #[cfg(feature = "local_fs")]
-use crate::{
-    appearance::Appearance,
-    code::editor::{add_color, remove_color},
-    code_review::diff_selector::{DiffSelector, DiffSelectorEvent, DiffTarget},
-    editor::InteractionState,
-    pane_group::pane::{BackingView, PaneEvent, view},
-    themes::theme::WarpTheme,
+use {
+    crate::code::editor::add_color, crate::code::editor::remove_color,
+    crate::code_review::diff_selector::DiffSelector,
+    crate::code_review::diff_selector::DiffSelectorEvent,
+    crate::code_review::diff_selector::DiffTarget, crate::editor::InteractionState,
+    crate::pane_group::pane::BackingView, crate::pane_group::pane::PaneEvent,
+    crate::pane_group::pane::view, warp_core::ui::appearance::Appearance,
+    warp_core::ui::theme::WarpTheme,
 };
 
 use vec1::Vec1;
@@ -172,7 +172,6 @@ use super::{
     file_invalidation_queue::FileInvalidationTask,
     git_dialog::{GitDialog, GitDialogEvent, GitDialogKind},
 };
-use crate::code::buffer_location::LocalOrRemotePath;
 use crate::code::{ShowCommentEditorProvider, ShowFindReferencesCard};
 use crate::code_review::comments::CommentId;
 use crate::ui_components::render_file_search_row::{FileSearchRowOptions, render_file_search_row};
@@ -183,6 +182,7 @@ use warp_editor::{
     content::buffer::{AutoScrollBehavior, InitialBufferState, SelectionOffsets},
     render::{element::VerticalExpansionBehavior, model::LineCount},
 };
+use warp_util::local_or_remote_path::LocalOrRemotePath;
 use warp_util::{
     content_version::ContentVersion, path::LineAndColumnArg, standardized_path::StandardizedPath,
 };
@@ -5776,26 +5776,23 @@ impl CodeReviewView {
             CodeEditorEvent::Focused => {
                 ctx.emit(CodeReviewViewEvent::Pane(PaneEvent::FocusSelf));
             }
-            CodeEditorEvent::ContentChanged { origin, .. } => {
-                if origin.from_user() {
-                    if let Some((view_handle, content_version)) = self.last_revert.take() {
-                        let same_content_version =
-                            content_version == editor.as_ref(ctx).version(ctx);
+            CodeEditorEvent::ContentChanged { origin, .. } if origin.from_user() => {
+                if let Some((view_handle, content_version)) = self.last_revert.take() {
+                    let same_content_version = content_version == editor.as_ref(ctx).version(ctx);
 
-                        // If the revert was for a different editor or the content version is the same, keep the revert.
-                        if view_handle.id() != editor.id() || same_content_version {
-                            self.last_revert = Some((view_handle, content_version));
-                        } else {
-                            self.last_revert = None;
-                            self.dismiss_revert_toast(ctx);
-                        }
+                    // If the revert was for a different editor or the content version is the same, keep the revert.
+                    if view_handle.id() != editor.id() || same_content_version {
+                        self.last_revert = Some((view_handle, content_version));
+                    } else {
+                        self.last_revert = None;
+                        self.dismiss_revert_toast(ctx);
                     }
+                }
 
-                    if self.find_model.as_ref(ctx).is_find_bar_open() {
-                        self.find_model.update(ctx, |model, model_ctx| {
-                            model.run_search(self.editor_handles(), model_ctx);
-                        });
-                    }
+                if self.find_model.as_ref(ctx).is_find_bar_open() {
+                    self.find_model.update(ctx, |model, model_ctx| {
+                        model.run_search(self.editor_handles(), model_ctx);
+                    });
                 }
             }
             _ => {}

@@ -125,12 +125,9 @@ impl TerminalManager for MockTerminalManager {
 mod testing {
     use warpui::{App, Element, SingletonEntity, platform::WindowStyle};
 
-    use crate::{
-        http_api::HttpApiProvider,
-        terminal::{
-            ShellLaunchState,
-            shell::{ShellName, ShellType},
-        },
+    use {
+        crate::http_api::HttpApiProvider, crate::terminal::ShellLaunchState,
+        warp_terminal::shell::ShellName, warp_terminal::shell::ShellType,
     };
 
     use super::*;

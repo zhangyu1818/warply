@@ -1,4 +1,5 @@
 use std::path::PathBuf;
+use warp_core::ui::theme::color::internal_colors;
 
 use pathfinder_geometry::vector::vec2f;
 use warpui::FocusContext;
@@ -16,11 +17,10 @@ use warpui::{
     AppContext, Element, Entity, SingletonEntity, TypedActionView, View, ViewContext, ViewHandle,
 };
 
-use crate::appearance::Appearance;
-use crate::ui_components::blended_colors;
 use crate::view_components::action_button::{
     ActionButton, ButtonSize, KeystrokeSource, NakedTheme, PrimaryTheme,
 };
+use warp_core::ui::appearance::Appearance;
 
 use super::session_config::{SessionConfigSelection, SessionType, is_git_repo};
 use super::session_config_rendering;
@@ -78,7 +78,7 @@ impl SessionConfigModal {
 
         let close_button = ctx.add_view(|ctx| {
             ActionButton::new("", NakedTheme)
-                .with_icon(crate::ui_components::icons::Icon::X)
+                .with_icon(warp_core::ui::icons::Icon::X)
                 .with_size(ButtonSize::Small)
                 .with_keybinding(
                     KeystrokeSource::Fixed(Keystroke::parse("escape").unwrap_or_default()),
@@ -170,7 +170,7 @@ impl SessionConfigModal {
             appearance.ui_font_family(),
             24.,
         )
-        .with_color(blended_colors::text_main(theme, theme.background()))
+        .with_color(internal_colors::text_main(theme, theme.background()))
         .with_weight(Weight::Semibold)
         .finish();
 
@@ -185,7 +185,7 @@ impl SessionConfigModal {
         };
         let subtitle =
             FormattedTextElement::from_str(subtitle_text, appearance.ui_font_family(), 14.)
-                .with_color(blended_colors::text_sub(theme, theme.background()))
+                .with_color(internal_colors::text_sub(theme, theme.background()))
                 .finish();
 
         Flex::column()

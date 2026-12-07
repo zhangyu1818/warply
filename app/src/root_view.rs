@@ -1,8 +1,8 @@
 use crate::ai::blocklist::SerializedBlockListItem;
-use crate::appearance::Appearance;
-use crate::interval_timer::IntervalTimer;
 use crate::launch_configs::launch_config;
 use crate::linear::LinearIssueWork;
+use warp_core::interval_timer::IntervalTimer;
+use warp_core::ui::appearance::Appearance;
 
 use crate::object_ids::SyncId;
 use crate::persistence::ModelEvent;
@@ -12,9 +12,7 @@ use crate::settings_view::flags;
 use crate::terminal::available_shells::AvailableShell;
 use crate::terminal::general_settings::GeneralSettings;
 use crate::terminal::keys_settings::KeysSettings;
-use crate::terminal::shell::ShellType;
 use crate::terminal::view::cell_size_and_padding;
-use crate::themes::theme::AnsiColorIdentifier;
 use crate::ui_events::LaunchConfigUiLocation;
 use crate::uri::OpenSettingsArgs;
 use crate::util::bindings::{self, is_binding_pty_compliant};
@@ -39,6 +37,8 @@ use std::sync::Arc;
 use std::sync::mpsc::SyncSender;
 use std::{collections::HashMap, path::PathBuf};
 use warp_core::context_flag::ContextFlag;
+use warp_core::ui::theme::AnsiColorIdentifier;
+use warp_terminal::shell::ShellType;
 use warpui::keymap::{EditableBinding, FixedBinding};
 use warpui::windowing::WindowManager;
 

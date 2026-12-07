@@ -24,7 +24,7 @@ use super::requested_action::render_header_buttons;
 use crate::ai::blocklist::block::view_impl::WithContentItemSpacing;
 use crate::ai::blocklist::inline_action::inline_action_icons::icon_size;
 use crate::ai::blocklist::inline_action::requested_action::render_requested_action_row_for_text;
-use crate::ui_components::icons::Icon;
+use warp_core::ui::icons::Icon;
 
 pub struct TitledScript {
     pub title: String,

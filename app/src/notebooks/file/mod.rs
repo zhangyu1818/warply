@@ -27,31 +27,6 @@ use warpui::{
 };
 
 use super::editor::view::{EditorViewEvent, RichTextEditorConfig, RichTextEditorView};
-use crate::{
-    appearance::Appearance,
-    cmd_or_ctrl_shift,
-    editor::InteractionState,
-    menu::{MenuItem, MenuItemFields},
-    notebooks::{
-        editor::{model::NotebooksEditorModel, rich_text_styles},
-        link::{NotebookLinks, SessionSource},
-        styles,
-    },
-    pane_group::{
-        BackingView, PaneConfiguration, PaneEvent,
-        focus_state::PaneFocusHandle,
-        pane::view,
-        pane::view::header::components::{
-            CenteredHeaderEdgeWidth, render_pane_header_buttons, render_pane_header_title_text,
-            render_three_column_header,
-        },
-    },
-    settings::FontSettings,
-    terminal::model::session::Session,
-    ui_components::icons::Icon,
-    view_components::{MarkdownToggleEvent, MarkdownToggleView},
-    workspace::ActiveSession,
-};
 #[cfg(feature = "local_fs")]
 use crate::{
     code::editor_management::CodeSource,
@@ -67,10 +42,25 @@ use warp_core::ui::icons::ICON_DIMENSIONS;
 use warp_files::{FileModel, FileModelEvent};
 #[cfg(feature = "local_fs")]
 use warp_util::{file::FileId, path::LineAndColumnArg};
-
-pub use crate::util::openable_file_type::{
-    is_jupyter_notebook_file, is_markdown_file, renders_in_warp_notebook_viewer,
+use {
+    super::link::NotebookLinks, super::link::SessionSource, super::styles,
+    crate::cmd_or_ctrl_shift, crate::editor::InteractionState, crate::menu::MenuItem,
+    crate::menu::MenuItemFields, crate::notebooks::editor::model::NotebooksEditorModel,
+    crate::notebooks::editor::rich_text_styles, crate::pane_group::BackingView,
+    crate::pane_group::PaneConfiguration, crate::pane_group::PaneEvent,
+    crate::pane_group::focus_state::PaneFocusHandle, crate::pane_group::pane::view,
+    crate::pane_group::pane::view::header::components::CenteredHeaderEdgeWidth,
+    crate::pane_group::pane::view::header::components::render_pane_header_buttons,
+    crate::pane_group::pane::view::header::components::render_pane_header_title_text,
+    crate::pane_group::pane::view::header::components::render_three_column_header,
+    crate::settings::FontSettings, crate::terminal::model::session::Session,
+    crate::view_components::MarkdownToggleEvent, crate::view_components::MarkdownToggleView,
+    crate::workspace::ActiveSession, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons::Icon,
 };
+
+pub use crate::util::openable_file_type::renders_in_warp_notebook_viewer;
+use warp_util::file_type::{is_jupyter_notebook_file, is_markdown_file};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MarkdownDisplayMode {

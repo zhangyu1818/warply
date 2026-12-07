@@ -3,19 +3,19 @@
 // `assert!` causes the app to crash before debug info can be exported. Use `integration_assert!` instead.
 #![deny(clippy::assertions_on_constants)]
 
-use crate::{
-    BlocklistAIHistoryModel,
-    ai::agent::{
-        AIAgentActionResultType, AIAgentActionType, AIAgentExchange, AIAgentInput,
-        AIAgentOutputMessageType, AIAgentOutputStatus, AIAgentTextSection, FileEdit,
-        FinishedAIAgentOutput, ReadFilesRequest, TodoOperation,
-        conversation::{AIConversation, AIConversationId, ConversationStatus},
-        todos::AIAgentTodoList,
-    },
-    integration_testing::view_getters::terminal_view,
-};
 use warpui::{EntityId, integration::AssertionCallback, integration_assert};
 use warpui::{SingletonEntity, integration::AssertionOutcome};
+use {
+    crate::BlocklistAIHistoryModel, crate::ai::agent::AIAgentExchange,
+    crate::ai::agent::AIAgentInput, crate::ai::agent::AIAgentOutputMessageType,
+    crate::ai::agent::AIAgentOutputStatus, crate::ai::agent::AIAgentTextSection,
+    crate::ai::agent::FinishedAIAgentOutput, crate::ai::agent::TodoOperation,
+    crate::ai::agent::conversation::AIConversation,
+    crate::ai::agent::conversation::ConversationStatus, crate::ai::agent::todos::AIAgentTodoList,
+    crate::integration_testing::view_getters::terminal_view, ai::agent::action::AIAgentActionType,
+    ai::agent::action::FileEdit, ai::agent::action::ReadFilesRequest,
+    ai::agent::action_result::AIAgentActionResultType, ai_types::AIConversationId,
+};
 
 type TextAssertion = Box<dyn Fn(&str) -> bool + 'static>;
 type ActionAssertion = Box<dyn Fn(&AIAgentActionType) -> bool + 'static>;

@@ -1,21 +1,20 @@
 //! Integration tests for CTRL-D / EOT behaviour.
 
-use warp::{
-    integration_testing::{
-        step::new_step_with_default_assertions,
-        terminal::{
-            PYTHON_PROMPT_READY, assert_active_block_command_for_single_terminal_in_tab,
-            assert_bootstrapping_stage, assert_no_block_executing, assert_terminal_bootstrapped,
-            execute_python_interpreter_in_tab, util::current_shell_starter_and_version,
-            wait_until_bootstrapped_single_pane_for_tab,
-        },
-        view_getters::assert_no_views_of_type,
-    },
-    pane_group::PaneGroup,
-    terminal::{TerminalView, model::bootstrap::BootstrapStage, shell::ShellType},
-    workspace::Workspace,
-};
 use warpui::integration::TestStep;
+use {
+    warp::integration_testing::step::new_step_with_default_assertions,
+    warp::integration_testing::terminal::PYTHON_PROMPT_READY,
+    warp::integration_testing::terminal::assert_active_block_command_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::assert_bootstrapping_stage,
+    warp::integration_testing::terminal::assert_no_block_executing,
+    warp::integration_testing::terminal::assert_terminal_bootstrapped,
+    warp::integration_testing::terminal::execute_python_interpreter_in_tab,
+    warp::integration_testing::terminal::util::current_shell_starter_and_version,
+    warp::integration_testing::terminal::wait_until_bootstrapped_single_pane_for_tab,
+    warp::integration_testing::view_getters::assert_no_views_of_type, warp::pane_group::PaneGroup,
+    warp::terminal::TerminalView, warp::terminal::model::bootstrap::BootstrapStage,
+    warp::workspace::Workspace, warp_terminal::shell::ShellType,
+};
 
 use super::{Builder, new_builder};
 use crate::util::write_all_rc_files_for_test;

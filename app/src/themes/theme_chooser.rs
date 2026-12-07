@@ -1,3 +1,4 @@
+use crate::themes::theme::render_preview;
 use pathfinder_color::ColorU;
 use settings::Setting as _;
 use warp_editor::editor::NavigationKey;
@@ -23,28 +24,28 @@ use warpui::{
 
 use crate::appearance::AppearanceManager;
 use crate::resource_center::{Tip, TipAction, mark_feature_used_and_write_to_user_defaults};
-use crate::themes::theme::{RespectSystemTheme, SelectedSystemThemes, ThemeKind, WarpTheme};
 use crate::ui_components::window_focus_dimming::WindowFocusDimming;
 use crate::util::traffic_lights::traffic_light_data;
 use crate::workspace::PANEL_HEADER_HEIGHT;
-use crate::{
-    appearance::Appearance,
-    editor::{
-        Event as EditorEvent, PropagateAndNoOpNavigationKeys, SingleLineEditorOptions, TextOptions,
-    },
-    settings::{ThemeSettings, log_setting_result, respect_system_theme},
-    user_config::{WarpConfig, WarpConfigUpdateEvent, load_theme_configs, themes_dir},
-    util::traffic_lights::{TrafficLightData, TrafficLightSide},
-    window_settings::WindowSettings,
-};
 use crate::{editor::EditorView, resource_center::TipsCompleted};
-use crate::{
-    themes::theme::WarpThemeConfig,
-    ui_components::buttons::{close_button, icon_button},
-    ui_components::icons,
+use {
+    crate::editor::Event as EditorEvent, crate::editor::PropagateAndNoOpNavigationKeys,
+    crate::editor::SingleLineEditorOptions, crate::editor::TextOptions,
+    crate::settings::ThemeSettings, crate::settings::log_setting_result,
+    crate::settings::respect_system_theme, crate::user_config::WarpConfig,
+    crate::user_config::WarpConfigUpdateEvent, crate::user_config::load_theme_configs,
+    crate::user_config::themes_dir, crate::util::traffic_lights::TrafficLightData,
+    crate::util::traffic_lights::TrafficLightSide, crate::window_settings::WindowSettings,
+    warp_core::ui::appearance::Appearance,
 };
-
-use super::theme;
+use {
+    crate::themes::theme::RespectSystemTheme, crate::themes::theme::SelectedSystemThemes,
+    crate::themes::theme::ThemeKind, warp_core::ui::theme::WarpTheme,
+};
+use {
+    crate::themes::theme::WarpThemeConfig, crate::ui_components::buttons::close_button,
+    crate::ui_components::buttons::icon_button, warp_core::ui::icons,
+};
 
 // All units in px
 const THEME_CHOOSER_TITLE: &str = "Themes";
@@ -853,7 +854,7 @@ impl ThemeChooserItem {
     }
 
     fn render_thumbnail(&self, font_family: FamilyId) -> Box<dyn Element> {
-        theme::render_preview(&self.warp_theme, font_family, None)
+        render_preview(&self.warp_theme, font_family, None)
     }
 
     pub fn render(

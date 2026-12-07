@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 use settings::Setting as _;
 use warpui::{AppContext, Entity, EntityId, ModelContext, ModelHandle, SingletonEntity};
 
-pub use input_classifier::InputType;
+use input_classifier::InputType;
 
 use super::agent_view::{AgentViewController, AgentViewControllerEvent, AgentViewEntryOrigin};
 use super::context_model::BlocklistAIContextModel;
@@ -24,15 +24,13 @@ use crate::terminal::cli_agent_sessions::{
 };
 use warp_completer::completer::CompletionContext;
 
-use crate::{
-    input_classifier::InputClassifierModel,
-    settings::{AISettings, InputBoxType, InputSettings},
-    terminal::{
-        History, TerminalModel, input::decorations::ParsedTokensSnapshot,
-        model::rich_content::RichContentType,
-    },
-};
 use warp_core::SessionId;
+use {
+    crate::input_classifier::InputClassifierModel, crate::settings::AISettings,
+    crate::settings::InputBoxType, crate::settings::InputSettings, crate::terminal::History,
+    crate::terminal::TerminalModel, crate::terminal::model::rich_content::RichContentType,
+    warp_completer::ParsedTokensSnapshot,
+};
 
 /// Cutoff score for deciding an user input matches a history command entry.
 const HISTORY_ENTRY_MATCH_CUTOFF: f32 = 0.9;
@@ -233,18 +231,16 @@ impl BlocklistAIInputModel {
             AgentViewControllerEvent::ExitedAgentView {
                 is_exit_before_new_entrance,
                 ..
-            } => {
-                if !is_exit_before_new_entrance {
-                    let is_nld_in_terminal_enabled =
-                        AISettings::as_ref(ctx).is_nld_in_terminal_enabled(ctx);
-                    me.set_input_config_internal(
-                        InputConfig {
-                            input_type: InputType::Shell,
-                            is_locked: !is_nld_in_terminal_enabled,
-                        },
-                        ctx,
-                    );
-                }
+            } if !is_exit_before_new_entrance => {
+                let is_nld_in_terminal_enabled =
+                    AISettings::as_ref(ctx).is_nld_in_terminal_enabled(ctx);
+                me.set_input_config_internal(
+                    InputConfig {
+                        input_type: InputType::Shell,
+                        is_locked: !is_nld_in_terminal_enabled,
+                    },
+                    ctx,
+                );
             }
             _ => (),
         });

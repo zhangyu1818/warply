@@ -16,7 +16,7 @@ use std::{
 
 use remote_server::client::RemoteServerClient;
 use remote_server::manager::RemoteServerManager;
-use warp_core::HostId;
+use warp_util::host_id::HostId;
 use warp_util::standardized_path::StandardizedPath;
 
 use futures::StreamExt;

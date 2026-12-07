@@ -2,8 +2,7 @@ use regex::Regex;
 use std::ops::Range;
 use warpui::keymap::Keystroke;
 
-use crate::terminal::model::escape_sequences::C0;
-
+use warp_terminal::model::escape_sequences::C0;
 lazy_static::lazy_static! {
     /// Matches control code values specified in hex format delimited by angle brackets, e.g. <0x1B>.
     static ref CONTROL_CODE_REGEX: Regex = Regex::new(r"<0x([0-9a-fA-F]{2})>").expect("Regex is valid.");

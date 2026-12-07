@@ -17,17 +17,18 @@ mod toast_stack;
 pub mod util;
 pub mod view;
 
-use crate::channel::Channel;
 use crate::code;
-use crate::features::FeatureFlag;
 use crate::modal;
 use crate::notebooks;
 use crate::settings_view::{self, SettingsSection, flags};
 use crate::tab::{NewSessionMenuItem, uses_vertical_tabs};
 use crate::tab_configs;
 use crate::ui_events::PaletteSource;
+pub use toast_stack::ToastStackEvent;
+use warp_core::channel::Channel;
+use warp_features::FeatureFlag;
 
-use crate::channel::ChannelState;
+use warp_core::channel::ChannelState;
 
 use crate::util::bindings::{self, CustomAction, cmd_or_ctrl_shift, is_binding_pty_compliant};
 

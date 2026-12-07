@@ -11,7 +11,7 @@ use warpui::{
     ui_components::components::{Coords, UiComponent, UiComponentStyles},
 };
 
-use crate::{appearance::Appearance, terminal::model::secrets::SecretLevel};
+use {secret_redaction::SecretLevel, warp_core::ui::appearance::Appearance};
 
 /// A link to be shown in a tooltip
 pub struct TooltipLink<OnClick> {
@@ -205,12 +205,13 @@ where
 /// - Whether the file renders in Warp's notebook viewer
 #[cfg(feature = "local_fs")]
 pub fn should_show_open_in_warp_link(path: &Path, app: &AppContext) -> bool {
-    use crate::{
-        code::view::is_binary_file,
-        util::file::external_editor::{EditorSettings, settings::EditorChoice},
-        util::openable_file_type::renders_in_warp_notebook_viewer,
-    };
     use warpui::SingletonEntity;
+    use {
+        crate::notebooks::file::renders_in_warp_notebook_viewer,
+        crate::util::file::external_editor::EditorSettings,
+        crate::util::file::external_editor::settings::EditorChoice,
+        warp_util::file_type::is_binary_file,
+    };
 
     let settings = EditorSettings::as_ref(app);
 

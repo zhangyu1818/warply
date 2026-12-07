@@ -2,8 +2,8 @@ mod native;
 
 pub use native::build_outline;
 
-use crate::index::{Entry, FileId};
 use ignore::gitignore::Gitignore;
+use repo_metadata::{Entry, FileId};
 use std::collections::{HashMap, VecDeque};
 use std::path::PathBuf;
 use std::sync::Arc;

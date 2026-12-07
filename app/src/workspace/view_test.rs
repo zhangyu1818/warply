@@ -16,6 +16,7 @@ use crate::menu::MenuAction;
 use crate::notebooks::editor::keys::NotebookKeybindings;
 use crate::pane_group::{Direction, PaneGroupAction, PaneId};
 use crate::projects::ProjectManagementModel;
+use crate::search::files::model::FileSearchModel;
 use crate::suggestions::ignored_suggestions_model::IgnoredSuggestionsModel;
 #[cfg(feature = "local_fs")]
 use crate::user_config::tab_configs_dir;
@@ -26,8 +27,11 @@ use repo_metadata::RepoMetadataModel;
 use repo_metadata::repositories::DetectedRepositories;
 use repo_metadata::watcher::DirectoryWatcher;
 use std::collections::HashMap;
+use std::sync::Arc;
 #[cfg(feature = "local_fs")]
 use tempfile::TempDir;
+#[cfg(feature = "local_fs")]
+use warp_files::FileModel;
 use watcher::HomeDirectoryWatcher;
 
 use crate::cloud_object::update_manager::UpdateManager;
@@ -138,11 +142,11 @@ pub(crate) fn initialize_app(app: &mut App) {
     app.add_singleton_model(DefaultTerminal::new);
     app.add_singleton_model(|_| IgnoredSuggestionsModel::new(vec![]));
     app.add_singleton_model(|_| crate::code_review::git_status_update::GitStatusUpdateModel::new());
-    app.add_singleton_model(remote_server::manager::RemoteServerManager::new);
+    app.add_singleton_model(::remote_server::manager::RemoteServerManager::new);
 
     #[cfg(feature = "local_fs")]
     app.add_singleton_model(RepoMetadataModel::new);
-    app.add_singleton_model(search::files::model::FileSearchModel::new);
+    app.add_singleton_model(FileSearchModel::new);
     app.add_singleton_model(|ctx| ProjectManagementModel::new(vec![], None, ctx));
 
     #[cfg(feature = "local_tty")]
@@ -487,7 +491,6 @@ fn test_markdown_toggle_shortcut_switches_between_raw_and_rendered_panes() {
     use crate::code::global_buffer_model::GlobalBufferModel;
     use crate::notebooks::file::TOGGLE_MARKDOWN_DISPLAY_MODE_KEY_BINDING;
     use crate::terminal::local_shell::LocalShellState;
-    use warp_files::FileModel;
     use warpui::EntityId;
 
     App::test((), |mut app| async move {

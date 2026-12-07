@@ -19,10 +19,10 @@ use warpui::{
 };
 use warpui::{ViewContext, keymap::FixedBinding};
 
-use crate::appearance::Appearance;
 use crate::resource_center::{Tip, TipAction, TipsCompleted};
-use crate::themes::theme::{Blend, Fill};
 use crate::util::bindings::trigger_to_keystroke;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::{color::blend::Blend, theme::Fill};
 
 const CHECK_MARK_WIDTH: f32 = 20.;
 const WELCOME_TIP_FEATURE_LENGTH: usize = 6;

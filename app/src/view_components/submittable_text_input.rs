@@ -9,10 +9,10 @@ use warpui::{
     ui_components::components::{Coords, UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    appearance::Appearance,
-    editor::{EditorOptions, EditorView, Event as EditorEvent, InteractionState, TextOptions},
-    themes::theme::Fill,
+use {
+    crate::editor::EditorOptions, crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::InteractionState, crate::editor::TextOptions,
+    warp_core::ui::appearance::Appearance, warp_core::ui::theme::Fill,
 };
 
 const ENTER_BUTTON_SIZE: f32 = 22.;

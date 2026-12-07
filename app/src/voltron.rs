@@ -13,7 +13,6 @@
 //!
 //!
 
-use crate::appearance::Appearance;
 use crate::editor::EditorView;
 use crate::editor::{
     Event as EditorEvent, PlainTextEditorViewAction, PropagateAndNoOpNavigationKeys,
@@ -24,6 +23,7 @@ use crate::terminal::input::MenuPositioning;
 use crate::terminal::resizable_data::{DEFAULT_VOLTRON_WIDTH, ModalType, ResizableData};
 use crate::util::bindings::{self, CustomAction};
 use crate::workflows::categories::CategoriesView;
+use warp_core::ui::appearance::Appearance;
 
 use enclose::enclose;
 use pathfinder_geometry::vector::Vector2F;

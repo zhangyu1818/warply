@@ -1,8 +1,8 @@
 use warpui::{AppContext, EntityId, SingletonEntity};
 
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::agent_conversations_model::AgentConversationsModel;
 use crate::ai::blocklist::history_model::BlocklistAIHistoryModel;
+use ai_types::AIConversationId;
 
 pub fn delete_conversation(
     conversation_id: AIConversationId,

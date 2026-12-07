@@ -7,8 +7,8 @@ use warpui::App;
 
 use super::*;
 use crate::code::opened_files::OpenedFilesModel;
-use crate::search::QueryFilter;
 use crate::search::data_source::Query;
+use crate::search::data_source::QueryFilter;
 use crate::search::files::model::FileSearchModel;
 use crate::search::files::search_item::FileSearchResult;
 

@@ -5,9 +5,8 @@ use crate::integration_testing::view_getters::workspace_view;
 use crate::palette::PaletteMode;
 use crate::pane_group::{PaneId, PaneView};
 use crate::{
-    integration_testing::view_getters::command_palette_view,
-    search::{QueryFilter, command_palette::ItemSummary},
-    terminal::TerminalView,
+    integration_testing::view_getters::command_palette_view, search::command_palette::ItemSummary,
+    search::data_source::QueryFilter, terminal::TerminalView,
 };
 
 /// Used to determine which session should be the most recent in Navigation Palette integration tests.

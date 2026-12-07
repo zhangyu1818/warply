@@ -5,11 +5,6 @@
 use crate::ai::acp::format_acp_terminal_trace;
 use crate::ai::acp::{AcpPermissionRequest, AcpPlan, AcpToolCall, acp_tool_call_content_sections};
 use crate::ai::agent::comment::ReviewComment;
-use crate::ai::agent::task::TaskId;
-use crate::ai::agent::{
-    CreateDocumentsResult, EditDocumentsResult, ReadFilesResult, SubagentCall, SubagentType,
-    TodoOperation,
-};
 use crate::util::time_format::format_elapsed_seconds;
 use crate::util::truncation::truncate_from_end;
 #[cfg(test)]
@@ -18,6 +13,12 @@ use agent_client_protocol::schema::{
     PermissionOptionKind, PlanEntryStatus, ToolCallStatus, ToolKind,
 };
 use ai::agent::file_locations::{FileLocations, group_file_contexts_for_display};
+use ai_types::TaskId;
+use {
+    crate::ai::agent::SubagentCall, crate::ai::agent::SubagentType,
+    crate::ai::agent::TodoOperation, ai::agent::action_result::CreateDocumentsResult,
+    ai::agent::action_result::EditDocumentsResult, ai::agent::action_result::ReadFilesResult,
+};
 
 use crate::ai::blocklist::block::view_impl::common::{
     BLOCKED_ACTION_MESSAGE_FOR_GREP_OR_FILE_GLOB, BLOCKED_ACTION_MESSAGE_FOR_READING_FILES,
@@ -47,51 +48,48 @@ use indexmap::IndexMap;
 use std::{collections::HashMap, rc::Rc};
 
 use crate::util::link_detection::{DetectedLinksState, add_link_detection_mouse_interactions};
-use crate::{
-    ai::{
-        agent::{
-            AIAgentAction, AIAgentActionId, AIAgentActionResult, AIAgentActionResultType,
-            AIAgentActionType, AIAgentCitation, AIAgentOutputMessage, AIAgentOutputMessageType,
-            AIAgentText, AIAgentTextSection, MessageId, ReadFilesRequest,
-            RequestCommandOutputResult, SearchCodebaseFailureReason, SearchCodebaseResult,
-            SummarizationType,
-            icons::{self, gray_stop_icon},
-        },
-        blocklist::{
-            BlocklistAIActionModel,
-            action_model::AIActionStatus,
-            block::{
-                AIBlock, AIBlockAction, AIBlockStateHandles, ActionButtons,
-                AutonomySettingSpeedbump, EmbeddedCodeEditorView, RequestedEdit, TextLocation,
-                TodoListElementState,
-                model::{AIBlockModel, AIBlockModelHelper, AIBlockOutputStatus},
-            },
-            history_model::BlocklistAIHistoryModel,
-            inline_action::{
-                ask_user_question_view::AskUserQuestionView,
-                inline_action_header::{
-                    HeaderConfig, INLINE_ACTION_HEADER_VERTICAL_PADDING,
-                    INLINE_ACTION_HORIZONTAL_PADDING, InteractionMode,
-                },
-                inline_action_icons::{self, icon_size},
-                requested_action::{RenderableAction, render_requested_action_body_text},
-                requested_command::RequestedCommand,
-                search_codebase::SearchCodebaseView,
-            },
-        },
-        paths::shell_native_absolute_path,
-    },
-    appearance::Appearance,
-    code::diff_viewer::DisplayMode,
-    settings_view::SettingsSection,
-    terminal::ShellLaunchData,
-    ui_components::{blended_colors, buttons::icon_button, icons::Icon},
-    view_components::action_button::ActionButton,
-    workspace::WorkspaceAction,
-};
 use itertools::Itertools;
 use markdown_parser::{FormattedText, FormattedTextFragment, FormattedTextLine};
 use warp_core::channel::ChannelState;
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::agent::AIAgentActionResult,
+    crate::ai::agent::AIAgentOutputMessage, crate::ai::agent::AIAgentOutputMessageType,
+    crate::ai::agent::AIAgentText, crate::ai::agent::AIAgentTextSection,
+    crate::ai::agent::MessageId, crate::ai::agent::SummarizationType, crate::ai::agent::icons,
+    crate::ai::agent::icons::gray_stop_icon, crate::ai::blocklist::BlocklistAIActionModel,
+    crate::ai::blocklist::action_model::AIActionStatus, crate::ai::blocklist::block::AIBlock,
+    crate::ai::blocklist::block::AIBlockAction, crate::ai::blocklist::block::AIBlockStateHandles,
+    crate::ai::blocklist::block::ActionButtons,
+    crate::ai::blocklist::block::AutonomySettingSpeedbump,
+    crate::ai::blocklist::block::EmbeddedCodeEditorView,
+    crate::ai::blocklist::block::RequestedEdit, crate::ai::blocklist::block::TextLocation,
+    crate::ai::blocklist::block::TodoListElementState,
+    crate::ai::blocklist::block::model::AIBlockModel,
+    crate::ai::blocklist::block::model::AIBlockModelHelper,
+    crate::ai::blocklist::block::model::AIBlockOutputStatus,
+    crate::ai::blocklist::history_model::BlocklistAIHistoryModel,
+    crate::ai::blocklist::inline_action::ask_user_question_view::AskUserQuestionView,
+    crate::ai::blocklist::inline_action::inline_action_header::HeaderConfig,
+    crate::ai::blocklist::inline_action::inline_action_header::INLINE_ACTION_HEADER_VERTICAL_PADDING,
+    crate::ai::blocklist::inline_action::inline_action_header::INLINE_ACTION_HORIZONTAL_PADDING,
+    crate::ai::blocklist::inline_action::inline_action_header::InteractionMode,
+    crate::ai::blocklist::inline_action::inline_action_icons,
+    crate::ai::blocklist::inline_action::inline_action_icons::icon_size,
+    crate::ai::blocklist::inline_action::requested_action::RenderableAction,
+    crate::ai::blocklist::inline_action::requested_action::render_requested_action_body_text,
+    crate::ai::blocklist::inline_action::requested_command::RequestedCommand,
+    crate::ai::blocklist::inline_action::search_codebase::SearchCodebaseView,
+    crate::code::diff_viewer::DisplayMode, crate::settings_view::SettingsSection,
+    crate::ui_components::buttons::icon_button,
+    crate::view_components::action_button::ActionButton, crate::workspace::WorkspaceAction,
+    ai::agent::AIAgentCitation, ai::agent::action::AIAgentActionType,
+    ai::agent::action::ReadFilesRequest, ai::agent::action_result::AIAgentActionResultType,
+    ai::agent::action_result::RequestCommandOutputResult,
+    ai::agent::action_result::SearchCodebaseFailureReason,
+    ai::agent::action_result::SearchCodebaseResult, ai::paths::shell_native_absolute_path,
+    ai_types::AIAgentActionId, warp_core::ui::appearance::Appearance, warp_core::ui::icons::Icon,
+    warp_terminal::shell::ShellLaunchData,
+};
 
 use super::CONTENT_HORIZONTAL_PADDING;
 use super::common::{
@@ -230,7 +228,7 @@ pub(super) fn render(props: Props, app: &AppContext) -> Box<dyn Element> {
                             if !are_all_text_sections_empty(sections) =>
                         {
                             let theme = appearance.theme();
-                            let text_color = blended_colors::text_main(theme, theme.surface_1());
+                            let text_color = internal_colors::text_main(theme, theme.surface_1());
 
                             let text_sections = render_text_sections(
                                 TextSectionsProps {
@@ -718,7 +716,7 @@ pub(super) fn render(props: Props, app: &AppContext) -> Box<dyn Element> {
                                 None => {}
                             };
 
-                            let body_color = blended_colors::text_main(
+                            let body_color = internal_colors::text_main(
                                 appearance.theme(),
                                 appearance.theme().background(),
                             );
@@ -841,7 +839,7 @@ fn renderable_action(
             && !props.model.is_first_action_in_output(id, app))
             || status.as_ref().is_some_and(|s| s.is_queued())
         {
-            requested_action = requested_action.with_font_color(blended_colors::text_disabled(
+            requested_action = requested_action.with_font_color(internal_colors::text_disabled(
                 appearance.theme(),
                 appearance.theme().surface_2(),
             ));
@@ -899,7 +897,7 @@ fn render_search_codebase(
                                 RadioButtonLayout::Row,
                             )
                             .with_style(UiComponentStyles {
-                                font_color: Some(blended_colors::text_sub(
+                                font_color: Some(internal_colors::text_sub(
                                     theme,
                                     theme.surface_1(),
                                 )),
@@ -1553,7 +1551,7 @@ fn render_acp_tool_call_footer(
 
     let appearance = Appearance::as_ref(app);
     let theme = appearance.theme();
-    let text_color = blended_colors::text_main(theme, theme.surface_1());
+    let text_color = internal_colors::text_main(theme, theme.surface_1());
 
     fn open_code_block_action(source: CodeSource) -> AIBlockAction {
         AIBlockAction::OpenCodeInWarp { source }
@@ -1695,7 +1693,7 @@ fn render_acp_plan_entry(
 ) -> Box<dyn Element> {
     let appearance = Appearance::as_ref(app);
     let theme = appearance.theme();
-    let text_color = blended_colors::text_main(theme, theme.surface_1());
+    let text_color = internal_colors::text_main(theme, theme.surface_1());
     let icon = Container::new(
         ConstrainedBox::new(acp_plan_entry_icon(&entry.status, app).finish())
             .with_width(icon_size(app) - 4.)
@@ -1777,7 +1775,7 @@ fn render_acp_permission_card(
                     appearance.ui_font_family(),
                     appearance.monospace_font_size(),
                 )
-                .with_color(blended_colors::text_main(theme, theme.surface_1()))
+                .with_color(internal_colors::text_main(theme, theme.surface_1()))
                 .with_selectable(true)
                 .finish(),
             )
@@ -1951,7 +1949,7 @@ fn render_read_files(
             && !props.model.is_first_action_in_output(id, app))
             || status.as_ref().is_some_and(|s| s.is_queued())
         {
-            renderable_action = renderable_action.with_font_color(blended_colors::text_disabled(
+            renderable_action = renderable_action.with_font_color(internal_colors::text_disabled(
                 appearance.theme(),
                 appearance.theme().surface_2(),
             ));
@@ -2294,7 +2292,7 @@ fn render_requested_edits_output_message(
                 let mut container = Container::new(ChildView::new(&requested_edit.view).finish())
                     .with_border(Border::all(1.).with_border_fill(theme.surface_2()))
                     .with_horizontal_padding(INLINE_ACTION_HORIZONTAL_PADDING)
-                    .with_background_color(blended_colors::fg_overlay_2(theme).into());
+                    .with_background_color(internal_colors::fg_overlay_2(theme).into());
                 if *is_expanded {
                     container =
                         container.with_padding_bottom(INLINE_ACTION_HEADER_VERTICAL_PADDING);
@@ -2410,7 +2408,7 @@ fn create_formatted_text_for_grep(
                 || (props.model.status(app).is_streaming()
                     && !props.model.is_first_action_in_output(id, app))
             {
-                blended_colors::text_disabled(theme, theme.surface_2())
+                internal_colors::text_disabled(theme, theme.surface_2())
             } else {
                 theme.terminal_colors().normal.green.into()
             },
@@ -2506,7 +2504,7 @@ fn create_formatted_text_for_file_glob(
                 || (props.model.status(app).is_streaming()
                     && !props.model.is_first_action_in_output(id, app))
             {
-                blended_colors::text_disabled(theme, theme.surface_2())
+                internal_colors::text_disabled(theme, theme.surface_2())
             } else {
                 theme.terminal_colors().normal.green.into()
             },
@@ -2550,7 +2548,7 @@ fn render_file_retrieval_tool(
             && !props.model.is_first_action_in_output(action_id, app))
             || status.as_ref().is_some_and(|s| s.is_queued())
         {
-            config = config.with_font_color(blended_colors::text_disabled(
+            config = config.with_font_color(internal_colors::text_disabled(
                 appearance.theme(),
                 appearance.theme().surface_2(),
             ));
@@ -2597,7 +2595,7 @@ fn render_comment_addressed_header(comment: &ReviewComment, app: &AppContext) ->
         appearance.ui_font_family(),
         appearance.monospace_font_size() - 2.,
     )
-    .with_color(blended_colors::text_sub(
+    .with_color(internal_colors::text_sub(
         appearance.theme(),
         appearance.theme().background(),
     ))
@@ -2611,7 +2609,7 @@ fn render_comment_addressed_header(comment: &ReviewComment, app: &AppContext) ->
                 appearance.ui_font_family(),
                 appearance.monospace_font_size(),
             )
-            .with_color(blended_colors::text_main(
+            .with_color(internal_colors::text_main(
                 appearance.theme(),
                 appearance.theme().background(),
             ))
@@ -2653,7 +2651,7 @@ fn render_use_computer(
             matches!(
                 &result.result,
                 AIAgentActionResultType::UseComputer(
-                    crate::ai::agent::UseComputerResult::Success(action_result)
+                    ai::agent::action_result::UseComputerResult::Success(action_result)
                 ) if action_result.screenshot.is_some()
             )
         });
@@ -2721,7 +2719,7 @@ fn render_request_computer_use(
             && !props.model.is_first_action_in_output(action_id, app))
             || status.as_ref().is_some_and(|s| s.is_queued())
         {
-            renderable_action = renderable_action.with_font_color(blended_colors::text_disabled(
+            renderable_action = renderable_action.with_font_color(internal_colors::text_disabled(
                 appearance.theme(),
                 appearance.theme().surface_2(),
             ));
@@ -2824,7 +2822,7 @@ fn render_response_footer(props: Props, app: &AppContext) -> Option<Box<dyn Elem
         ..Default::default()
     };
     let style_override_with_background = UiComponentStyles {
-        background: Some(blended_colors::neutral_4(appearance.theme()).into()),
+        background: Some(internal_colors::neutral_4(appearance.theme()).into()),
         ..style_override
     };
 
@@ -3061,7 +3059,7 @@ fn render_collapsible_text_block_section(
 ) -> Box<dyn Element> {
     let appearance = Appearance::as_ref(app);
     let theme = appearance.theme();
-    let text_color = blended_colors::text_disabled(theme, theme.surface_2());
+    let text_color = internal_colors::text_disabled(theme, theme.surface_2());
     let is_streaming = props.model.status(app).is_streaming();
 
     let mut container = Flex::column().with_cross_axis_alignment(CrossAxisAlignment::Stretch);
@@ -3158,7 +3156,7 @@ fn render_collapsible_debug_output(
     let state = props.collapsible_block_states.get(&output_message.id)?;
     let appearance = Appearance::as_ref(app);
     let theme = appearance.theme();
-    let text_color = blended_colors::text_disabled(theme, theme.surface_2());
+    let text_color = internal_colors::text_disabled(theme, theme.surface_2());
     let icon_size = icon_size(app);
 
     let is_expanded = matches!(
@@ -3291,7 +3289,7 @@ enum ConversationSearchPhase {
 }
 
 fn conversation_search_phase(task: &crate::ai::agent::task::Task) -> ConversationSearchPhase {
-    use crate::ai::agent::{AIAgentActionType, AIAgentOutputMessageType};
+    use {crate::ai::agent::AIAgentOutputMessageType, ai::agent::action::AIAgentActionType};
 
     let mut current_phase = ConversationSearchPhase::ListingMessages;
 

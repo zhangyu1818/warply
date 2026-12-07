@@ -1,11 +1,9 @@
 use async_channel::Sender;
 
-use crate::terminal::{
-    model::{
-        session::command_executor::{InBandCommand, InBandCommandCancelledEvent},
-        tmux::commands::TmuxCommand,
-    },
-    shell::ShellType,
+use {
+    crate::terminal::model::session::command_executor::InBandCommand,
+    crate::terminal::model::session::command_executor::InBandCommandCancelledEvent,
+    crate::terminal::model::tmux::commands::TmuxCommand, warp_terminal::shell::ShellType,
 };
 
 /// Set of events sent by command executors.

@@ -7,10 +7,10 @@ use warpui::{
 
 use crate::search::item::SearchItem;
 use crate::search::result_renderer::ItemHighlightState;
-use crate::{
-    appearance::Appearance,
-    external_secrets::{ExternalSecret, ExternalSecretManager},
-    search::{external_secrets::view::styles, item::IconLocation},
+use {
+    crate::external_secrets::ExternalSecret, crate::external_secrets::ExternalSecretManager,
+    crate::search::external_secrets::view::styles, crate::search::item::IconLocation,
+    warp_core::ui::appearance::Appearance,
 };
 
 use super::{
@@ -101,6 +101,6 @@ impl SearchItem for ExternalSecretSearchItem {
     }
 
     fn accessibility_label(&self) -> String {
-        format!("Secret: {}", &self.external_secret.get_display_name())
+        format!("Secret: {}", self.external_secret.get_display_name())
     }
 }

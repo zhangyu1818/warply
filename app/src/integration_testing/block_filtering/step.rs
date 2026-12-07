@@ -4,8 +4,8 @@ use crate::integration_testing::terminal::execute_command_for_single_terminal_in
 use crate::integration_testing::terminal::execute_long_running_command;
 use crate::integration_testing::terminal::util::ExpectedExitStatus;
 use crate::integration_testing::view_getters::single_terminal_view_for_tab;
-use crate::terminal::model::terminal_model::BlockIndex;
 use std::time::Duration;
+use warp_terminal::model::BlockIndex;
 use warpui::integration::AssertionCallback;
 use warpui::integration::TestStep;
 use warpui::{async_assert, async_assert_eq};

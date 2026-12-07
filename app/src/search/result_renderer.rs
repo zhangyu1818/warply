@@ -11,7 +11,7 @@ use warpui::{
 };
 
 use crate::search::item::IconLocation;
-use crate::{appearance::Appearance, themes::theme::Fill};
+use warp_core::ui::{appearance::Appearance, theme::Fill};
 
 use super::data_source::QueryResult;
 

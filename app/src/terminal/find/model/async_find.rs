@@ -24,9 +24,11 @@ use crate::terminal::model::blocks::{
 };
 use crate::terminal::model::grid::grid_handler::{AbsolutePoint, GridHandler};
 use crate::terminal::model::index::Point;
-use crate::terminal::model::terminal_model::{BlockIndex, BlockSortDirection};
 use crate::throttle::throttle;
 use crate::view_components::find::{FindDirection, FindEvent};
+use {
+    crate::terminal::model::terminal_model::BlockSortDirection, warp_terminal::model::BlockIndex,
+};
 
 use super::FindOptions;
 use super::rich_content::{FindableRichContentHandle, RichContentMatchId};
@@ -662,7 +664,7 @@ impl AsyncFindController {
 
         // Sort by TotalIndex descending so that matches closest to the end
         // of the blocklist (newest blocks, near the prompt) come first.
-        ordered_blocks.sort_by(|a, b| b.0.cmp(&a.0));
+        ordered_blocks.sort_by_key(|(total_index, _)| std::cmp::Reverse(*total_index));
 
         let reverse_within_block = matches!(
             self.block_sort_direction,

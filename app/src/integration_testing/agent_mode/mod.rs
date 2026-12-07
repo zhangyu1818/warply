@@ -8,13 +8,14 @@ use std::io::Write;
 use crate::BlocklistAIHistoryModel;
 use crate::ai::agent::{AIAgentOutputStatus, FinishedAIAgentOutput};
 pub use crate::ai::blocklist::agent_view::AgentViewState;
-use crate::{ai::agent::AIAgentActionType, integration_testing::view_getters::terminal_view};
 pub use assertions::*;
 pub use step::*;
 pub use user_defaults::*;
 use warpui::integration::PersistedDataMap;
-pub use warpui::integration::RUNTIME_TAG_FAILURE_REASON;
 use warpui::{App, SingletonEntity as _, WindowId};
+use {
+    crate::integration_testing::view_getters::terminal_view, ai::agent::action::AIAgentActionType,
+};
 
 pub const TOTAL_EXCHANGES_PREFIX: &str = "Total number of exchanges: ";
 
@@ -188,7 +189,7 @@ pub fn output_conversation_debug_info(
             for input in &exchange.input {
                 write_to_debug_file(&format!("\nInput:\n\n{input}\n"));
             }
-            write_to_debug_file(&format!("Output:\n{}", &exchange.output_status))
+            write_to_debug_file(&format!("Output:\n{}", exchange.output_status))
         }
 
         // Add completion timestamp

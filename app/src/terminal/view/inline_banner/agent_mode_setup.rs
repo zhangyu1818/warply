@@ -5,9 +5,9 @@ use warpui::{
     elements::{MouseStateHandle, Text},
 };
 
-use crate::{
-    appearance::Appearance,
-    terminal::view::{InlineBannerId, TerminalAction, inline_banner::InlineBannerIcon},
+use {
+    crate::terminal::view::InlineBannerId, crate::terminal::view::TerminalAction,
+    crate::terminal::view::inline_banner::InlineBannerIcon, warp_core::ui::appearance::Appearance,
 };
 
 use super::{

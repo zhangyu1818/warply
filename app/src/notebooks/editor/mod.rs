@@ -21,14 +21,13 @@ use warpui::{
     ui_components::checkbox::HOVER_BACKGROUND_COLOR,
 };
 
-use crate::{
-    appearance::Appearance,
-    notebooks::editor::embedded_item::EmbeddedWorkflow,
-    settings::{FontSettings, derived_notebook_font_size},
-    themes::theme::Fill,
-    ui_components::icons::Icon,
-    util::color::{ContrastingColor, MinimumAllowedContrast},
-    workflows::{SavedWorkflow, WorkflowSource, WorkflowType},
+use {
+    crate::notebooks::editor::embedded_item::EmbeddedWorkflow, crate::settings::FontSettings,
+    crate::settings::derived_notebook_font_size, crate::workflows::SavedWorkflow,
+    crate::workflows::WorkflowSource, crate::workflows::WorkflowType,
+    warp_core::ui::appearance::Appearance, warp_core::ui::color::ContrastingColor,
+    warp_core::ui::color::contrast::MinimumAllowedContrast, warp_core::ui::icons::Icon,
+    warp_core::ui::theme::Fill,
 };
 
 mod block_insertion_menu;

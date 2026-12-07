@@ -3,15 +3,14 @@ use std::{
     path::PathBuf,
 };
 
-use crate::{
-    ai::{
-        agent::conversation::AIConversationId,
-        execution_profiles::{
-            AIExecutionProfile, ActionPermission, AskUserQuestionPermission, WriteToPtyPermission,
-            profiles::{AIExecutionProfilesModel, ClientProfileId},
-        },
-    },
-    settings::AgentModeCommandExecutionPredicate,
+use {
+    crate::ai::execution_profiles::AIExecutionProfile,
+    crate::ai::execution_profiles::ActionPermission,
+    crate::ai::execution_profiles::AskUserQuestionPermission,
+    crate::ai::execution_profiles::WriteToPtyPermission,
+    crate::ai::execution_profiles::profiles::AIExecutionProfilesModel,
+    crate::ai::execution_profiles::profiles::ClientProfileId,
+    crate::settings::AgentModeCommandExecutionPredicate, ai_types::AIConversationId,
 };
 
 use anyhow::Result;

@@ -1,8 +1,8 @@
 mod selection;
 
-use crate::ai::agent::{AIAgentActionId, conversation::AIConversationId};
 use crate::ai::blocklist::SerializedBlockListItem;
 use crate::terminal::block_filter::BlockFilterQuery;
+use ai_types::{AIAgentActionId, AIConversationId};
 
 use crate::ai::blocklist::agent_view::{AgentViewDisplayMode, AgentViewState};
 use crate::terminal::event::AfterBlockCompletedEvent;
@@ -45,7 +45,6 @@ use warpui::{
     units::{IntoLines, IntoPixels, Lines},
 };
 
-use super::block::{BlockId, BlockSize, BlockState};
 use super::early_output::EarlyOutput;
 use super::grid::RespectDisplayedOutput;
 use super::grid::grid_handler::{FragmentBoundary, GridHandler, PossiblePath};
@@ -54,6 +53,7 @@ use super::kitty::{KittyAction, KittyResponse};
 use super::rich_content::RichContentType;
 use super::secrets::RespectObfuscatedSecrets;
 use super::{ansi::InputBufferValue, block::SerializedAIMetadata};
+use {super::block::BlockSize, super::block::BlockState, warp_terminal::model::BlockId};
 
 use super::selection::ScrollDelta;
 use super::terminal_model::RangeInModel;
@@ -63,8 +63,8 @@ use crate::terminal::block_list_element::GridType;
 use crate::terminal::model::blockgrid::BlockGrid;
 use crate::terminal::model::grid::Dimensions;
 use crate::terminal::model::secrets::ObfuscateSecrets;
-use crate::terminal::model::terminal_model::{BlockIndex, WithinBlock};
 use warp_terminal::model::{KeyboardModes, KeyboardModesApplyBehavior};
+use {crate::terminal::model::terminal_model::WithinBlock, warp_terminal::model::BlockIndex};
 
 use selection::BlockListSelection;
 pub use selection::SelectionRange;
@@ -3104,7 +3104,7 @@ impl BlockList {
             log::info!(
                 "Incrementing stage from {:?} to {:?}",
                 self.bootstrap_stage,
-                &next_bootstrap_stage
+                next_bootstrap_stage
             );
             self.bootstrap_stage = next_bootstrap_stage;
         }

@@ -16,16 +16,14 @@ use warpui::{
     },
 };
 
-use crate::{
-    settings::InputModeSettings,
-    terminal::{
-        TerminalModel,
-        model_events::{ModelEvent, ModelEventDispatcher},
-    },
-    ui_components::{blended_colors, icons::Icon},
-    view_components::action_button::{
-        ActionButton, ActionButtonTheme, ButtonSize, KeystrokeSource, TooltipAlignment,
-    },
+use {
+    crate::settings::InputModeSettings, crate::terminal::TerminalModel,
+    crate::terminal::model_events::ModelEvent, crate::terminal::model_events::ModelEventDispatcher,
+    crate::view_components::action_button::ActionButton,
+    crate::view_components::action_button::ActionButtonTheme,
+    crate::view_components::action_button::ButtonSize,
+    crate::view_components::action_button::KeystrokeSource,
+    crate::view_components::action_button::TooltipAlignment, warp_core::ui::icons::Icon,
 };
 
 use super::{RichContentInsertionPosition, TerminalAction, TerminalView};
@@ -304,8 +302,8 @@ impl WarpifyFooterButtonTheme {
         } else {
             pick_best_foreground_color(
                 bg,
-                blended_colors::neutral_2(appearance.theme()),
-                blended_colors::neutral_6(appearance.theme()),
+                internal_colors::neutral_2(appearance.theme()),
+                internal_colors::neutral_6(appearance.theme()),
                 contrast,
             )
         }
@@ -318,7 +316,7 @@ impl ActionButtonTheme for WarpifyFooterButtonTheme {
     }
 
     fn border(&self, appearance: &Appearance) -> Option<ColorU> {
-        let color = blended_colors::neutral_3(appearance.theme());
+        let color = internal_colors::neutral_3(appearance.theme());
         if let Some(bg) = self.inferred_alt_screen_bg() {
             return Some(Self::contrast_adjusted_color(
                 bg,

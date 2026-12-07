@@ -2,9 +2,9 @@ use diesel::associations::HasTable;
 use diesel::{SqliteConnection, prelude::*, result::Error};
 use std::collections::HashMap;
 
-use super::model::{AgentConversation, AgentConversationData};
-use crate::persistence::model::AgentConversationRecord;
-use crate::persistence::schema::{self, agent_conversations};
+use persistence::model::AgentConversationRecord;
+use persistence::model::{AgentConversation, AgentConversationData};
+use persistence::{schema, schema::agent_conversations};
 
 #[derive(Debug, Insertable, AsChangeset)]
 #[diesel(table_name = agent_conversations)]

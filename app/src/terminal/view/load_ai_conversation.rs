@@ -21,41 +21,33 @@ use crate::terminal::model_events::ModelEventDispatcher;
 use crate::util::bindings::keybinding_name_to_keystroke;
 use chrono::{DateTime, Local};
 
-use crate::ai::agent::AIAgentActionResultType;
-use crate::ai::agent::CreateDocumentsRequest;
-use crate::ai::agent::{
-    AIAgentAction, AIAgentActionType, AIAgentOutputMessage, AIAgentOutputMessageType,
-    CreateDocumentsResult, EditDocumentsResult,
-};
 use crate::ai::ai_document_view::DEFAULT_PLANNING_DOCUMENT_TITLE;
 use crate::ai::document::ai_document_model::AIDocumentModel;
-use crate::{
-    ai::{
-        agent::{
-            AIAgentExchange, AIAgentExchangeId, AIAgentOutput,
-            conversation::{AIConversation, AIConversationId},
-        },
-        blocklist::{
-            AIBlock, BlocklistAIActionModel, BlocklistAIController, ClientIdentifiers,
-            history_model::BlocklistAIHistoryModel, model::AIBlockModelImpl,
-        },
-        get_relevant_files::controller::GetRelevantFilesController,
-        restored_conversations::RestoredAgentConversations,
-    },
-    terminal::{
-        find::TerminalFindModel,
-        model::{
-            blocks::RichContentItem, session::active_session::ActiveSession,
-            terminal_model::BlockIndex,
-        },
-        view::{
-            AIBlockMetadata, Event, RichContent, RichContentInsertionPosition, RichContentMetadata,
-            TerminalView,
-        },
-    },
-};
+use ai::agent::action::CreateDocumentsRequest;
+use ai::agent::action_result::AIAgentActionResultType;
 use warpui::units::IntoPixels;
 use warpui::{ModelHandle, SingletonEntity};
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::agent::AIAgentOutputMessage,
+    crate::ai::agent::AIAgentOutputMessageType, ai::agent::action::AIAgentActionType,
+    ai::agent::action_result::CreateDocumentsResult, ai::agent::action_result::EditDocumentsResult,
+};
+use {
+    crate::ai::agent::AIAgentExchange, crate::ai::agent::AIAgentExchangeId,
+    crate::ai::agent::AIAgentOutput, crate::ai::agent::conversation::AIConversation,
+    crate::ai::blocklist::AIBlock, crate::ai::blocklist::BlocklistAIActionModel,
+    crate::ai::blocklist::BlocklistAIController, crate::ai::blocklist::ClientIdentifiers,
+    crate::ai::blocklist::history_model::BlocklistAIHistoryModel,
+    crate::ai::blocklist::model::AIBlockModelImpl,
+    crate::ai::get_relevant_files::controller::GetRelevantFilesController,
+    crate::ai::restored_conversations::RestoredAgentConversations,
+    crate::terminal::find::TerminalFindModel, crate::terminal::model::blocks::RichContentItem,
+    crate::terminal::model::session::active_session::ActiveSession,
+    crate::terminal::view::AIBlockMetadata, crate::terminal::view::Event,
+    crate::terminal::view::RichContent, crate::terminal::view::RichContentInsertionPosition,
+    crate::terminal::view::RichContentMetadata, crate::terminal::view::TerminalView,
+    ai_types::AIConversationId, warp_terminal::model::BlockIndex,
+};
 
 /// Describes restore-context setup state for directory reconciliation and hinting.
 #[derive(Clone, Debug, PartialEq, Eq)]

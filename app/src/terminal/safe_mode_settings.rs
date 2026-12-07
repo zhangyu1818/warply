@@ -1,7 +1,7 @@
 use settings::{Setting, SupportedPlatforms, macros::define_settings_group};
 use warpui::{AppContext, SingletonEntity};
 
-use crate::terminal::model::ObfuscateSecrets;
+use crate::terminal::model::secrets::ObfuscateSecrets;
 
 /// How secrets should be displayed in the block list
 #[derive(

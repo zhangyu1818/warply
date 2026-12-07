@@ -1,10 +1,10 @@
-use crate::ai::agent::conversation::AIConversationId;
 use crate::launch_configs::launch_config::LaunchConfig;
 use crate::object_ids::SyncId;
 use crate::search::command_palette::new_session::{NewSessionOption, NewSessionOptionId};
 use crate::search::mixer::SearchMixer;
 use crate::util::bindings::CommandBinding;
 use crate::workspace::PaneViewLocator;
+use ai_types::AIConversationId;
 use std::sync::Arc;
 use strum_macros::IntoStaticStr;
 use warp_util::path::LineAndColumnArg;

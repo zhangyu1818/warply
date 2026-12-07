@@ -40,14 +40,13 @@ use warpui::{
 };
 
 use crate::ui_components::buttons::icon_button;
-use crate::ui_components::icons::Icon as UiIcon;
+use warp_core::ui::icons::Icon as UiIcon;
 
-use crate::util::color::{MinimumAllowedContrast, Opacity};
-use crate::{
-    appearance::Appearance,
-    terminal::view::TerminalAction,
-    themes::theme::Blend,
-    util::color::{ContrastingColor, coloru_with_opacity},
+use warp_core::ui::color::{Opacity, contrast::MinimumAllowedContrast};
+use {
+    crate::terminal::view::TerminalAction, warp_core::ui::appearance::Appearance,
+    warp_core::ui::color::ContrastingColor, warp_core::ui::color::blend::Blend,
+    warp_core::ui::color::coloru_with_opacity,
 };
 
 pub const INLINE_BANNER_BUTTON_PADDING: f32 = 4.0;
@@ -373,12 +372,12 @@ fn render_inline_block_list_banner(
             theme
                 .accent()
                 .with_opacity(40)
-                .blend(&crate::themes::theme::Fill::Solid(ColorU::new(
+                .blend(&warp_core::ui::theme::Fill::Solid(ColorU::new(
                     0, 0, 0, 153,
                 )))
         }
         InlineBannerStyle::VeryLowPriority => {
-            crate::themes::theme::Fill::Solid(ColorU::new(0, 0, 0, 51))
+            warp_core::ui::theme::Fill::Solid(ColorU::new(0, 0, 0, 51))
         }
     };
     Container::new(Clipped::new(banner.finish()).finish())

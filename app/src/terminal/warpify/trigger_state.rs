@@ -5,18 +5,17 @@ use warpui::{
     r#async::SpawnedFutureHandle,
 };
 
-use crate::terminal::{
-    TerminalModel, TerminalView,
-    model::{
-        ansi::SystemDetails,
-        block::BlockId,
-        terminal_model::{SubshellInitializationInfo, TmuxInstallationState},
-    },
-    settings::TerminalSettings,
-    shell::ShellType,
-    ssh::{error::SshErrorBlock, install_tmux::SshInstallTmuxBlock, warpify::SshWarpifyBlock},
-};
 use std::{collections::HashMap, sync::Arc};
+use {
+    crate::terminal::TerminalModel, crate::terminal::TerminalView,
+    crate::terminal::model::ansi::SystemDetails,
+    crate::terminal::model::terminal_model::SubshellInitializationInfo,
+    crate::terminal::model::terminal_model::TmuxInstallationState,
+    crate::terminal::settings::TerminalSettings, crate::terminal::ssh::error::SshErrorBlock,
+    crate::terminal::ssh::install_tmux::SshInstallTmuxBlock,
+    crate::terminal::ssh::warpify::SshWarpifyBlock, warp_terminal::model::BlockId,
+    warp_terminal::shell::ShellType,
+};
 
 use super::success_block::WarpifySuccessBlock;
 

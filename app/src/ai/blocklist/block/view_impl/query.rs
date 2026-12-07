@@ -22,11 +22,11 @@ use warpui::{
 use super::common::{FindContext, render_query_text};
 use crate::ai::blocklist::AttachmentType;
 use crate::ai::blocklist::block::view_impl::common::UserQueryProps;
-use crate::appearance::Appearance;
 use crate::util::time_format::format_message_timestamp;
-use crate::{
-    ai::blocklist::block::{DetectedLinksState, SecretRedactionState},
-    ui_components::{blended_colors, icons::Icon},
+use warp_core::ui::appearance::Appearance;
+use {
+    crate::ai::blocklist::block::DetectedLinksState,
+    crate::ai::blocklist::block::SecretRedactionState, warp_core::ui::icons::Icon,
 };
 
 /// Width of the accent ring drawn around the user query while agent-view transcript
@@ -172,7 +172,7 @@ fn render_attachments(
                 }),
                 font_family_id: Some(appearance.ui_font_family()),
                 font_size: Some(appearance.monospace_font_size()),
-                font_color: Some(blended_colors::text_sub(
+                font_color: Some(internal_colors::text_sub(
                     appearance.theme(),
                     appearance.theme().background(),
                 )),
@@ -183,7 +183,7 @@ fn render_attachments(
             },
         )
         .with_icon(icon.to_warpui_icon(
-            blended_colors::text_sub(appearance.theme(), appearance.theme().background()).into(),
+            internal_colors::text_sub(appearance.theme(), appearance.theme().background()).into(),
         ))
         .build()
         .finish()

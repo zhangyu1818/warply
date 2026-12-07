@@ -1,3 +1,5 @@
+#[cfg(test)]
+use crate::cloud_object::model::persistence::CloudModel;
 use std::{collections::HashMap, sync::Arc};
 
 use chrono::Local;
@@ -5,20 +7,13 @@ use lazy_static::lazy_static;
 use regex::Regex;
 use warpui::{AppContext, SingletonEntity};
 
-use crate::{
-    ai::{
-        agent::{
-            AIAgentAttachment, AIAgentContext, DocumentContentAttachmentSource,
-            conversation::AIConversationId,
-        },
-        block_context::BlockContext,
-        blocklist::BlocklistAIContextModel,
-        document::ai_document_model::{AIDocumentId, AIDocumentModel},
-    },
-    terminal::{
-        TerminalView,
-        model::{block::BlockId, session::active_session::ActiveSession},
-    },
+use {
+    crate::ai::agent::AIAgentAttachment, crate::ai::agent::AIAgentContext,
+    crate::ai::agent::DocumentContentAttachmentSource, crate::ai::block_context::BlockContext,
+    crate::ai::blocklist::BlocklistAIContextModel,
+    crate::ai::document::ai_document_model::AIDocumentModel, crate::terminal::TerminalView,
+    crate::terminal::model::session::active_session::ActiveSession, ai::document::AIDocumentId,
+    ai_types::AIConversationId, warp_terminal::model::BlockId,
 };
 
 lazy_static! {
@@ -213,15 +208,14 @@ mod tests {
     use warpui::{App, EntityId, ModelHandle};
 
     use super::*;
-    use crate::ai::agent::conversation::AIConversationId;
     use crate::ai::blocklist::agent_view::{AgentViewController, EphemeralMessageModel};
-    use crate::appearance::Appearance;
-    use crate::cloud_object::model::persistence::CloudModel;
     use crate::terminal::color::{self, Colors};
     use crate::terminal::event_listener::ChannelEventListener;
     use crate::terminal::model::TerminalModel;
     use crate::terminal::model::test_utils::block_size;
     use crate::test_util::settings::initialize_settings_for_tests;
+    use ai_types::AIConversationId;
+    use warp_core::ui::appearance::Appearance;
 
     fn build_test_context_model(app: &mut App) -> ModelHandle<BlocklistAIContextModel> {
         let terminal_model = Arc::new(FairMutex::new(TerminalModel::new_for_test(

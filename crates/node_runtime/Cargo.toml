@@ -12,7 +12,6 @@ local_fs = []
 [dependencies]
 anyhow = { workspace = true }
 async-fs = { workspace = true }
-async-trait = { workspace = true }
 cfg-if = { workspace = true }
 command.workspace = true
 flate2 = "1.0"

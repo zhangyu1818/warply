@@ -1,7 +1,7 @@
 use std::sync::Arc;
+use warp_core::ui::theme::color::internal_colors;
 
 use parking_lot::RwLock;
-use warp_core::{features::FeatureFlag, semantic_selection::SemanticSelection};
 use warpui::{
     AppContext, Element, Entity, EntityId, SingletonEntity, TypedActionView, View, ViewContext,
     ViewHandle,
@@ -11,13 +11,16 @@ use warpui::{
     },
     fonts::{Properties, Style, Weight},
 };
+use {warp_core::semantic_selection::SemanticSelection, warp_features::FeatureFlag};
 
-use crate::{
-    ai::blocklist::block::view_impl::{CONTENT_HORIZONTAL_PADDING, CONTENT_ITEM_VERTICAL_MARGIN},
-    appearance::Appearance,
-    terminal::{block_list_element::BlockListMenuSource, view::TerminalAction},
-    ui_components::{blended_colors, icons::Icon},
-    view_components::action_button::{ActionButton, ButtonSize, NakedTheme},
+use {
+    crate::ai::blocklist::block::view_impl::CONTENT_HORIZONTAL_PADDING,
+    crate::ai::blocklist::block::view_impl::CONTENT_ITEM_VERTICAL_MARGIN,
+    crate::terminal::block_list_element::BlockListMenuSource,
+    crate::terminal::view::TerminalAction, crate::view_components::action_button::ActionButton,
+    crate::view_components::action_button::ButtonSize,
+    crate::view_components::action_button::NakedTheme, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons::Icon,
 };
 
 /// Renders a pending user query block with dimmed text and a "Queued" badge.
@@ -123,7 +126,7 @@ impl View for PendingUserQueryBlock {
     fn render(&self, app: &AppContext) -> Box<dyn Element> {
         let appearance = Appearance::as_ref(app);
         let theme = appearance.theme();
-        let dimmed_color = blended_colors::text_sub(theme, theme.surface_1());
+        let dimmed_color = internal_colors::text_sub(theme, theme.surface_1());
 
         let properties = Properties {
             style: Style::Normal,

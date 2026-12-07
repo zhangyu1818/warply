@@ -8,21 +8,27 @@ use futures::channel::oneshot;
 use parking_lot::FairMutex;
 use warpui::{App, EntityId};
 
-use crate::ai::agent::conversation::AIConversationId;
-use crate::ai::agent::task::TaskId;
-use crate::ai::agent::{
-    AIAgentAction, AIAgentActionResultType, AIAgentActionType, ReadShellCommandOutputResult,
-    RequestCommandOutputResult, ShellCommandDelay, TransferShellCommandControlToUserResult,
-};
 use crate::terminal::event::{BlockMetadataReceivedEvent, BlockWorkingDirectoryUpdatedEvent};
-use crate::terminal::model::block::{BlockId, BlockMetadata, BlockState, CURSOR_MARKER};
 use crate::terminal::model::session::Sessions;
 use crate::terminal::model::session::active_session::ActiveSession;
-use crate::terminal::model::terminal_model::{BlockIndex, TerminalModel};
 use crate::terminal::model_events::{ModelEvent, ModelEventDispatcher};
 use crate::test_util::terminal::initialize_app_for_terminal_view;
+use ai_types::AIConversationId;
+use ai_types::TaskId;
+use {
+    crate::ai::agent::AIAgentAction, ai::agent::action::AIAgentActionType,
+    ai::agent::action::ShellCommandDelay, ai::agent::action_result::AIAgentActionResultType,
+    ai::agent::action_result::ReadShellCommandOutputResult,
+    ai::agent::action_result::RequestCommandOutputResult,
+    ai::agent::action_result::TransferShellCommandControlToUserResult,
+};
+use {
+    crate::terminal::model::block::BlockMetadata, crate::terminal::model::block::BlockState,
+    crate::terminal::model::block::CURSOR_MARKER, warp_terminal::model::BlockId,
+};
+use {crate::terminal::model::terminal_model::TerminalModel, warp_terminal::model::BlockIndex};
 
-use super::super::{AnyActionExecution, ExecuteActionInput};
+use super::{AnyActionExecution, ExecuteActionInput};
 use super::{BlockSelector, ShellCommandExecutor, ShellCommandExecutorEvent};
 
 #[test]

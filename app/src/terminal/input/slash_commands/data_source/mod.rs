@@ -26,19 +26,15 @@ use crate::terminal::model::session::SessionType;
 
 use super::AcceptSlashCommandOrSavedPrompt;
 use crate::{
-    ai::blocklist::{
-        BlocklistAIHistoryEvent,
-        agent_view::{AgentViewController, AgentViewControllerEvent},
-        block::cli_controller::{CLISubagentController, CLISubagentEvent},
-    },
-    search::{
-        SyncDataSource,
-        slash_command_menu::{
-            SlashCommandId, StaticCommand, static_commands::commands::COMMAND_REGISTRY,
-        },
-    },
-    settings::{AISettings, AISettingsChangedEvent, InputSettings, InputSettingsChangedEvent},
-    terminal::model::session::active_session::{ActiveSession, ActiveSessionEvent},
+    ai::blocklist::BlocklistAIHistoryEvent, ai::blocklist::agent_view::AgentViewController,
+    ai::blocklist::agent_view::AgentViewControllerEvent,
+    ai::blocklist::block::cli_controller::CLISubagentController,
+    ai::blocklist::block::cli_controller::CLISubagentEvent, search::mixer::SyncDataSource,
+    search::slash_command_menu::SlashCommandId, search::slash_command_menu::StaticCommand,
+    search::slash_command_menu::static_commands::commands::COMMAND_REGISTRY, settings::AISettings,
+    settings::AISettingsChangedEvent, settings::InputSettings, settings::InputSettingsChangedEvent,
+    terminal::model::session::active_session::ActiveSession,
+    terminal::model::session::active_session::ActiveSessionEvent,
 };
 
 pub struct DataSourceArgs {

@@ -8,7 +8,7 @@
 //! (`code_review::diff_state`, `util::git`) that are not available in the crate.
 use std::sync::Arc;
 
-use super::proto;
+use ::remote_server::proto;
 use warp_util::standardized_path::StandardizedPath;
 
 use crate::code_review::diff_size_limits::{DiffSize, MAX_DIFF_SIZE, UnrenderableReason};

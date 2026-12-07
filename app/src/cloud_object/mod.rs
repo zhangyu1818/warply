@@ -1,16 +1,15 @@
 use self::{breadcrumbs::ContainingObject, model::persistence::CloudModel};
-use crate::{
-    appearance::Appearance,
-    drive::{CloudObjectTypeAndId, items::LocalObjectItem},
-    identity::LocalIdentityProvider,
-    object_ids::{ClientId, HashableId, HashedSqliteId, ObjectUid, SyncId, ToServerId},
-    persistence::ModelEvent,
-    util::time_format::format_approx_duration_from_now_utc,
-    workflows::WorkflowSource,
-};
 use derivative::Derivative;
 use std::{any::Any, collections::HashSet, fmt::Debug, sync::Arc};
 use warpui::{AppContext, SingletonEntity};
+use {
+    crate::drive::CloudObjectTypeAndId, crate::drive::items::LocalObjectItem,
+    crate::identity::LocalIdentityProvider, crate::object_ids::ClientId,
+    crate::object_ids::HashableId, crate::object_ids::HashedSqliteId, crate::object_ids::ObjectUid,
+    crate::object_ids::SyncId, crate::object_ids::ToServerId, crate::persistence::ModelEvent,
+    crate::util::time_format::format_approx_duration_from_now_utc,
+    crate::workflows::WorkflowSource, warp_core::ui::appearance::Appearance,
+};
 
 pub mod breadcrumbs;
 pub mod model;

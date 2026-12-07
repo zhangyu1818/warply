@@ -3,11 +3,10 @@ use std::collections::HashMap;
 use chrono::{DateTime, Duration, Utc};
 use warpui::{Entity, ModelContext, SingletonEntity};
 
-use crate::{
-    object_ids::{HashedSqliteId, ObjectUid, parse_sqlite_id_to_uid},
-    persistence::model::PersistedObjectAction,
+use {
+    crate::object_ids::HashedSqliteId, crate::object_ids::ObjectUid,
+    crate::object_ids::parse_sqlite_id_to_uid, persistence::model::PersistedObjectAction,
 };
-
 pub enum ObjectActionsEvent {}
 
 /// The type of action that occurred on an object, such as an execution, selection, so on

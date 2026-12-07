@@ -7,17 +7,6 @@ use std::sync::Arc;
 use instant::Instant;
 use pathfinder_geometry::vector::vec2f;
 
-use crate::{
-    editor::{
-        EditorOptions, EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys,
-        TextOptions,
-    },
-    ui_components::icons::Icon,
-    view_components::copyable_text_field::{
-        COPY_FEEDBACK_DURATION, CopyButtonPlacement, CopyableTextFieldConfig,
-        render_copyable_text_field,
-    },
-};
 use fuzzy_match::{FuzzyMatchResult, match_indices_case_insensitive};
 use warp_core::ui::theme::color::internal_colors;
 use warp_core::ui::{appearance::Appearance, builder::MIN_FONT_SIZE, theme::Fill};
@@ -43,6 +32,15 @@ use warpui::{
     elements::Highlight,
     fonts::{Properties, Weight},
     ui_components::components::{Coords, UiComponentStyles},
+};
+use {
+    crate::editor::EditorOptions, crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::PropagateAndNoOpNavigationKeys, crate::editor::TextOptions,
+    crate::view_components::copyable_text_field::COPY_FEEDBACK_DURATION,
+    crate::view_components::copyable_text_field::CopyButtonPlacement,
+    crate::view_components::copyable_text_field::CopyableTextFieldConfig,
+    crate::view_components::copyable_text_field::render_copyable_text_field,
+    warp_core::ui::icons::Icon,
 };
 
 use warpui::r#async::Timer;

@@ -5,16 +5,12 @@ use chrono::{DateTime, Local};
 use history_model::{BlocklistAIHistoryEvent, BlocklistAIHistoryModel};
 use warpui::{AppContext, SingletonEntity, View, ViewContext};
 
-use crate::ai::{
-    agent::{
-        AIAgentExchange, AIAgentExchangeId, AIAgentInput, AIAgentOutputStatus,
-        FinishedAIAgentOutput, Shared, conversation::AIConversationId,
-    },
-    blocklist::{
-        history_model,
-        model::{AIRequestType, PassiveRequestType},
-    },
-    llms::LLMId,
+use {
+    crate::ai::agent::AIAgentExchange, crate::ai::agent::AIAgentExchangeId,
+    crate::ai::agent::AIAgentInput, crate::ai::agent::AIAgentOutputStatus,
+    crate::ai::agent::FinishedAIAgentOutput, crate::ai::agent::Shared,
+    crate::ai::blocklist::history_model, crate::ai::blocklist::model::AIRequestType,
+    crate::ai::blocklist::model::PassiveRequestType, ai::llm_id::LLMId, ai_types::AIConversationId,
 };
 
 use super::{AIBlockModel, AIBlockOutputStatus, OutputStatusUpdateCallback};

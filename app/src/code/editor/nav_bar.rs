@@ -15,11 +15,11 @@ use warpui::{
     units::IntoPixels,
 };
 
-use crate::{
-    editor::InteractionState,
-    ui_components::icons::Icon,
-    view_components::action_button::{ActionButton, ButtonSize, NakedTheme},
-    view_components::find::FIND_BAR_PADDING,
+use {
+    crate::editor::InteractionState, crate::view_components::action_button::ActionButton,
+    crate::view_components::action_button::ButtonSize,
+    crate::view_components::action_button::NakedTheme,
+    crate::view_components::find::FIND_BAR_PADDING, warp_core::ui::icons::Icon,
 };
 
 use super::model::{CodeEditorModel, CodeEditorModelEvent};

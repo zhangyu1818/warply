@@ -4,7 +4,7 @@ use std::sync::Arc;
 
 use warpui::text_layout;
 
-use crate::editor::{Point, view::DisplayPoint};
+use {crate::editor::view::DisplayPoint, warpui::text::point::Point};
 
 #[derive(PartialEq, Eq, PartialOrd, Ord, Clone, Copy, Debug)]
 pub struct SoftWrapPoint(Point);

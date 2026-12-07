@@ -1,19 +1,19 @@
 //! This module contains the code for the editable accept autosuggestion keybinding
 //! shown inline in the input.
-use crate::appearance::Appearance;
 use crate::editor::ACCEPT_AUTOSUGGESTION_KEYBINDING_NAME;
 use crate::menu::{Menu, MenuItemFields};
 use crate::settings_view::keybindings::{KeybindingChangedEvent, KeybindingChangedNotifier};
 use crate::terminal::input::OPEN_COMPLETIONS_KEYBINDING_NAME;
-use crate::ui_components::blended_colors;
-use crate::ui_components::icons::Icon;
 use crate::util::bindings::{
     keybinding_name_to_keystroke, reset_keybinding_to_default, set_custom_keybinding,
 };
 use crate::workspace::WorkspaceAction;
 use lazy_static::lazy_static;
 use pathfinder_geometry::vector::vec2f;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons::Icon;
 use warp_core::ui::theme::Fill;
+use warp_core::ui::theme::color::internal_colors;
 use warpui::ViewContext;
 use warpui::elements::{Border, ChildView, Flex, ParentElement};
 use warpui::elements::{
@@ -72,7 +72,7 @@ impl AcceptAutosuggestionKeybinding {
         let select_keybinding_menu = ctx.add_typed_action_view(|ctx| {
             Menu::new().with_border(
                 Border::all(1.)
-                    .with_border_color(blended_colors::neutral_4(Appearance::as_ref(ctx).theme())),
+                    .with_border_color(internal_colors::neutral_4(Appearance::as_ref(ctx).theme())),
             )
         });
         let right_arrow = Keystroke::parse("right").expect("can parse keystroke");
@@ -250,7 +250,7 @@ impl View for AcceptAutosuggestionKeybinding {
         let height =
             EditorElement::cursor_height(appearance.monospace_font_size(), line_height_ratio)
                 .max(AUTOSUGGESTION_HINT_MINIMUM_HEIGHT);
-        let disabled_color = blended_colors::semantic_text_disabled(appearance.theme());
+        let disabled_color = internal_colors::semantic_text_disabled(appearance.theme());
         // If there's no keybinding set, right arrow always works.
         let keystroke = self
             .accept_autosuggestion_keybinding
@@ -279,11 +279,11 @@ impl View for AcceptAutosuggestionKeybinding {
             let (font_color, background_color) = if is_menu_open || state.is_hovered() {
                 (
                     appearance.theme().background().into(),
-                    Some(blended_colors::semantic_text_disabled(appearance.theme())),
+                    Some(internal_colors::semantic_text_disabled(appearance.theme())),
                 )
             } else {
                 (
-                    blended_colors::semantic_text_disabled(appearance.theme()),
+                    internal_colors::semantic_text_disabled(appearance.theme()),
                     None,
                 )
             };

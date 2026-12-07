@@ -100,7 +100,7 @@ mod binary_detection {
 
 mod path_shell_quoting {
     use super::super::{build_is_file_path_command, build_is_git_repository_command};
-    use crate::terminal::shell::ShellType;
+    use warp_terminal::shell::ShellType;
 
     #[test]
     fn is_file_path_quotes_posix_path_as_single_argument() {
@@ -166,8 +166,6 @@ mod hooks {
         BlocklistAIActionExecutor, BlocklistAIActionExecutorEvent, NotExecutedReason,
         TryExecuteResult,
     };
-    use crate::ai::agent::conversation::AIConversationId;
-    use crate::ai::agent::{AIAgentAction, AIAgentActionResultType};
     use crate::ai::blocklist::hooks::pre_tool::{PreToolHookState, cached_state};
     use crate::ai::blocklist::hooks::test_utils::{
         HookTestApp, hook_test_app, init_project_action, let_background_work_settle, settle,
@@ -176,6 +174,8 @@ mod hooks {
     use crate::ai::blocklist::hooks::{pre_tool, tool_result};
     use crate::ai::get_relevant_files::controller::GetRelevantFilesController;
     use crate::terminal::model::terminal_model::TerminalModel;
+    use ai_types::AIConversationId;
+    use {crate::ai::agent::AIAgentAction, ai::agent::action_result::AIAgentActionResultType};
 
     /// Executor events in the order they were emitted, reduced to strings so sequences can be
     /// compared across runs.

@@ -15,7 +15,7 @@ use warp_completer::completer::{CommandExitStatus, CommandOutput};
 #[cfg(test)]
 use std::sync::Arc;
 
-use crate::terminal::shell::ShellType;
+use warp_terminal::shell::ShellType;
 
 use super::ContextChipKind;
 

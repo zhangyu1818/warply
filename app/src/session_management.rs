@@ -6,11 +6,11 @@ use warpui::{AppContext, Entity, EntityId, WindowId};
 
 use crate::context_chips::prompt_snapshot::PromptSnapshot;
 use crate::terminal::model::blockgrid::BlockGrid;
-use crate::themes::theme::AnsiColorIdentifier;
 use crate::{
     pane_group::PaneId,
     workspace::{PaneViewLocator, Workspace},
 };
+use warp_core::ui::theme::AnsiColorIdentifier;
 
 /// Contains session metadata, including a prompt and running command (if there is one).
 #[derive(Clone)]

@@ -140,8 +140,6 @@ dependencies = [
  "async-lock",
  "async-process",
  "async-trait",
- "base16ct",
- "bincode",
  "bytes",
  "cfg-if",
  "chrono",
@@ -158,13 +156,10 @@ dependencies = [
  "itertools 0.14.0",
  "languages",
  "lazy_static",
- "line-span",
  "log",
  "nix 0.26.4",
  "notify-debouncer-full",
  "persistence",
- "priority-queue",
- "prost-types",
  "rayon",
  "regex",
  "repo_metadata",
@@ -187,6 +182,7 @@ dependencies = [
  "uuid",
  "virtual-fs",
  "warp_core",
+ "warp_features",
  "warp_terminal",
  "warp_util",
  "warpui",
@@ -1273,12 +1269,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "base16ct"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4c7f02d4ea65f2c1853089ffd8d2787bdbc63de2f0d29dedbcf8ccdfa0ccd4cf"
-
-[[package]]
 name = "base64"
 version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1760,9 +1750,9 @@ checksum = "fd16c4719339c4530435d38e511904438d07cce7950afa3718a84ac36c10e89e"
 
 [[package]]
 name = "cfg_aliases"
-version = "0.2.1"
+version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724"
+checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
 name = "chrono"
@@ -1972,17 +1962,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fde0e0ec90c9dfb3b4b1a0891a7dcd0e2bffde2f7efed5fe7c9bb00e5bfb915e"
 dependencies = [
  "windows-sys 0.59.0",
-]
-
-[[package]]
-name = "comfy-table"
-version = "7.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b03b7db8e0b4b2fdad6c551e634134e99ec000e5c8c3b6856c65e8bbaded7a3b"
-dependencies = [
- "crossterm",
- "unicode-segmentation",
- "unicode-width 0.2.1",
 ]
 
 [[package]]
@@ -2259,21 +2238,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "crc"
-version = "3.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5eb8a2a1cd12ab0d987a5d5e825195d372001a4094a0376319d5a0ad71c1ba0d"
-dependencies = [
- "crc-catalog",
-]
-
-[[package]]
-name = "crc-catalog"
-version = "2.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "19d374276b40fb8bbdee95aef7c7fa6b5316ec764510eb64b8dd0e2ed0d7e7f5"
-
-[[package]]
 name = "crc32fast"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2353,33 +2317,6 @@ name = "crossbeam-utils"
 version = "0.8.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28"
-
-[[package]]
-name = "crossterm"
-version = "0.29.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d8b9f2e4c67f833b660cdb0a3523065869fb35570177239812ed4c905aeff87b"
-dependencies = [
- "bitflags 2.9.4",
- "crossterm_winapi",
- "derive_more 2.0.1",
- "document-features",
- "mio",
- "parking_lot",
- "rustix 1.1.6",
- "signal-hook",
- "signal-hook-mio",
- "winapi",
-]
-
-[[package]]
-name = "crossterm_winapi"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "acdd7c62a3665c7f6830a51635d9ac9b23ed385797f70a83bb8bafe9c572ab2b"
-dependencies = [
- "winapi",
-]
 
 [[package]]
 name = "crunchy"
@@ -2688,17 +2625,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "derive-new"
-version = "0.5.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3418329ca0ad70234b9735dc4ceed10af4df60eff9c8e7b06cb5e520d92c3535"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 1.0.109",
-]
-
-[[package]]
 name = "derive-where"
 version = "1.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2768,7 +2694,6 @@ version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bda628edc44c4bb645fbe0f758797143e4e07926f7ebf4e9bdfbd3d2ce621df3"
 dependencies = [
- "convert_case 0.7.1",
  "proc-macro2",
  "quote",
  "syn 2.0.117",
@@ -2973,15 +2898,6 @@ dependencies = [
  "cfg-if",
  "libc",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "document-features"
-version = "0.2.12"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4b8a88685455ed29a21542a33abd9cb6510b6b129abadabdcef0f4c55bc8f61"
-dependencies = [
- "litrs",
 ]
 
 [[package]]
@@ -4785,20 +4701,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "inquire"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2628910d0114e9139056161d8644a2026be7b117f8498943f9437748b04c9e0a"
-dependencies = [
- "bitflags 2.9.4",
- "crossterm",
- "dyn-clone",
- "fuzzy-matcher",
- "unicode-segmentation",
- "unicode-width 0.2.1",
-]
-
-[[package]]
 name = "instant"
 version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4812,7 +4714,6 @@ name = "integration"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "backtrace",
  "cfg-if",
  "chrono",
  "clap",
@@ -4834,7 +4735,6 @@ dependencies = [
  "serde",
  "serde_json",
  "settings",
- "simplelog",
  "strum 0.27.1",
  "strum_macros 0.27.1",
  "sum_tree",
@@ -4845,6 +4745,8 @@ dependencies = [
  "warp-workflows",
  "warp_cli",
  "warp_core",
+ "warp_features",
+ "warp_terminal",
  "warpui",
  "warpui_extras",
  "whoami",
@@ -5413,12 +5315,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "834e592123b39b7b3ba3fdc4b7e4822fad3ced449010f8229f843fe6dd1a33f1"
 
 [[package]]
-name = "line-span"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "29fc123b2f6600099ca18248f69e3ee02b09c4188c0d98e9a690d90dec3e408a"
-
-[[package]]
 name = "linked-hash-map"
 version = "0.5.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5443,32 +5339,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4ee93343901ab17bd981295f2cf0026d4ad018c7c31ba84549a4ddbb47a45104"
 
 [[package]]
-name = "litrs"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "11d3d7f243d5c5a8b9bb5d6dd2b1602c0cb0b9db1621bafc7ed66e35ff9fe092"
-
-[[package]]
 name = "local_object_model"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "bincode",
  "chrono",
  "derivative",
  "diesel",
  "itertools 0.14.0",
  "lasso",
- "log",
- "pathfinder_geometry",
  "persistence",
  "schemars 1.0.4",
  "serde",
  "settings_value",
  "thiserror 2.0.17",
  "uuid",
- "warp_core",
- "warpui_core",
 ]
 
 [[package]]
@@ -5546,6 +5431,7 @@ dependencies = [
  "tokio",
  "url",
  "warp_core",
+ "warp_features",
  "warp_util",
  "warpui",
 ]
@@ -5561,15 +5447,6 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_repr",
-]
-
-[[package]]
-name = "lz4_flex"
-version = "0.11.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "373f5eceeeab7925e0c1098212f2fbc4d416adec9d35051a6ab251e824c1854a"
-dependencies = [
- "twox-hash",
 ]
 
 [[package]]
@@ -5651,7 +5528,6 @@ dependencies = [
  "markup5ever_rcdom",
  "nom 7.1.3",
  "serde_yaml 0.8.26",
- "thiserror 2.0.17",
 ]
 
 [[package]]
@@ -6058,7 +5934,7 @@ checksum = "74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6"
 dependencies = [
  "bitflags 2.9.4",
  "cfg-if",
- "cfg_aliases 0.2.1",
+ "cfg_aliases 0.2.2",
  "libc",
 ]
 
@@ -6070,7 +5946,7 @@ checksum = "cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d"
 dependencies = [
  "bitflags 2.9.4",
  "cfg-if",
- "cfg_aliases 0.2.1",
+ "cfg_aliases 0.2.2",
  "libc",
 ]
 
@@ -6080,7 +5956,6 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "async-fs",
- "async-trait",
  "cfg-if",
  "command",
  "flate2",
@@ -6571,16 +6446,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "os_info"
-version = "3.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "006e42d5b888366f1880eda20371fedde764ed2213dc8496f49622fa0c99cd5e"
-dependencies = [
- "log",
- "winapi",
-]
-
-[[package]]
 name = "outref"
 version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6724,15 +6589,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
-name = "permissions"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc3df056ab7701738f83b96e4852cef8bbad33b417fe42cbf5fc11f77753b2dc"
-dependencies = [
- "libc",
-]
-
-[[package]]
 name = "persistence"
 version = "0.0.0"
 dependencies = [
@@ -6791,7 +6647,7 @@ version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "67eabc2ef2a60eb7faa00097bd1ffdb5bd28e62bf39990626a582201b7a754e5"
 dependencies = [
- "siphasher 1.0.1",
+ "siphasher",
 ]
 
 [[package]]
@@ -7038,17 +6894,6 @@ dependencies = [
  "objc2",
  "objc2-foundation",
  "pin-project",
-]
-
-[[package]]
-name = "priority-queue"
-version = "2.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5676d703dda103cbb035b653a9f11448c0a7216c7926bd35fcb5865475d0c970"
-dependencies = [
- "autocfg",
- "equivalent",
- "indexmap 2.12.0",
 ]
 
 [[package]]
@@ -7324,7 +7169,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b9e20a958963c291dc322d98411f541009df2ced7b5a4f2bd52337638cfccf20"
 dependencies = [
  "bytes",
- "cfg_aliases 0.2.1",
+ "cfg_aliases 0.2.2",
  "pin-project-lite",
  "quinn-proto",
  "quinn-udp",
@@ -7364,7 +7209,7 @@ version = "0.5.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "addec6a0dcad8a8d96a771f815f0eaf55f9d1805756410b39f5fa81332574cbd"
 dependencies = [
- "cfg_aliases 0.2.1",
+ "cfg_aliases 0.2.2",
  "libc",
  "once_cell",
  "socket2",
@@ -8776,12 +8621,6 @@ dependencies = [
 
 [[package]]
 name = "siphasher"
-version = "0.3.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38b58827f4464d87d377d175e90bf58eb00fd8716ff0a62f80356b5e61555d0d"
-
-[[package]]
-name = "siphasher"
 version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "56199f7ddabf13fe5074ce809e7d3f42b42ae711800501b5b16ea82ad029c39d"
@@ -9036,7 +8875,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "695b5790b3131dafa99b3bbfd25a216edb3d216dad9ca208d4657bfb8f2abc3d"
 dependencies = [
  "kurbo",
- "siphasher 1.0.1",
+ "siphasher",
 ]
 
 [[package]]
@@ -9217,21 +9056,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "tabwriter"
-version = "1.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fce91f2f0ec87dff7e6bcbbeb267439aa1188703003c6055193c821487400432"
-dependencies = [
- "unicode-width 0.2.1",
-]
-
-[[package]]
-name = "takecell"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20f34339676cdcab560c9a82300c4c2581f68b9369aedf0fae86f2ff9565ff3e"
-
-[[package]]
 name = "tantivy"
 version = "0.26.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9256,7 +9080,7 @@ dependencies = [
  "levenshtein_automata",
  "log",
  "lru",
- "lz4_flex 0.13.0",
+ "lz4_flex",
  "measure_time",
  "memmap2",
  "once_cell",
@@ -9991,12 +9815,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "twox-hash"
-version = "2.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ea3136b675547379c4bd395ca6b938e5ad3c3d20fad76e7fe85f9e0d011419c"
-
-[[package]]
 name = "typed-arena"
 version = "2.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10061,6 +9879,7 @@ dependencies = [
  "rust-embed 8.7.2",
  "rustls",
  "warp_core",
+ "warp_features",
  "warpui",
 ]
 
@@ -10266,7 +10085,7 @@ dependencies = [
  "roxmltree 0.21.1",
  "rustybuzz",
  "simplecss",
- "siphasher 1.0.1",
+ "siphasher",
  "strict-num",
  "svgtypes",
  "tiny-skia-path",
@@ -10352,21 +10171,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "validator"
-version = "0.19.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0b4a29d8709210980a09379f27ee31549b73292c87ab9899beee1c0d3be6303"
-dependencies = [
- "idna",
- "once_cell",
- "regex",
- "serde",
- "serde_derive",
- "serde_json",
- "url",
-]
-
-[[package]]
 name = "variant_count"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10423,7 +10227,6 @@ dependencies = [
  "dunce",
  "getset",
  "tempfile",
- "typed-path 0.10.0",
 ]
 
 [[package]]
@@ -10517,7 +10320,6 @@ dependencies = [
  "chrono",
  "clap",
  "cocoa",
- "comfy-table",
  "command",
  "command-corrections",
  "computer_use",
@@ -10525,7 +10327,6 @@ dependencies = [
  "content_inspector",
  "core-foundation 0.10.1",
  "counter",
- "crc",
  "csv",
  "ctor",
  "cvt",
@@ -10544,7 +10345,6 @@ dependencies = [
  "enum-iterator",
  "env_logger",
  "event-listener",
- "field_mask",
  "flate2",
  "float-cmp",
  "futures",
@@ -10565,10 +10365,8 @@ dependencies = [
  "indexmap 2.12.0",
  "infer",
  "input_classifier",
- "inquire",
  "instant",
  "inventory",
- "ipc",
  "is_executable",
  "itertools 0.14.0",
  "jaq-all",
@@ -10586,7 +10384,6 @@ dependencies = [
  "log",
  "lsp",
  "lsp-types",
- "lz4_flex 0.11.6",
  "mach2",
  "markdown_parser",
  "memchr",
@@ -10605,20 +10402,16 @@ dependencies = [
  "objc2-foundation",
  "once_cell",
  "ordered-float 3.9.2",
- "os_info",
  "palette",
  "parking_lot",
  "paste",
  "pathfinder_color",
  "pathfinder_geometry",
- "permissions",
  "persistence",
  "pin-project",
  "plist",
  "pprof",
  "prost 0.14.3",
- "prost-build",
- "prost-types",
  "rand 0.8.6",
  "rangemap",
  "rayon",
@@ -10654,7 +10447,6 @@ dependencies = [
  "signal-hook-mio",
  "similar",
  "simple_logger",
- "siphasher 0.3.11",
  "smallvec 1.15.1",
  "smol_str",
  "static_assertions",
@@ -10665,11 +10457,9 @@ dependencies = [
  "syntax_tree",
  "syntect",
  "sysinfo",
- "tabwriter",
  "tantivy",
  "tempfile",
  "thiserror 2.0.17",
- "thousands",
  "tikv-jemallocator",
  "tokio",
  "tokio-util",
@@ -10686,7 +10476,6 @@ dependencies = [
  "urlencoding",
  "urlocator",
  "uuid",
- "validator",
  "variant_count",
  "vec1",
  "version-compare",
@@ -10700,6 +10489,7 @@ dependencies = [
  "warp_completer",
  "warp_core",
  "warp_editor",
+ "warp_features",
  "warp_files",
  "warp_logging",
  "warp_ripgrep",
@@ -10773,12 +10563,12 @@ dependencies = [
  "clap",
  "clap_complete",
  "color-print",
- "humantime",
  "jaq-all",
  "serde",
  "serial_test",
  "url",
  "warp_core",
+ "warp_features",
  "warp_util",
 ]
 
@@ -10791,7 +10581,6 @@ dependencies = [
  "async-trait",
  "clap",
  "command",
- "derive-new",
  "dirs",
  "futures",
  "fuzzy_match",
@@ -10803,7 +10592,6 @@ dependencies = [
  "memo-map",
  "regex",
  "serde",
- "shellexpand",
  "smol_str",
  "string-offset",
  "thiserror 2.0.17",
@@ -10812,6 +10600,7 @@ dependencies = [
  "warp_cli",
  "warp_completer",
  "warp_core",
+ "warp_features",
  "warp_util",
  "warpui",
 ]
@@ -10821,7 +10610,6 @@ name = "warp_core"
 version = "0.0.0"
 dependencies = [
  "anyhow",
- "asset_macro",
  "async-broadcast",
  "chrono",
  "cocoa",
@@ -10851,14 +10639,12 @@ dependencies = [
  "serde_yaml 0.8.26",
  "settings",
  "settings_value",
- "shellexpand",
  "string-offset",
  "strum 0.27.1",
  "strum_macros 0.27.1",
  "sysinfo",
  "tempfile",
  "thiserror 2.0.17",
- "url",
  "warp_features",
  "warp_util",
  "warpui",
@@ -10911,6 +10697,7 @@ dependencies = [
  "vec1",
  "vim",
  "warp_core",
+ "warp_features",
  "warp_util",
  "warpui",
 ]
@@ -10954,6 +10741,7 @@ dependencies = [
  "env_logger",
  "log",
  "warp_core",
+ "warp_features",
 ]
 
 [[package]]
@@ -11004,6 +10792,7 @@ dependencies = [
  "vte",
  "warp_completer",
  "warp_core",
+ "warp_features",
  "warp_util",
  "warpui",
 ]
@@ -11075,7 +10864,6 @@ dependencies = [
  "rand 0.8.6",
  "rust-embed 8.7.2",
  "sum_tree",
- "takecell",
  "thiserror 2.0.17",
  "vec1",
  "warpui",
@@ -11087,7 +10875,6 @@ name = "warpui_core"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "async-broadcast",
  "async-channel",
  "async-executor",
  "async-fs",
@@ -11109,10 +10896,8 @@ dependencies = [
  "float-cmp",
  "font-kit",
  "futures",
- "futures-lite 1.13.0",
  "futures-util",
  "image",
- "infer",
  "instant",
  "itertools 0.14.0",
  "lazy_static",
@@ -11138,7 +10923,6 @@ dependencies = [
  "serde",
  "serde_json",
  "settings_value",
- "similar",
  "simplelog",
  "smallvec 1.15.1",
  "string-offset",

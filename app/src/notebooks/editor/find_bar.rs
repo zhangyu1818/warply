@@ -24,15 +24,14 @@ use warpui::{
     },
 };
 
-use crate::{
-    appearance::Appearance,
-    debounce::debounce,
-    editor::{EditorView, Event as EditorEvent, SingleLineEditorOptions, TextOptions},
-    ui_components::icons::Icon,
-    view_components::find::{
-        CASE_SENSITIVE_LABEL, CASE_SENSITIVE_TOOLTIP, FIND_BAR_WIDTH, REGEX_TOGGLE_LABEL,
-        REGEX_TOGGLE_TOOLTIP,
-    },
+use {
+    crate::debounce::debounce, crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::SingleLineEditorOptions, crate::editor::TextOptions,
+    crate::view_components::find::CASE_SENSITIVE_LABEL,
+    crate::view_components::find::CASE_SENSITIVE_TOOLTIP,
+    crate::view_components::find::FIND_BAR_WIDTH, crate::view_components::find::REGEX_TOGGLE_LABEL,
+    crate::view_components::find::REGEX_TOGGLE_TOOLTIP, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons::Icon,
 };
 
 use super::{
@@ -259,7 +258,7 @@ impl FindBar {
             .ui_builder()
             .button(ButtonVariant::Text, mouse_state_handle)
             // The fill here doesn't matter, since it's overridden by the button text color.
-            .with_icon_label(icon.to_warpui_icon(crate::themes::theme::Fill::white()))
+            .with_icon_label(icon.to_warpui_icon(warp_core::ui::theme::Fill::white()))
             .with_style(base_styles)
             .with_hovered_styles(UiComponentStyles {
                 background: Some(appearance.theme().foreground_button_color().into()),

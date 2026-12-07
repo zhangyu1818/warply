@@ -6,10 +6,11 @@ use std::{
 
 use itertools::Itertools as _;
 
-use crate::terminal::model::{
-    find::RegexDFAs,
-    grid::displayed_output::{DisplaySource, DisplayedOutput, DisplayedRows},
-    index::Point,
+use {
+    crate::terminal::model::grid::displayed_output::DisplaySource,
+    crate::terminal::model::grid::displayed_output::DisplayedOutput,
+    crate::terminal::model::grid::displayed_output::DisplayedRows,
+    crate::terminal::model::index::Point, regex_dfas::RegexDFAs,
 };
 
 use super::GridHandler;

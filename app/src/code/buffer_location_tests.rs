@@ -22,6 +22,7 @@ fn init_app(app: &mut App) {
     app.add_singleton_model(|_| DetectedRepositories::default());
     app.add_singleton_model(RepoMetadataModel::new);
     app.add_singleton_model(FileModel::new);
+    app.add_singleton_model(::remote_server::manager::RemoteServerManager::new);
 }
 
 /// Returns the `GlobalBufferModel` singleton handle.

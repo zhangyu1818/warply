@@ -15,7 +15,7 @@ use warpui::r#async::block_on;
 
 use crate::datetime_ext::DateTimeExt;
 use crate::terminal::event::ExecutedExecutorCommandEvent;
-use crate::terminal::shell::{Shell, ShellType};
+use warp_terminal::shell::{Shell, ShellType};
 use warp_util::on_cancel::OnCancelFutureExt;
 
 use crate::terminal::SizeInfo;
@@ -236,7 +236,7 @@ impl InBandCommandExecutor {
                     log::warn!(
                         "Cached in-band command ID {} does not match ID of executed in-band command output {}",
                         cmd.id,
-                        &event.command_id
+                        event.command_id
                     );
                     // If the command event that we received is not for the current running command,
                     // we need to restore the command as the currently running command.

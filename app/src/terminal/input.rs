@@ -21,7 +21,6 @@ mod terminal_message_bar;
 pub mod user_query;
 use crate::ai::active_agent_views_model::ActiveAgentViewsModel;
 
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::agent::{AIAgentExchangeId, CancellationReason};
 use crate::ai::blocklist::agent_view::shortcuts::AgentShortcutViewModel;
 use crate::ai::blocklist::agent_view::{AgentViewEntryOrigin, EphemeralMessageModel};
@@ -31,7 +30,6 @@ use crate::ai::blocklist::{
     BlocklistAIActionModel, QueuedQuery, QueuedQueryEvent, QueuedQueryId, QueuedQueryModel,
     QueuedQueryOrigin, SlashCommandRequest, ai_indicator_height,
 };
-use crate::ai::document::ai_document_model::{AIDocumentId, AIDocumentVersion};
 use crate::ai::predict::prompt_suggestions::{
     has_pending_code_prompt_suggestion, is_accept_prompt_suggestion_bound_to_ctrl_enter,
 };
@@ -39,7 +37,10 @@ use crate::context_chips::spacing;
 use crate::pane_group::focus_state::PaneFocusHandle;
 use crate::prompt::editor_modal::OpenSource as PromptEditorOpenSource;
 use crate::search::slash_command_menu::static_commands::commands::{self, COMMAND_REGISTRY};
+use ai::document::{AIDocumentId, AIDocumentVersion};
+use ai_types::AIConversationId;
 
+use super::view::queued_prompts_panel::{QueuedPromptsPanelEvent, QueuedPromptsPanelView};
 #[allow(unused_imports)]
 use crate::ASSETS;
 use crate::suggestions::ignored_suggestions_model::{
@@ -74,9 +75,6 @@ use crate::terminal::prompt_render_helper::should_render_ps1_prompt;
 use crate::terminal::universal_developer_input::AtContextMenuDisabledReason;
 use crate::terminal::view::CodeDiffAction;
 use crate::terminal::view::init::{CAN_ATTACH_FILE_KEY, CLI_AGENT_SESSION_ACTIVE_KEY};
-use crate::terminal::view::queued_prompts_panel::{
-    QueuedPromptsPanelEvent, QueuedPromptsPanelView,
-};
 use crate::ui_events::PaletteSource;
 use crate::util::bindings::keybinding_name_to_normalized_string;
 #[cfg(feature = "local_fs")]
@@ -88,96 +86,85 @@ use crate::code::editor_management::CodeSource;
 
 use crate::ai::block_context::BlockContext;
 use crate::ai::blocklist::AttachmentType;
-use crate::{
-    ai::execution_context::AiExecutionContext,
-    ai::{
-        agent::AIAgentContext,
-        blocklist::{
-            BLOCK_CONTEXT_ATTACHMENT_REGEX, BlocklistAIContextEvent, BlocklistAIContextModel,
-            BlocklistAIController, BlocklistAIControllerEvent, BlocklistAIHistoryEvent,
-            BlocklistAIHistoryModel, BlocklistAIInputEvent, BlocklistAIInputModel,
-            DIFF_HUNK_ATTACHMENT_REGEX, InputConfig, InputType, PLAN_CONTEXT_ATTACHMENT_REGEX,
-        },
-        predict::next_command_model::{
-            NextCommandModel, NextCommandModelEvent, NextCommandSuggestionState,
-            ZeroStateSuggestionInfo, is_command_valid, is_next_command_enabled,
-        },
-    },
-    appearance::{Appearance, AppearanceEvent},
-    channel::{Channel, ChannelState},
-    cloud_object::model::persistence::CloudModel,
-    cmd_or_ctrl_shift,
-    code_review::diff_state::DiffMode,
-    completer::SessionContext,
-    context_chips::{
-        display::{PromptDisplay, PromptDisplayEvent},
-        display_chip::{DisplayChipConfig, PromptChipShellCommand},
-        prompt_type::PromptType,
-    },
-    debounce::debounce,
-    editor::{
-        AttachedImage as AttachedImageRawData, AutosuggestionLocation, AutosuggestionType,
-        BaselinePositionComputationMethod, CommandXRayAnchor, CursorColors, DisplayPoint,
-        EditOrigin, EditorAction, EditorDecoratorElements, EditorOptions, EditorSnapshot,
-        EditorView, Event as EditorEvent, ImageContextOptions, InteractionState,
-        MAX_IMAGES_PER_CONVERSATION, PlainTextEditorViewAction, Point as BufferPoint,
-        PropagateAndNoOpEscapeKey, PropagateAndNoOpNavigationKeys,
-        PropagateHorizontalNavigationKeys, TextColors, TextRun, default_cursor_colors,
-        position_id_for_cached_point, position_id_for_cursor, position_id_for_first_cursor,
-    },
-    features::FeatureFlag,
-    input_suggestions::{
-        Event as InputSuggestionsEvent, HistoryInputSuggestion, InputSuggestions,
-        TabCompletionsPreselectOption,
-    },
-    object_ids::SyncId,
-    prefix::longest_common_prefix,
-    resource_center::{
-        Tip, TipAction, TipHint, TipsCompleted, mark_feature_used_and_write_to_user_defaults,
-    },
-    search::{
-        QueryFilter,
-        ai_context_menu::{
-            mixer::AIContextMenuSearchableAction, search::is_valid_search_query,
-            view::AIContextMenuAction,
-        },
-    },
-    session_management::SessionNavigationPromptElements,
-    settings::{
-        AISettings, AISettingsChangedEvent, AliasExpansionSettings, AppEditorSettings,
-        AppEditorSettingsChangedEvent, InputModeSettings, InputSettings, InputSettingsChangedEvent,
-        MAX_TIMES_TO_SHOW_AUTOSUGGESTION_HINT,
-    },
-    settings_view::{SettingsSection, flags},
-    terminal::view::inline_banner::PromptSuggestionsView,
-    ui_components::{blended_colors, icons::Icon},
-    ui_events::CommandXRayTrigger,
-    user_config::WarpConfig,
-    util::bindings::{self, CustomAction},
-    util::image::MAX_IMAGE_COUNT_FOR_QUERY,
-    view_components::{DismissibleToast, ToastFlavor},
-    voltron::{
-        Voltron, VoltronEvent, VoltronFeatureView, VoltronFeatureViewHandle,
-        VoltronFeatureViewMeta, VoltronItem, VoltronMetadata,
-    },
-    workflows::{
-        self, WorkflowSelectionSource, WorkflowSource, WorkflowType,
-        aliases::WorkflowAliases,
-        command_parser::{
-            WorkflowArgumentIndex, WorkflowDisplayData, compute_workflow_display_data,
-            compute_workflow_display_data_for_history_command,
-            compute_workflow_display_data_with_overrides,
-        },
-        info_box::{
-            WORKFLOW_PARAMETER_HIGHLIGHT_COLOR, WorkflowsInfoBoxViewEvent, WorkflowsMoreInfoView,
-        },
-        local_workflows::LocalWorkflows,
-        workflow_enum::EnumVariants,
-    },
-    workspace::{
-        CommandSearchOptions, ForkFromExchange, ForkedConversationDestination, InitContent,
-        RestoreConversationLayout, ToastStack, WorkspaceAction, sync_inputs::SyncedInputState,
-    },
+use {
+    crate::ai::agent::AIAgentContext, crate::ai::blocklist::BLOCK_CONTEXT_ATTACHMENT_REGEX,
+    crate::ai::blocklist::BlocklistAIContextEvent, crate::ai::blocklist::BlocklistAIContextModel,
+    crate::ai::blocklist::BlocklistAIController, crate::ai::blocklist::BlocklistAIControllerEvent,
+    crate::ai::blocklist::BlocklistAIHistoryEvent, crate::ai::blocklist::BlocklistAIHistoryModel,
+    crate::ai::blocklist::BlocklistAIInputEvent, crate::ai::blocklist::BlocklistAIInputModel,
+    crate::ai::blocklist::DIFF_HUNK_ATTACHMENT_REGEX, crate::ai::blocklist::InputConfig,
+    crate::ai::blocklist::PLAN_CONTEXT_ATTACHMENT_REGEX,
+    crate::ai::execution_context::AiExecutionContext,
+    crate::ai::predict::next_command_model::NextCommandModel,
+    crate::ai::predict::next_command_model::NextCommandModelEvent,
+    crate::ai::predict::next_command_model::NextCommandSuggestionState,
+    crate::ai::predict::next_command_model::ZeroStateSuggestionInfo,
+    crate::ai::predict::next_command_model::is_command_valid,
+    crate::ai::predict::next_command_model::is_next_command_enabled,
+    crate::cloud_object::model::persistence::CloudModel, crate::cmd_or_ctrl_shift,
+    crate::code_review::diff_state::DiffMode, crate::completer::SessionContext,
+    crate::context_chips::display::PromptDisplay,
+    crate::context_chips::display::PromptDisplayEvent,
+    crate::context_chips::display_chip::DisplayChipConfig,
+    crate::context_chips::display_chip::PromptChipShellCommand,
+    crate::context_chips::prompt_type::PromptType, crate::debounce::debounce,
+    crate::editor::AttachedImage as AttachedImageRawData, crate::editor::AutosuggestionLocation,
+    crate::editor::AutosuggestionType, crate::editor::BaselinePositionComputationMethod,
+    crate::editor::CommandXRayAnchor, crate::editor::CursorColors, crate::editor::DisplayPoint,
+    crate::editor::EditOrigin, crate::editor::EditorAction, crate::editor::EditorDecoratorElements,
+    crate::editor::EditorOptions, crate::editor::EditorSnapshot, crate::editor::EditorView,
+    crate::editor::Event as EditorEvent, crate::editor::ImageContextOptions,
+    crate::editor::InteractionState, crate::editor::MAX_IMAGES_PER_CONVERSATION,
+    crate::editor::PlainTextEditorViewAction, crate::editor::PropagateAndNoOpEscapeKey,
+    crate::editor::PropagateAndNoOpNavigationKeys,
+    crate::editor::PropagateHorizontalNavigationKeys, crate::editor::TextColors,
+    crate::editor::TextRun, crate::editor::default_cursor_colors,
+    crate::editor::position_id_for_cached_point, crate::editor::position_id_for_cursor,
+    crate::editor::position_id_for_first_cursor,
+    crate::input_suggestions::Event as InputSuggestionsEvent,
+    crate::input_suggestions::HistoryInputSuggestion, crate::input_suggestions::InputSuggestions,
+    crate::input_suggestions::TabCompletionsPreselectOption, crate::object_ids::SyncId,
+    crate::prefix::longest_common_prefix, crate::resource_center::Tip,
+    crate::resource_center::TipAction, crate::resource_center::TipHint,
+    crate::resource_center::TipsCompleted,
+    crate::resource_center::mark_feature_used_and_write_to_user_defaults,
+    crate::search::ai_context_menu::mixer::AIContextMenuSearchableAction,
+    crate::search::ai_context_menu::search::is_valid_search_query,
+    crate::search::ai_context_menu::view::AIContextMenuAction,
+    crate::search::data_source::QueryFilter,
+    crate::session_management::SessionNavigationPromptElements, crate::settings::AISettings,
+    crate::settings::AISettingsChangedEvent, crate::settings::AliasExpansionSettings,
+    crate::settings::AppEditorSettings, crate::settings::AppEditorSettingsChangedEvent,
+    crate::settings::InputModeSettings, crate::settings::InputSettings,
+    crate::settings::InputSettingsChangedEvent,
+    crate::settings::MAX_TIMES_TO_SHOW_AUTOSUGGESTION_HINT, crate::settings_view::SettingsSection,
+    crate::settings_view::flags, crate::terminal::view::inline_banner::PromptSuggestionsView,
+    crate::ui_events::CommandXRayTrigger, crate::user_config::WarpConfig, crate::util::bindings,
+    crate::util::bindings::CustomAction, crate::util::image::MAX_IMAGE_COUNT_FOR_QUERY,
+    crate::view_components::DismissibleToast, crate::view_components::ToastFlavor,
+    crate::voltron::Voltron, crate::voltron::VoltronEvent, crate::voltron::VoltronFeatureView,
+    crate::voltron::VoltronFeatureViewHandle, crate::voltron::VoltronFeatureViewMeta,
+    crate::voltron::VoltronItem, crate::voltron::VoltronMetadata, crate::workflows,
+    crate::workflows::WorkflowSelectionSource, crate::workflows::WorkflowSource,
+    crate::workflows::WorkflowType, crate::workflows::aliases::WorkflowAliases,
+    crate::workflows::command_parser::WorkflowArgumentIndex,
+    crate::workflows::command_parser::WorkflowDisplayData,
+    crate::workflows::command_parser::compute_workflow_display_data,
+    crate::workflows::command_parser::compute_workflow_display_data_for_history_command,
+    crate::workflows::command_parser::compute_workflow_display_data_with_overrides,
+    crate::workflows::info_box::WORKFLOW_PARAMETER_HIGHLIGHT_COLOR,
+    crate::workflows::info_box::WorkflowsInfoBoxViewEvent,
+    crate::workflows::info_box::WorkflowsMoreInfoView,
+    crate::workflows::local_workflows::LocalWorkflows,
+    crate::workflows::workflow_enum::EnumVariants, crate::workspace::CommandSearchOptions,
+    crate::workspace::ForkFromExchange, crate::workspace::ForkedConversationDestination,
+    crate::workspace::InitContent, crate::workspace::RestoreConversationLayout,
+    crate::workspace::ToastStack, crate::workspace::WorkspaceAction,
+    crate::workspace::sync_inputs::SyncedInputState, input_classifier::InputType,
+    warp_core::channel::Channel, warp_core::channel::ChannelState,
+    warp_core::ui::appearance::Appearance, warp_core::ui::appearance::AppearanceEvent,
+    warp_core::ui::icons::Icon, warp_features::FeatureFlag,
+    warpui::text::point::Point as BufferPoint,
 };
 
 #[cfg(feature = "local_fs")]
@@ -242,49 +229,9 @@ use warpui::{
     },
     units::IntoPixels,
 };
-pub use warpui::{
-    WindowId,
-    elements::{ParentElement as _, Stack},
-    geometry::vector::{Vector2F, vec2f},
-};
+use warpui::{elements::Stack, geometry::vector::Vector2F, geometry::vector::vec2f};
 
 use self::decorations::InputBackgroundJobOptions;
-use super::{
-    History, HistoryEntry, SizeInfo, TerminalModel, UpArrowHistoryConfig,
-    alias::is_expandable_alias,
-    block_list_viewport::InputMode,
-    event::{BlockCompletedEvent, BlockType, UserBlockCompleted},
-    ligature_settings::LigatureSettings,
-    model::{
-        block::{AgentInteractionMetadata, BlockId, BlockMetadata, BlocklistEnvVarMetadata},
-        completions::ShellCompletion,
-        session::{Session, SessionType, Sessions, shell_quote_arg},
-    },
-    prompt,
-    prompt_render_helper::{
-        PromptRenderHelper, SameLinePromptElements, should_render_prompt_on_same_line,
-        should_render_prompt_using_editor_decorator_elements,
-    },
-    safe_mode_settings::{
-        SafeModeSettings, SafeModeSettingsChangedEvent, get_secret_obfuscation_mode,
-    },
-    session_settings::{SessionSettings, SessionSettingsChangedEvent},
-    settings::{SpacingMode, TerminalSettings, TerminalSettingsChangedEvent},
-    shell::ShellType,
-    should_right_click_paste,
-    universal_developer_input::{
-        UniversalDeveloperInputButtonBar, UniversalDeveloperInputButtonBarEvent,
-    },
-    view::{
-        ExecuteCommandEvent, PADDING_LEFT as TERMINAL_VIEW_PADDING_LEFT, SyncInputType,
-        TerminalAction,
-        inline_banner::{
-            PromptSuggestionBannerState, ZeroStatePromptSuggestionTriggeredFrom,
-            ZeroStatePromptSuggestionType,
-        },
-    },
-    warpify::SubshellSource,
-};
 use crate::ai::blocklist::agent_view::{
     AgentInputFooter, AgentInputFooterEvent, AgentViewController,
 };
@@ -297,7 +244,35 @@ use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use string_offset::ByteOffset;
-
+use {
+    super::History, super::HistoryEntry, super::SizeInfo, super::TerminalModel,
+    super::UpArrowHistoryConfig, super::alias::is_expandable_alias,
+    super::block_list_viewport::InputMode, super::event::BlockCompletedEvent,
+    super::event::BlockType, super::event::UserBlockCompleted,
+    super::ligature_settings::LigatureSettings, super::model::block::AgentInteractionMetadata,
+    super::model::block::BlockMetadata, super::model::block::BlocklistEnvVarMetadata,
+    super::model::completions::ShellCompletion, super::model::session::Session,
+    super::model::session::SessionType, super::model::session::Sessions,
+    super::model::session::shell_quote_arg, super::prompt,
+    super::prompt_render_helper::PromptRenderHelper,
+    super::prompt_render_helper::SameLinePromptElements,
+    super::prompt_render_helper::should_render_prompt_on_same_line,
+    super::prompt_render_helper::should_render_prompt_using_editor_decorator_elements,
+    super::safe_mode_settings::SafeModeSettings,
+    super::safe_mode_settings::SafeModeSettingsChangedEvent,
+    super::safe_mode_settings::get_secret_obfuscation_mode,
+    super::session_settings::SessionSettings, super::session_settings::SessionSettingsChangedEvent,
+    super::settings::SpacingMode, super::settings::TerminalSettings,
+    super::settings::TerminalSettingsChangedEvent, super::should_right_click_paste,
+    super::universal_developer_input::UniversalDeveloperInputButtonBar,
+    super::universal_developer_input::UniversalDeveloperInputButtonBarEvent,
+    super::view::ExecuteCommandEvent, super::view::PADDING_LEFT as TERMINAL_VIEW_PADDING_LEFT,
+    super::view::SyncInputType, super::view::TerminalAction,
+    super::view::inline_banner::PromptSuggestionBannerState,
+    super::view::inline_banner::ZeroStatePromptSuggestionTriggeredFrom,
+    super::view::inline_banner::ZeroStatePromptSuggestionType, super::warpify::SubshellSource,
+    warp_terminal::model::BlockId, warp_terminal::shell::ShellType,
+};
 /// Drop target data for dropping content on the [`Input`].
 #[derive(Debug, Clone)]
 pub struct InputDropTargetData {
@@ -1379,7 +1354,7 @@ pub struct Input {
     voltron_view: ViewHandle<Voltron>,
     is_voltron_open: bool,
     command_x_ray_description: Option<Arc<Description>>,
-    last_parsed_tokens: Option<decorations::ParsedTokensSnapshot>,
+    last_parsed_tokens: Option<warp_completer::ParsedTokensSnapshot>,
     debounce_input_background_tx: Sender<InputBackgroundJobOptions>,
     pending_command: Option<PendingCommand>,
     last_word_insertion: LastWordInsertion,
@@ -5135,8 +5110,7 @@ impl Input {
             .active_block_mut()
             .set_nld_overridden(nld_overridden);
 
-        let did_execute: bool;
-        if self
+        let did_execute: bool = if self
             .model
             .lock()
             .block_list()
@@ -5186,13 +5160,13 @@ impl Input {
                 should_add_command_to_history,
                 ctx,
             );
-            did_execute = true;
+            true
         } else {
             // We don't want to submit the command if precmd has not
             // been received. Instead, we want the user to be aware
             // that the prompt might not be up to date.
-            did_execute = false;
-        }
+            false
+        };
 
         // Close the workflows info box if it was open.
         self.clear_selected_workflow(ctx);
@@ -5615,7 +5589,7 @@ impl Input {
         // Emit the a11y content as the last step so that it overwrites any of the a11y content
         // emitted by the editor (if multiple `AccessibilityContent`s are emitted within the same
         // event loop, the last one wins).
-        let mut accessibility_text = format!("Workflow command {} inserted.", &command_to_insert);
+        let mut accessibility_text = format!("Workflow command {} inserted.", command_to_insert);
         if let Some(a11y_content) = self.selected_workflow_a11y_text(ctx) {
             let _ = write!(accessibility_text, " {a11y_content}");
         }
@@ -5764,7 +5738,7 @@ impl Input {
             .iter()
             .map(|style_run| style_run.byte_range().clone())
             .collect::<Vec<_>>();
-        ranges.sort_by(|a, b| a.start.cmp(&b.start));
+        ranges.sort_by_key(|a| a.start);
 
         let capacity = ranges.len();
 
@@ -8268,7 +8242,7 @@ impl Input {
                 if num_attached < image_filepaths.len() {
                     let shell_family = self.editor.read(ctx, |editor, _| editor.shell_family());
                     let paths_str =
-                        warpui::clipboard_utils::escaped_paths_str(&image_filepaths, shell_family);
+                        warpui::clipboard_utils::escaped_paths_str(image_filepaths, shell_family);
 
                     self.editor.update(ctx, |editor, ctx| {
                         editor.user_insert(&paths_str, ctx);
@@ -11504,7 +11478,7 @@ impl Input {
                 }),
                 font_family_id: Some(appearance.ui_font_family()),
                 font_size: Some(appearance.monospace_font_size()),
-                font_color: Some(blended_colors::text_main(
+                font_color: Some(internal_colors::text_main(
                     appearance.theme(),
                     appearance.theme().background(),
                 )),
@@ -11515,7 +11489,7 @@ impl Input {
             },
         )
         .with_icon(icon.to_warpui_icon(
-            blended_colors::text_main(appearance.theme(), appearance.theme().background()).into(),
+            internal_colors::text_main(appearance.theme(), appearance.theme().background()).into(),
         ))
         .with_close_button(close_button)
         .build()

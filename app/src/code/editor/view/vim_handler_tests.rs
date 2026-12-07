@@ -13,7 +13,6 @@ use crate::{
 };
 use unindent::Unindent;
 use vim::vim::{MotionType, VimMode};
-use warp_core::{features::FeatureFlag, settings::Setting, ui::appearance::Appearance};
 use warp_editor::model::CoreEditorModel;
 use warp_editor::{
     content::buffer::{InitialBufferState, ToBufferCharOffset, ToBufferPoint},
@@ -25,6 +24,7 @@ use warpui::{
     App, SingletonEntity, TypedActionView, UpdateModel, ViewHandle, keymap::Keystroke,
     platform::WindowStyle,
 };
+use {settings::Setting, warp_core::ui::appearance::Appearance, warp_features::FeatureFlag};
 
 // Await render/layout completion for a CodeEditorView in tests.
 async fn layout_editor_view(app: &mut App, editor: &ViewHandle<CodeEditorView>) {

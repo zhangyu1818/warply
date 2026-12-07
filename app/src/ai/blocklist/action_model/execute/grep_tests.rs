@@ -1,4 +1,4 @@
-use crate::terminal::shell::ShellType;
+use warp_terminal::shell::ShellType;
 
 use super::*;
 

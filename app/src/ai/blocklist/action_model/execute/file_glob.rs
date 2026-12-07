@@ -6,17 +6,18 @@ use itertools::Itertools;
 use warpui::r#async::FutureExt as AsyncFutureExt;
 use warpui::{AppContext, Entity, EntityId, ModelContext, ModelHandle, SingletonEntity};
 
-use crate::ai::agent::{AIAgentAction, AIAgentActionType, FileGlobV2Match, FileGlobV2Result};
 use crate::ai::blocklist::BlocklistAIPermissions;
-use crate::ai::paths::{host_native_absolute_path, join_paths, shell_native_absolute_path};
-use crate::{
-    ai::agent::AIAgentActionResultType,
-    terminal::{
-        ShellLaunchData,
-        model::session::active_session::ActiveSession,
-        model::session::{Session, shell_quote_arg},
-        shell::ShellType,
-    },
+use ai::paths::{host_native_absolute_path, join_paths, shell_native_absolute_path};
+use {
+    crate::ai::agent::AIAgentAction, ai::agent::action::AIAgentActionType,
+    ai::agent::action_result::FileGlobV2Match, ai::agent::action_result::FileGlobV2Result,
+};
+use {
+    crate::terminal::model::session::Session,
+    crate::terminal::model::session::active_session::ActiveSession,
+    crate::terminal::model::session::shell_quote_arg,
+    ai::agent::action_result::AIAgentActionResultType, warp_terminal::shell::ShellLaunchData,
+    warp_terminal::shell::ShellType,
 };
 
 const FILE_GLOB_TIMEOUT: Duration = Duration::from_secs(10);

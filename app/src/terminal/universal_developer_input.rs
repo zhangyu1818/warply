@@ -37,19 +37,18 @@ use crate::ai::blocklist::BlocklistAIHistoryEvent;
 use crate::ai::blocklist::prompt::PromptIconButtonTheme;
 
 use crate::terminal::model::session::SessionType;
-use crate::{
-    BlocklistAIHistoryModel,
-    ai::blocklist::{BlocklistAIInputModel, InputConfig, InputType},
-    terminal::{
-        keys::TerminalKeybindings,
-        model::{block::BlockMetadata, session::Sessions},
-    },
-    ui_components::icons::Icon,
-    view_components::action_button::{
-        ActionButton, ActionButtonTheme, ButtonSize, NakedTheme, TooltipAlignment,
-    },
-};
 use warpui::ui_components::segmented_control::TooltipConfig;
+use {
+    crate::BlocklistAIHistoryModel, crate::ai::blocklist::BlocklistAIInputModel,
+    crate::ai::blocklist::InputConfig, crate::terminal::keys::TerminalKeybindings,
+    crate::terminal::model::block::BlockMetadata, crate::terminal::model::session::Sessions,
+    crate::view_components::action_button::ActionButton,
+    crate::view_components::action_button::ActionButtonTheme,
+    crate::view_components::action_button::ButtonSize,
+    crate::view_components::action_button::NakedTheme,
+    crate::view_components::action_button::TooltipAlignment, input_classifier::InputType,
+    warp_core::ui::icons::Icon,
+};
 
 pub enum AtContextMenuDisabledReason {
     NoObjectsAvailable,

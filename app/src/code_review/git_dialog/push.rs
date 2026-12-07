@@ -22,8 +22,8 @@ use crate::code_review::git_dialog::{
     GitDialog, GitDialogAction, GitDialogEvent, GitDialogMode, render_branch_section,
     render_chevron_icon, render_file_list, show_toast, user_facing_git_error,
 };
-use crate::ui_components::icons::Icon;
 use crate::util::git::Commit;
+use warp_core::ui::icons::Icon;
 
 /// Push-specific sub-actions, dispatched wrapped in `GitDialogAction::Push`.
 #[derive(Clone, Debug, PartialEq)]

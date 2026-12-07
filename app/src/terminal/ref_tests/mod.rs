@@ -16,9 +16,9 @@ use crate::terminal::color;
 use crate::terminal::color::Colors;
 use crate::terminal::event_listener::ChannelEventListener;
 use crate::terminal::model::grid::{Dimensions, GridStorage};
-use crate::terminal::model::{ObfuscateSecrets, ansi, block::BlockSize};
-use crate::terminal::shell::{ShellName, ShellType};
+use crate::terminal::model::{ansi, block::BlockSize, secrets::ObfuscateSecrets};
 use crate::terminal::{BlockPadding, SizeInfo, TerminalModel};
+use warp_terminal::shell::{ShellName, ShellType};
 
 macro_rules! ref_tests {
     ($($name:ident)*) => {

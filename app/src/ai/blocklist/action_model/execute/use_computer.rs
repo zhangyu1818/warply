@@ -1,7 +1,7 @@
 use ai::agent::action_result::AIAgentActionResultType;
 use warpui::{Entity, ModelContext};
 
-use crate::ai::agent::{AIAgentActionType, UseComputerResult};
+use ai::agent::{action::AIAgentActionType, action_result::UseComputerResult};
 
 use super::{ActionExecution, AnyActionExecution, ExecuteActionInput};
 

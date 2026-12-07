@@ -1,16 +1,14 @@
 use std::collections::HashMap;
 
 use itertools::Itertools;
-pub use secret_redaction::{
-    SECRET_REDACTION_REPLACEMENT_CHARACTER, find_secrets_in_text, find_secrets_in_text_with_levels,
-};
+use secret_redaction::{SECRET_REDACTION_REPLACEMENT_CHARACTER, find_secrets_in_text_with_levels};
 use similar::DiffableStr;
 use string_offset::StringRange;
 use warpui::elements::{MouseStateHandle, PartialClickableElement};
 use warpui::platform::Cursor;
 
 use crate::ai::agent::{AIAgentOutput, AIAgentTextSection, AgentOutputText};
-use crate::terminal::model::secrets::SecretLevel;
+use secret_redaction::SecretLevel;
 
 use super::{AIBlockAction, TextLocation};
 
@@ -401,7 +399,7 @@ impl SecretRedactionState {
                     // the case where a secret is split across streaming chunks.
                     let combined_text = format!(
                         "{}{}",
-                        &self.last_word_to_rescan_for_redaction,
+                        self.last_word_to_rescan_for_redaction,
                         &text[self.last_scanned_secret_redaction_byte_index..]
                     );
                     let secret_ranges_with_levels =

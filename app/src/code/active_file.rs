@@ -4,7 +4,6 @@
 use std::path::PathBuf;
 
 use warpui::{Entity, ModelContext};
-
 /// Events emitted by the ActiveFileModel.
 #[derive(Debug, Clone)]
 pub enum ActiveFileEvent {

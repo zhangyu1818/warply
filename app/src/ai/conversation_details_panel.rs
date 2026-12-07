@@ -1,6 +1,7 @@
 //! A reusable side panel component for displaying conversation metadata.
 
 use std::{collections::HashMap, sync::Arc};
+use warp_core::ui::theme::color::internal_colors;
 
 use chrono::{DateTime, Duration, Local};
 use instant::Instant;
@@ -24,15 +25,11 @@ use warpui::{
 };
 
 use crate::ai::agent::conversation::AIConversation;
-use crate::ai::agent::conversation::{AIConversationId, ConversationStatus};
 use crate::ai::artifacts::{Artifact, ArtifactButtonsRow, ArtifactButtonsRowEvent};
 use crate::ai::conversation_details_action_buttons::{
     ActionButtonsConfig, AgentDetailsButtonEvent, ConversationActionButtonsRow,
 };
-use crate::appearance::Appearance;
-use crate::ui_components::blended_colors;
 use crate::ui_components::buttons::icon_button;
-use crate::ui_components::icons::Icon;
 use crate::util::bindings::CustomAction;
 use crate::util::time_format::human_readable_precise_duration;
 use crate::view_components::DismissibleToast;
@@ -40,6 +37,9 @@ use crate::view_components::copyable_text_field::{
     COPY_FEEDBACK_DURATION, CopyableTextFieldConfig, render_copyable_text_field,
 };
 use crate::workspace::{ForkedConversationDestination, ToastStack, WorkspaceAction};
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons::Icon;
+use {crate::ai::agent::conversation::ConversationStatus, ai_types::AIConversationId};
 
 const FIELD_SPACING: f32 = 16.0;
 const HEADER_SPACING: f32 = 12.0;
@@ -331,7 +331,7 @@ impl ConversationDetailsPanel {
             appearance.ui_font_family(),
             ui_font_size,
         )
-        .with_color(blended_colors::text_sub(theme, theme.surface_1()))
+        .with_color(internal_colors::text_sub(theme, theme.surface_1()))
         .with_style(Properties::default().weight(Weight::Semibold))
         .finish();
 
@@ -389,7 +389,7 @@ impl ConversationDetailsPanel {
             appearance.ui_font_family(),
             ui_font_size,
         )
-        .with_color(blended_colors::text_sub(theme, theme.surface_1()))
+        .with_color(internal_colors::text_sub(theme, theme.surface_1()))
         .finish();
 
         let value_field = render_copyable_text_field(
@@ -431,7 +431,7 @@ impl ConversationDetailsPanel {
             appearance.ui_font_family(),
             ui_font_size,
         )
-        .with_color(blended_colors::text_sub(theme, theme.surface_1()))
+        .with_color(internal_colors::text_sub(theme, theme.surface_1()))
         .finish();
 
         Some(
@@ -461,7 +461,7 @@ impl ConversationDetailsPanel {
         let ui_font_size = appearance.ui_font_size();
 
         let label_text = Text::new(label.to_string(), appearance.ui_font_family(), ui_font_size)
-            .with_color(blended_colors::text_sub(theme, theme.surface_1()))
+            .with_color(internal_colors::text_sub(theme, theme.surface_1()))
             .finish();
 
         let value_field = render_copyable_text_field(
@@ -498,7 +498,7 @@ impl ConversationDetailsPanel {
         let ui_font_size = appearance.ui_font_size();
 
         let label_text = Text::new(label.to_string(), appearance.ui_font_family(), ui_font_size)
-            .with_color(blended_colors::text_sub(theme, theme.surface_1()))
+            .with_color(internal_colors::text_sub(theme, theme.surface_1()))
             .finish();
 
         let value_text = Text::new(value.to_string(), appearance.ui_font_family(), ui_font_size)
@@ -624,7 +624,9 @@ impl View for ConversationDetailsPanel {
         content.add_child(
             Container::new(
                 Container::new(Empty::new().finish())
-                    .with_border(Border::top(1.).with_border_fill(blended_colors::neutral_2(theme)))
+                    .with_border(
+                        Border::top(1.).with_border_fill(internal_colors::neutral_2(theme)),
+                    )
                     .finish(),
             )
             .with_margin_bottom(FIELD_SPACING)
@@ -743,7 +745,7 @@ impl View for ConversationDetailsPanel {
                     1.,
                     Container::new(scrollable_content)
                         .with_border(
-                            Border::left(1.).with_border_fill(blended_colors::neutral_2(theme)),
+                            Border::left(1.).with_border_fill(internal_colors::neutral_2(theme)),
                         )
                         .finish(),
                 )

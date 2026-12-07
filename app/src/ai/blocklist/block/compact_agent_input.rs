@@ -4,12 +4,11 @@ use warpui::{
     presenter::ChildView,
 };
 
-use crate::{
-    appearance::Appearance,
-    editor::{
-        EditorOptions, EditorView, Event as EditorEvent, PropagateAndNoOpEscapeKey,
-        PropagateAndNoOpNavigationKeys, PropagateHorizontalNavigationKeys, TextOptions,
-    },
+use {
+    crate::editor::EditorOptions, crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::PropagateAndNoOpEscapeKey, crate::editor::PropagateAndNoOpNavigationKeys,
+    crate::editor::PropagateHorizontalNavigationKeys, crate::editor::TextOptions,
+    warp_core::ui::appearance::Appearance,
 };
 
 /// Wraps an [`EditorView`] for inline prompts that need a lightweight text input.

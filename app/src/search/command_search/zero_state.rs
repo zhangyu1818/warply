@@ -11,10 +11,10 @@ use warpui::{
     platform::Cursor,
 };
 
-use crate::appearance::Appearance;
 use crate::search::FilterChipRenderer;
-use crate::search::QueryFilter;
+use crate::search::data_source::QueryFilter;
 use crate::settings::{AISettings, AISettingsChangedEvent};
+use warp_core::ui::appearance::Appearance;
 
 lazy_static! {
     /// Map of sample queries to the [`QueryFilter`]s they employ.
@@ -286,7 +286,7 @@ fn valid_query_filters(app: &AppContext) -> Vec<QueryFilter> {
 }
 
 mod styles {
-    use crate::appearance::Appearance;
+    use warp_core::ui::appearance::Appearance;
 
     pub const FILTER_CHIP_MARGIN: f32 = 8.;
     pub const FILTER_CHIPS_MARGIN_BOTTOM: f32 = 16.;

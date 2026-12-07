@@ -6,19 +6,16 @@ use warpui::{
     ui_components::components::{UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    appearance::Appearance,
-    cloud_object::{
-        CloudObjectMetadata,
-        model::actions::{ObjectActionType, ObjectActions},
-    },
-    drive::{CloudObjectTypeAndId, DriveObjectType},
-    env_vars::{EnvVarValue, SavedEnvVarCollection},
-    themes::theme::Fill,
+use {
+    crate::cloud_object::CloudObjectMetadata,
+    crate::cloud_object::model::actions::ObjectActionType,
+    crate::cloud_object::model::actions::ObjectActions, crate::drive::CloudObjectTypeAndId,
+    crate::drive::DriveObjectType, crate::env_vars::EnvVarValue,
+    crate::env_vars::SavedEnvVarCollection, warp_core::ui::appearance::Appearance,
+    warp_core::ui::theme::Fill,
 };
 
 use super::{LocalObjectItem, LocalObjectItemId};
-
 #[derive(Clone)]
 pub struct LocalObjectEnvVarCollection {
     id: CloudObjectTypeAndId,

@@ -1,11 +1,10 @@
 use settings::Setting;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::elements::{Flex, ParentElement};
 use warpui::ui_components::components::UiComponent;
 use warpui::ui_components::switch::SwitchStateHandle;
 use warpui::{Element, Entity, SingletonEntity, TypedActionView, View, ViewContext, ViewHandle};
 
-use crate::appearance::Appearance;
 use crate::settings::log_setting_result;
 use crate::settings_view::settings_page::{ToggleState, render_body_item, render_dropdown_item};
 use crate::util::file::external_editor::settings::{
@@ -13,6 +12,7 @@ use crate::util::file::external_editor::settings::{
 };
 use crate::util::file::external_editor::{EditorSettings, SUPPORTED_EDITORS};
 use crate::view_components::{Dropdown, DropdownItem};
+use warp_core::ui::appearance::Appearance;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum ExternalEditorAction {

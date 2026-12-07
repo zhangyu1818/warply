@@ -11,7 +11,6 @@ use warpui::{AppContext, SingletonEntity};
 
 use crate::ai::blocklist::agent_view::agent_view_bg_fill;
 use crate::search::result_renderer::ItemHighlightState;
-
 /// Font size used for inline menu items.
 pub fn font_size(appearance: &Appearance) -> f32 {
     appearance.monospace_font_size() - 2.

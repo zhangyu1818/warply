@@ -1,5 +1,4 @@
 use super::{CommandExecutor, CommandOutput};
-use crate::terminal::shell::{Shell, ShellType};
 use anyhow::{Result, anyhow};
 use async_trait::async_trait;
 use command::r#async::Command;
@@ -10,6 +9,7 @@ use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::Arc;
 use warp_core::{safe_info, safe_warn};
+use warp_terminal::shell::{Shell, ShellType};
 
 fn kill_all_processes_in_process_group(pid: u32) -> Result<(), nix::Error> {
     use nix::sys::signal::{Signal, kill};

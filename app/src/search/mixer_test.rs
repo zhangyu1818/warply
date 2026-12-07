@@ -27,7 +27,7 @@ impl SearchItem for TestSearchItem {
     fn render_icon(
         &self,
         _highlight_state: crate::search::result_renderer::ItemHighlightState,
-        _appearance: &crate::appearance::Appearance,
+        _appearance: &warp_core::ui::appearance::Appearance,
     ) -> Box<dyn Element> {
         unimplemented!()
     }

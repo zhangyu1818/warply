@@ -9,32 +9,36 @@ use futures_lite::pin;
 use itertools::Itertools;
 use parking_lot::FairMutex;
 use warp_core::command::ExitCode;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warp_util::path::ShellFamily;
 use warpui::r#async::{Spawnable, Timer};
 use warpui::{Entity, EntityId, ModelContext, ModelHandle, SingletonEntity};
 
 use super::lrc_activity::{LrcActivityMonitor, SAMPLE_INTERVAL};
-use crate::ai::agent::{
-    AIAgentActionId, AIAgentActionType, AIAgentPtyWriteMode, LrcActivity,
-    ReadShellCommandOutputResult, RequestCommandOutputResult, ShellCommandDelay, ShellCommandError,
-    TransferShellCommandControlToUserResult, WriteToLongRunningShellCommandResult,
-};
 use crate::ai::blocklist::BlocklistAIPermissions;
 use crate::ai::execution_profiles::WriteToPtyPermission;
 use crate::terminal::event::BlockMetadataReceivedEvent;
-use crate::terminal::model::block::{
-    Block, BlockId, BlockState, CURSOR_MARKER, formatted_terminal_contents_for_input,
-};
 use crate::terminal::model::session::SessionType;
-use crate::terminal::shell::ShellType;
-use crate::{
-    ai::agent::AIAgentActionResultType,
-    terminal::{
-        TerminalModel,
-        model::session::active_session::ActiveSession,
-        model_events::{ModelEvent, ModelEventDispatcher},
-    },
+use warp_terminal::shell::ShellType;
+use {
+    crate::terminal::TerminalModel, crate::terminal::model::session::active_session::ActiveSession,
+    crate::terminal::model_events::ModelEvent, crate::terminal::model_events::ModelEventDispatcher,
+    ai::agent::action_result::AIAgentActionResultType,
+};
+use {
+    crate::terminal::model::block::Block, crate::terminal::model::block::BlockState,
+    crate::terminal::model::block::CURSOR_MARKER,
+    crate::terminal::model::block::formatted_terminal_contents_for_input,
+    warp_terminal::model::BlockId,
+};
+use {
+    ai::agent::action::AIAgentActionType, ai::agent::action::AIAgentPtyWriteMode,
+    ai::agent::action::ShellCommandDelay, ai::agent::action_result::LrcActivity,
+    ai::agent::action_result::ReadShellCommandOutputResult,
+    ai::agent::action_result::RequestCommandOutputResult,
+    ai::agent::action_result::ShellCommandError,
+    ai::agent::action_result::TransferShellCommandControlToUserResult,
+    ai::agent::action_result::WriteToLongRunningShellCommandResult, ai_types::AIAgentActionId,
 };
 
 use super::{ActionExecution, AnyActionExecution, ExecuteActionInput};

@@ -25,7 +25,7 @@ use warpui::{
 
 use super::{AIFact, CloudAIFact, CloudAIFactModel, style};
 use crate::ai::facts::AIMemory;
-use crate::ui_components::icons::Icon;
+use warp_core::ui::icons::Icon;
 
 const RULE_NAME_PLACEHOLDER_TEXT: &str = "e.g. Rust rules";
 const RULE_DESCRIPTION_PLACEHOLDER_TEXT: &str = "e.g. Never use unwrap in Rust";

@@ -439,11 +439,11 @@ impl ansi::Handler for EarlyOutputHandler<'_> {
         delegate!(self.set_cursor_shape(shape));
     }
 
-    fn goto(&mut self, row: super::index::VisibleRow, col: usize) {
+    fn goto(&mut self, row: crate::terminal::model::index::VisibleRow, col: usize) {
         delegate!(self.goto(row, col));
     }
 
-    fn goto_line(&mut self, row: super::index::VisibleRow) {
+    fn goto_line(&mut self, row: crate::terminal::model::index::VisibleRow) {
         delegate!(self.goto_line(row));
     }
 

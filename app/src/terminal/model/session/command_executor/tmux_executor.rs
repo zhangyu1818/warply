@@ -13,7 +13,7 @@ use super::ExecutorCommandEvent;
 use crate::datetime_ext::DateTimeExt;
 use crate::terminal::event::ExecutedExecutorCommandEvent;
 use crate::terminal::model::tmux::commands::TmuxCommand;
-use crate::terminal::shell::Shell;
+use warp_terminal::shell::Shell;
 
 use super::CommandExecutor;
 use warp_completer::completer::{CommandExitStatus, CommandOutput};

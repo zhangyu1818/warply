@@ -18,30 +18,28 @@ use warp::integration_testing::window::{
 use warp::integration_testing::workspace::{
     assert_focused_tab_index, assert_tab_count, press_native_modal_button,
 };
-use warp::{
-    cmd_or_ctrl_shift,
-    features::FeatureFlag,
-    integration_testing::{
-        clipboard::assert_clipboard_contains_string,
-        pane_group::assert_focused_pane_index,
-        step::new_step_with_default_assertions,
-        terminal::{
-            assert_active_session_local_path, execute_command,
-            execute_command_for_single_terminal_in_tab,
-            util::{ExpectedExitStatus, current_shell_starter_and_version},
-            wait_until_bootstrapped_pane, wait_until_bootstrapped_single_pane_for_tab,
-        },
-    },
-    settings::PaneSettings,
-    terminal::shell::ShellType,
-    workspace::tab_settings::{TabSettings, VerticalTabsDisplayGranularity},
-    workspace::{NEW_TAB_BUTTON_POSITION_ID, WorkspaceAction},
-};
 use warpui::{
     SingletonEntity, TypedActionView, WindowId, async_assert, async_assert_eq,
     event::{Event, ModifiersState},
     integration::{AssertionCallback, AssertionOutcome, StepDataMap, TestStep},
     windowing::WindowManager,
+};
+use {
+    warp::cmd_or_ctrl_shift,
+    warp::integration_testing::clipboard::assert_clipboard_contains_string,
+    warp::integration_testing::pane_group::assert_focused_pane_index,
+    warp::integration_testing::step::new_step_with_default_assertions,
+    warp::integration_testing::terminal::assert_active_session_local_path,
+    warp::integration_testing::terminal::execute_command,
+    warp::integration_testing::terminal::execute_command_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::util::ExpectedExitStatus,
+    warp::integration_testing::terminal::util::current_shell_starter_and_version,
+    warp::integration_testing::terminal::wait_until_bootstrapped_pane,
+    warp::integration_testing::terminal::wait_until_bootstrapped_single_pane_for_tab,
+    warp::settings::PaneSettings, warp::workspace::NEW_TAB_BUTTON_POSITION_ID,
+    warp::workspace::WorkspaceAction, warp::workspace::tab_settings::TabSettings,
+    warp::workspace::tab_settings::VerticalTabsDisplayGranularity, warp_features::FeatureFlag,
+    warp_terminal::shell::ShellType,
 };
 
 use crate::{Builder, util::skip_if_powershell_core_2303};

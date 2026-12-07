@@ -12,7 +12,7 @@ use crate::terminal::available_shells::AvailableShells;
 use fuzzy_match::{FuzzyMatchResult, match_indices_case_insensitive};
 use std::collections::HashMap;
 use std::sync::Arc;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::{AppContext, Entity, ModelContext, ModelHandle, SingletonEntity};
 
 /// Controls which kinds of new sessions the data source should surface.

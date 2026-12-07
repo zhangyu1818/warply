@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::ops::Range;
 
-use warp_core::settings::Setting;
+use ::settings::Setting;
 use warpui::{
     AppContext, Element, Entity, EventContext, SingletonEntity, TypedActionView, View, ViewContext,
     ViewHandle,
@@ -20,19 +20,20 @@ use warpui::{
 
 use string_offset::CharOffset;
 
-use crate::util::color::coloru_with_opacity;
 use crate::workflows::WorkflowType;
-use crate::{
-    ai::blocklist::ai_brand_color, object_ids::SyncId, settings::InputModeSettings,
-    terminal::block_list_viewport::InputMode, ui_components::icons,
-    view_components::FilterableDropdownOrientation, workspace::WorkspaceAction,
-};
-use crate::{
-    appearance::Appearance,
-    cloud_object::{CloudObjectMetadataExt, model::actions::ObjectActions},
-};
 use crate::{cloud_object::model::actions::ObjectActionType, terminal::view::TerminalAction};
 use crate::{terminal::input::InputAction, ui_components::buttons::icon_button};
+use warp_core::ui::color::coloru_with_opacity;
+use {
+    crate::ai::blocklist::ai_brand_color, crate::object_ids::SyncId,
+    crate::settings::InputModeSettings, crate::terminal::block_list_viewport::InputMode,
+    crate::view_components::FilterableDropdownOrientation, crate::workspace::WorkspaceAction,
+    warp_core::ui::icons,
+};
+use {
+    crate::cloud_object::CloudObjectMetadataExt,
+    crate::cloud_object::model::actions::ObjectActions, warp_core::ui::appearance::Appearance,
+};
 
 use warpui::color::ColorU;
 use warpui::keymap::Keystroke;

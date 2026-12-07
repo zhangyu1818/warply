@@ -9,7 +9,7 @@ use warpui::{AppContext, Element, SingletonEntity};
 use crate::ai::blocklist::agent_view::shortcuts::render_keystroke_with_color_overrides;
 use crate::search::item::SearchItemDetail;
 use crate::search::slash_command_menu::static_commands::commands::COMMAND_REGISTRY;
-use crate::search::{ItemHighlightState, SearchItem};
+use crate::search::{item::SearchItem, result_renderer::ItemHighlightState};
 use crate::terminal::input::inline_menu::styles as inline_styles;
 use crate::util::bindings::keybinding_name_to_keystroke;
 

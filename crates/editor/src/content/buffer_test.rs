@@ -25,10 +25,6 @@ use crate::content::edit::PreciseDelta;
 use crate::content::markdown::MarkdownStyle;
 use crate::content::selection::TextStyleBias;
 use crate::content::selection_model::BufferSelectionModel;
-use crate::content::text::{
-    BlockHeaderSize, BlockType, BufferBlockItem, BufferBlockStyle, CodeBlockType, IndentBehavior,
-    IndentUnit, TABLE_BLOCK_MARKDOWN_LANG, TextStyles, TextStylesWithMetadata,
-};
 use crate::content::undo::{
     NonAtomicType, ReversibleEditorActions, ReversibleSelectionState, UndoActionType, UndoArg,
 };
@@ -41,6 +37,14 @@ use string_offset::ByteOffset;
 use string_offset::CharOffset;
 use warpui::elements::ListIndentLevel;
 use warpui::text::point::Point;
+use {
+    crate::content::text::BlockHeaderSize, crate::content::text::BlockType,
+    crate::content::text::BufferBlockItem, crate::content::text::BufferBlockStyle,
+    crate::content::text::CodeBlockType, crate::content::text::IndentBehavior,
+    crate::content::text::IndentUnit, crate::content::text::TextStyles,
+    crate::content::text::TextStylesWithMetadata,
+    markdown_parser::markdown_parser::TABLE_BLOCK_MARKDOWN_LANG,
+};
 
 use crate::content::buffer::{Buffer, StyledBufferRun};
 

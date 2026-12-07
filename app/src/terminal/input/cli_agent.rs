@@ -5,12 +5,6 @@ use super::{
     common::{add_input_suggestions_overlays, wrap_input_with_terminal_padding_and_focus_handler},
 };
 use crate::terminal::should_right_click_paste;
-use crate::{
-    appearance::Appearance,
-    context_chips::spacing,
-    editor::{EnterAction, EnterSettings, TextColors},
-    terminal::{cli_agent_sessions::CLIAgentSessionsModel, view::TerminalAction},
-};
 use warp_core::ui::{
     color::{ContrastingColor, contrast::MinimumAllowedContrast},
     theme::color::internal_colors,
@@ -22,6 +16,11 @@ use warpui::{
         EventHandler, Flex, Hoverable, ParentElement, SavePosition, Stack,
     },
     presenter::ChildView,
+};
+use {
+    crate::context_chips::spacing, crate::editor::EnterAction, crate::editor::EnterSettings,
+    crate::editor::TextColors, crate::terminal::cli_agent_sessions::CLIAgentSessionsModel,
+    crate::terminal::view::TerminalAction, warp_core::ui::appearance::Appearance,
 };
 
 impl Input {

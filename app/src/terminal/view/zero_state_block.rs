@@ -11,25 +11,22 @@ use warpui::{
     scene::Border,
 };
 
-use crate::{
-    WorkspaceAction,
-    ai::blocklist::agent_view::{AgentViewController, AgentViewControllerEvent},
-    appearance::Appearance,
-    settings::{AISettings, AISettingsChangedEvent, InputModeSettings, log_setting_result},
-    terminal::{
-        self,
-        event::BlockType,
-        input::message_bar::{Message, MessageItem, common::render_standard_message},
-        model_events::{ModelEvent, ModelEventDispatcher},
-        settings::{TerminalSettings, TerminalSettingsChangedEvent},
-        view::TerminalAction,
-    },
-    util::bindings::keybinding_name_to_keystroke,
-    workspace::tab_settings::TabSettings,
-    workspace::tab_settings::TabSettingsChangedEvent,
-    workspace::view::TOGGLE_RIGHT_PANEL_BINDING_NAME,
-};
 use settings::Setting as _;
+use {
+    crate::WorkspaceAction, crate::ai::blocklist::agent_view::AgentViewController,
+    crate::ai::blocklist::agent_view::AgentViewControllerEvent, crate::settings::AISettings,
+    crate::settings::AISettingsChangedEvent, crate::settings::InputModeSettings,
+    crate::settings::log_setting_result, crate::terminal, crate::terminal::event::BlockType,
+    crate::terminal::input::message_bar::Message, crate::terminal::input::message_bar::MessageItem,
+    crate::terminal::input::message_bar::common::render_standard_message,
+    crate::terminal::model_events::ModelEvent, crate::terminal::model_events::ModelEventDispatcher,
+    crate::terminal::settings::TerminalSettings,
+    crate::terminal::settings::TerminalSettingsChangedEvent, crate::terminal::view::TerminalAction,
+    crate::util::bindings::keybinding_name_to_keystroke,
+    crate::workspace::tab_settings::TabSettings,
+    crate::workspace::tab_settings::TabSettingsChangedEvent,
+    crate::workspace::view::TOGGLE_RIGHT_PANEL_BINDING_NAME, warp_core::ui::appearance::Appearance,
+};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TerminalViewZeroStateAction {

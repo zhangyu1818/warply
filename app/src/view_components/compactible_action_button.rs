@@ -1,12 +1,5 @@
 use std::sync::Arc;
 
-use crate::{
-    ai::blocklist::inline_action::inline_action_icons::icon_size,
-    ui_components::icons::Icon,
-    view_components::action_button::{
-        ActionButton, ActionButtonTheme, AdjoinedSide, ButtonSize, KeystrokeSource,
-    },
-};
 use warp_core::ui::appearance::Appearance;
 use warpui::{
     Action, AppContext, Element, TypedActionView, View, ViewContext, ViewHandle,
@@ -14,6 +7,14 @@ use warpui::{
         ChildView, ConstrainedBox, Container, CrossAxisAlignment, Flex, MainAxisAlignment,
         MainAxisSize, ParentElement,
     },
+};
+use {
+    crate::ai::blocklist::inline_action::inline_action_icons::icon_size,
+    crate::view_components::action_button::ActionButton,
+    crate::view_components::action_button::ActionButtonTheme,
+    crate::view_components::action_button::AdjoinedSide,
+    crate::view_components::action_button::ButtonSize,
+    crate::view_components::action_button::KeystrokeSource, warp_core::ui::icons::Icon,
 };
 const BUTTON_MARGIN: f32 = 8.;
 

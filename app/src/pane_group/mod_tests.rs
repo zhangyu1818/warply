@@ -36,6 +36,8 @@ use crate::{
 use repo_metadata::RepoMetadataModel;
 use repo_metadata::{repositories::DetectedRepositories, watcher::DirectoryWatcher};
 use std::collections::HashMap;
+use std::sync::Arc;
+use warp_features::FeatureFlag;
 use watcher::HomeDirectoryWatcher;
 
 use super::*;
@@ -101,7 +103,7 @@ fn initialize_app(app: &mut App) {
     app.add_singleton_model(AIDocumentModel::new);
     app.add_singleton_model(|_| History::new(vec![]));
     app.add_singleton_model(AgentConversationsModel::new);
-    app.add_singleton_model(remote_server::manager::RemoteServerManager::new);
+    app.add_singleton_model(::remote_server::manager::RemoteServerManager::new);
 }
 
 struct MockOptions {

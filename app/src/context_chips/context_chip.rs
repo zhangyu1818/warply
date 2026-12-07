@@ -10,9 +10,8 @@ use crate::terminal::model::{
     block::{Block, BlockMetadata},
     session::Session,
 };
-use crate::terminal::shell::ShellType;
 use warp_core::SessionId;
-
+use warp_terminal::shell::ShellType;
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ShellCommandGenerator {
     command: ShellCommand,

@@ -4,10 +4,10 @@ use warp_core::ui::theme::AnsiColorIdentifier;
 use warpui::elements::{ChildView, CrossAxisAlignment, Empty, Flex, ParentElement};
 use warpui::{AppContext, Element, Entity, TypedActionView, View, ViewContext, ViewHandle};
 
-use crate::ai::agent::conversation::AIConversationId;
-use crate::ui_components::icons::Icon;
 use crate::view_components::action_button::{ActionButton, ButtonSize, SecondaryTheme};
 use crate::workspace::WorkspaceAction;
+use ai_types::AIConversationId;
+use warp_core::ui::icons::Icon;
 
 const BUTTON_SPACING: f32 = 4.;
 

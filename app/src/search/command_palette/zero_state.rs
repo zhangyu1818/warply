@@ -1,12 +1,12 @@
 mod items;
 pub use items::Items;
 use warp_core::context_flag::ContextFlag;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 
-use crate::appearance::Appearance;
 use crate::search::command_palette::FilterChipRenderer;
+use warp_core::ui::appearance::Appearance;
 
-use crate::search::QueryFilter;
+use crate::search::data_source::QueryFilter;
 use crate::settings::AISettings;
 use std::collections::HashMap;
 use warpui::elements::{Container, Flex, MouseStateHandle, ParentElement, Shrinkable, Wrap};

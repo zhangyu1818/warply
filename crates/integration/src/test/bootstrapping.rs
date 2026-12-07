@@ -2,33 +2,29 @@
 
 use settings::Setting as _;
 use version_compare::Cmp;
-use warp::{
-    cmd_or_ctrl_shift,
-    integration_testing::{
-        input::{
-            input_contains_string, input_editor_is_focused, input_editor_is_not_focused,
-            input_is_empty,
-        },
-        step::new_step_with_default_assertions,
-        tab::tab_title_step,
-        terminal::{
-            assert_active_block_command_for_single_terminal_in_tab,
-            assert_long_running_block_executing_for_single_terminal_in_tab,
-            clear_blocklist_to_remove_bootstrapped_blocks,
-            execute_command_for_single_terminal_in_tab,
-            util::{ExpectedExitStatus, current_shell_starter_and_version},
-            wait_until_bootstrapped_single_pane_for_tab,
-        },
-        view_getters::{single_input_view_for_tab, single_terminal_view_for_tab},
-    },
-    terminal::session_settings::HonorPS1,
-    terminal::shell::{self, ShellType},
-    workspace::Workspace,
-};
 use warpui::{
     ViewHandle, async_assert, async_assert_eq,
     clipboard::ClipboardContent,
     integration::{AssertionCallback, TestStep},
+};
+use {
+    warp::cmd_or_ctrl_shift, warp::integration_testing::input::input_contains_string,
+    warp::integration_testing::input::input_editor_is_focused,
+    warp::integration_testing::input::input_editor_is_not_focused,
+    warp::integration_testing::input::input_is_empty,
+    warp::integration_testing::step::new_step_with_default_assertions,
+    warp::integration_testing::tab::tab_title_step,
+    warp::integration_testing::terminal::assert_active_block_command_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::assert_long_running_block_executing_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::clear_blocklist_to_remove_bootstrapped_blocks,
+    warp::integration_testing::terminal::execute_command_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::util::ExpectedExitStatus,
+    warp::integration_testing::terminal::util::current_shell_starter_and_version,
+    warp::integration_testing::terminal::wait_until_bootstrapped_single_pane_for_tab,
+    warp::integration_testing::view_getters::single_input_view_for_tab,
+    warp::integration_testing::view_getters::single_terminal_view_for_tab,
+    warp::terminal::session_settings::HonorPS1, warp::workspace::Workspace, warp_terminal::shell,
+    warp_terminal::shell::ShellType,
 };
 
 use crate::util::{ShellRcType, write_all_rc_files_for_test, write_rc_files_for_test};

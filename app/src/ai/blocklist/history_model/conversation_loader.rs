@@ -3,12 +3,12 @@
 use std::collections::HashMap;
 use std::future::Future;
 
-use crate::ai::agent::conversation::{AIConversation, AIConversationId};
-use crate::persistence::model::{AgentConversation, AgentConversationData};
 use futures::FutureExt;
 use itertools::Itertools as _;
 use persistence::model::AgentConversationRecord;
+use persistence::model::{AgentConversation, AgentConversationData};
 use warpui::AppContext;
+use {crate::ai::agent::conversation::AIConversation, ai_types::AIConversationId};
 
 #[cfg(feature = "local_fs")]
 use crate::persistence::agent::read_agent_conversation_by_id;

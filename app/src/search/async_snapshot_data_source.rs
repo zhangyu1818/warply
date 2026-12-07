@@ -1,9 +1,11 @@
 use std::sync::Arc;
 
-use warpui::{Action, AppContext};
-
 use crate::search::data_source::{Query, QueryResult};
-use crate::search::mixer::{AsyncDataSource, BoxFuture, DataSourceRunErrorWrapper};
+use warpui::{Action, AppContext};
+use {
+    crate::search::mixer::AsyncDataSource, crate::search::mixer::DataSourceRunErrorWrapper,
+    warpui::r#async::BoxFuture,
+};
 
 type SnapshotFn<S> = dyn Fn(&Query, &AppContext) -> S + Send + Sync;
 

@@ -1,13 +1,13 @@
 use crate::context_chips::display::PromptDisplay;
 use crate::context_chips::spacing;
-use crate::features::FeatureFlag;
 use crate::settings::InputSettings;
 use crate::terminal::grid_size_util::grid_compute_baseline_position_fn;
 use crate::terminal::ligature_settings::should_use_ligature_rendering;
 use crate::terminal::view::TerminalAction;
 use crate::themes::theme::PromptColors;
-use crate::{appearance::Appearance, terminal::model::blockgrid::BlockGrid};
 use settings::Setting as _;
+use warp_features::FeatureFlag;
+use {crate::terminal::model::blockgrid::BlockGrid, warp_core::ui::appearance::Appearance};
 
 use std::fmt;
 use std::num::NonZeroUsize;
@@ -23,9 +23,9 @@ use warpui::{
 
 use super::input::InputRenderStateModel;
 use super::model::block::Block;
-use super::shell::ShellType;
 use crate::settings::FontSettings;
 use crate::terminal::input::get_input_box_top_border_width;
+use warp_terminal::shell::ShellType;
 
 use super::model::blocks::CachedPromptData;
 use super::safe_mode_settings::get_secret_obfuscation_mode;
@@ -37,7 +37,7 @@ use crate::terminal::blockgrid_element::BlockGridElement;
 use crate::terminal::model::session::Sessions;
 use crate::terminal::view::PADDING_LEFT as TERMINAL_VIEW_PADDING_LEFT;
 
-use crate::terminal::model::ObfuscateSecrets;
+use crate::terminal::model::secrets::ObfuscateSecrets;
 use warpui::units::Pixels;
 
 /// How long we're willing to wait after precmd for a marker-based prompt to appear before we
@@ -218,7 +218,7 @@ impl PromptRenderHelper {
     }
 
     fn bootstrapping_shell_message(&self, model: &TerminalModel, sessions: &Sessions) -> String {
-        use crate::terminal::event::RemoteServerSetupState;
+        use remote_server::setup::RemoteServerSetupState;
 
         // If a remote server setup is in progress for the pending session,
         // show a stage-specific message instead of the generic "Starting shell...".

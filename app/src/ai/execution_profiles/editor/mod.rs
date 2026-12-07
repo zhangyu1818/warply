@@ -3,12 +3,10 @@ use crate::ai::execution_profiles::{
     AIExecutionProfile, ActionPermission, WriteToPtyPermission,
     profiles::{AIExecutionProfilesModel, AIExecutionProfilesModelEvent, ClientProfileId},
 };
-use crate::ai::paths::host_native_absolute_path;
 use crate::editor::InteractionState;
 use crate::editor::{EditorView, Event as EditorEvent, SingleLineEditorOptions};
 use crate::pane_group::focus_state::PaneFocusHandle;
 use crate::settings::{AISettings, AISettingsChangedEvent, AgentModeCommandExecutionPredicate};
-use crate::ui_components::icons::Icon;
 use crate::view_components::{
     Dropdown, DropdownItem, SubmittableTextInput, SubmittableTextInputEvent,
     action_button::{ActionButton, DangerSecondaryTheme},
@@ -17,7 +15,9 @@ use crate::{
     Appearance,
     pane_group::{BackingView, PaneConfiguration, PaneEvent, pane::view},
 };
+use ai::paths::host_native_absolute_path;
 use regex::Regex;
+use warp_core::ui::icons::Icon;
 
 use std::path::{Path, PathBuf};
 use warpui::{

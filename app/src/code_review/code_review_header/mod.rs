@@ -1,11 +1,11 @@
 mod header_revamp;
 
-use crate::{appearance::Appearance, view_components::action_button::ActionButton};
 use warpui::{
     Element, ViewHandle,
     elements::{ChildView, ConstrainedBox, Container},
     ui_components::components::Coords,
 };
+use {crate::view_components::action_button::ActionButton, warp_core::ui::appearance::Appearance};
 
 pub(crate) const HEADER_BUTTON_PADDING: Coords = Coords {
     top: 2.,

@@ -17,15 +17,14 @@ use warpui::{
 
 use crate::settings_view;
 use crate::workspace::tab_settings::TabSettings;
-use crate::{
-    appearance::Appearance,
-    command_palette::PRIORITIZED_KEYBINDINGS,
-    search_bar::SearchBar,
-    settings_view::keybindings::{KeybindingChangedEvent, KeybindingChangedNotifier},
-    util::bindings::filter_bindings_including_keystroke,
-    workspace::WorkspaceAction,
-};
 use warpui::ModelHandle;
+use {
+    crate::command_palette::PRIORITIZED_KEYBINDINGS, crate::search_bar::SearchBar,
+    crate::settings_view::keybindings::KeybindingChangedEvent,
+    crate::settings_view::keybindings::KeybindingChangedNotifier,
+    crate::util::bindings::filter_bindings_including_keystroke, crate::workspace::WorkspaceAction,
+    warp_core::ui::appearance::Appearance,
+};
 
 use crate::{
     editor::{

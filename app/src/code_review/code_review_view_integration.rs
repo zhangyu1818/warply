@@ -7,8 +7,8 @@ use warp_editor::render::model::{
 use warpui::{AppContext, ViewContext, units::Pixels};
 
 use super::{CodeReviewView, CodeReviewViewState, FILE_HEADER_HEIGHT};
-use crate::code::buffer_location::LocalOrRemotePath;
 use crate::code::editor::line::EditorLineLocation;
+use warp_util::local_or_remote_path::LocalOrRemotePath;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CodeReviewVisibleAnchorForTest {

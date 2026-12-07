@@ -65,7 +65,7 @@ fn create_docker_sandbox_view(
             );
         } else {
             log::info!("USING MOCK TERMINAL MANAGER!!!!!");
-            use crate::terminal::shell::{ShellName, ShellType};
+            use warp_terminal::shell::{ShellName, ShellType};
             use crate::terminal::ShellLaunchState;
 
             let terminal_manager = crate::terminal::MockTerminalManager::create_model(

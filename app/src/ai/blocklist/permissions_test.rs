@@ -5,25 +5,24 @@ use warpui::{App, EntityId, ModelHandle};
 
 use crate::ai::active_agent_views_model::ActiveAgentViewsModel;
 use crate::terminal::cli_agent_sessions::CLIAgentSessionsModel;
-use crate::{
-    GlobalResourceHandles, GlobalResourceHandlesProvider, LaunchMode,
-    ai::{
-        agent::conversation::AIConversationId,
-        blocklist::permissions::{
-            CommandExecutionPermission, CommandExecutionPermissionAllowedReason,
-            CommandExecutionPermissionDeniedReason, FileReadPermission,
-            FileReadPermissionAllowedReason, FileReadPermissionDeniedReason, FileWritePermission,
-            FileWritePermissionAllowedReason, FileWritePermissionDeniedReason,
-        },
-        execution_profiles::{
-            ActionPermission, WriteToPtyPermission, profiles::AIExecutionProfilesModel,
-        },
-    },
-    cloud_object::model::persistence::CloudModel,
-    cloud_object::update_manager::UpdateManager,
-    identity::LocalIdentityProvider,
-    settings::AgentModeCommandExecutionPredicate,
-    test_util::settings::initialize_settings_for_tests,
+use {
+    crate::GlobalResourceHandles, crate::GlobalResourceHandlesProvider, crate::LaunchMode,
+    crate::ai::blocklist::permissions::CommandExecutionPermission,
+    crate::ai::blocklist::permissions::CommandExecutionPermissionAllowedReason,
+    crate::ai::blocklist::permissions::CommandExecutionPermissionDeniedReason,
+    crate::ai::blocklist::permissions::FileReadPermission,
+    crate::ai::blocklist::permissions::FileReadPermissionAllowedReason,
+    crate::ai::blocklist::permissions::FileReadPermissionDeniedReason,
+    crate::ai::blocklist::permissions::FileWritePermission,
+    crate::ai::blocklist::permissions::FileWritePermissionAllowedReason,
+    crate::ai::blocklist::permissions::FileWritePermissionDeniedReason,
+    crate::ai::execution_profiles::ActionPermission,
+    crate::ai::execution_profiles::WriteToPtyPermission,
+    crate::ai::execution_profiles::profiles::AIExecutionProfilesModel,
+    crate::cloud_object::model::persistence::CloudModel,
+    crate::cloud_object::update_manager::UpdateManager, crate::identity::LocalIdentityProvider,
+    crate::settings::AgentModeCommandExecutionPredicate,
+    crate::test_util::settings::initialize_settings_for_tests, ai_types::AIConversationId,
 };
 
 use super::{BlocklistAIHistoryModel, BlocklistAIPermissions};

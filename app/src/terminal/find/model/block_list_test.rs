@@ -3,17 +3,13 @@ use std::collections::HashMap;
 use itertools::Itertools;
 use warpui::App;
 
-use crate::terminal::{
-    GridType, TerminalModel,
-    block_filter::BlockFilterQuery,
-    find::{
-        BlockGridMatch,
-        model::{FindOptions, block_list::run_find_on_block_list},
-    },
-    model::{
-        index::Point,
-        terminal_model::{BlockIndex, BlockSortDirection},
-    },
+use {
+    crate::terminal::GridType, crate::terminal::TerminalModel,
+    crate::terminal::block_filter::BlockFilterQuery, crate::terminal::find::BlockGridMatch,
+    crate::terminal::find::model::FindOptions,
+    crate::terminal::find::model::block_list::run_find_on_block_list,
+    crate::terminal::model::index::Point,
+    crate::terminal::model::terminal_model::BlockSortDirection, warp_terminal::model::BlockIndex,
 };
 
 use super::{BlockListFindRun, BlockListMatch};

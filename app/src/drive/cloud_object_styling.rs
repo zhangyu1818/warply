@@ -1,4 +1,5 @@
 use pathfinder_color::ColorU;
+use warp_core::ui::theme::color::internal_colors;
 use warp_core::ui::{
     appearance::Appearance,
     color::{ContrastingColor, contrast::MinimumAllowedContrast},
@@ -6,7 +7,6 @@ use warp_core::ui::{
 };
 
 use super::DriveObjectType;
-use crate::ui_components::blended_colors;
 
 pub fn local_object_icon_color(
     appearance: &Appearance,
@@ -33,7 +33,7 @@ pub fn local_object_icon_color(
         }
         DriveObjectType::Folder => {
             // Match File Tree styling - use text_sub color
-            blended_colors::text_sub(appearance.theme(), appearance.theme().background())
+            internal_colors::text_sub(appearance.theme(), appearance.theme().background())
         }
         DriveObjectType::AIFactCollection
         | DriveObjectType::AIFact

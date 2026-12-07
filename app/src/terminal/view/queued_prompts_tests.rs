@@ -6,11 +6,11 @@
 //! that the drain path relies on.
 use warpui::App;
 
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::{
     AutofireAction, BlocklistAIHistoryModel, QueuedQuery, QueuedQueryModel, QueuedQueryOrigin,
 };
 use crate::test_util::settings::initialize_settings_for_tests;
+use ai_types::AIConversationId;
 
 fn user_query(text: &str) -> QueuedQuery {
     QueuedQuery::new(text.to_owned(), QueuedQueryOrigin::QueueSlashCommand)

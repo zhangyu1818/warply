@@ -13,6 +13,7 @@ pub mod status_bar;
 pub mod toggleable_items;
 pub mod view_impl;
 
+use ai::agent::action::FileEdit;
 pub use pending_user_query_block::{PendingUserQueryBlock, PendingUserQueryBlockEvent};
 
 use crate::ai::acp::{AcpToolCall, acp_raw_images, model::AcpAgentModel};
@@ -27,13 +28,11 @@ use repo_metadata::repositories::DetectedRepositories;
 use rustc_hash::FxHashSet;
 
 use crate::AIAgentTodoList;
-use crate::code::buffer_location::LocalOrRemotePath;
 use crate::code::editor::comment_editor::create_readonly_comment_markdown_editor;
 use crate::code::editor::view::CodeEditorRenderOptions;
 use crate::code::editor_management::CodeSource;
 use crate::code_review::comment_rendering::{CommentViewCard, HeaderClickHandler};
 use crate::terminal::TerminalModel;
-use crate::terminal::model::BlockId;
 use crate::terminal::model_events::ModelEvent;
 use crate::terminal::model_events::ModelEventDispatcher;
 use crate::view_components::action_button::{
@@ -44,6 +43,8 @@ use base64::{Engine as _, engine::general_purpose};
 use pathfinder_color::ColorU;
 use warp_core::ui::theme::Fill;
 use warp_core::ui::theme::color::internal_colors;
+use warp_terminal::model::BlockId;
+use warp_util::local_or_remote_path::LocalOrRemotePath;
 
 use cli_controller::CLISubagentController;
 use cli_controller::CLISubagentEvent;
@@ -57,14 +58,10 @@ use warpui::elements::get_rich_content_position_id;
 use warpui::ui_components::radio_buttons::RadioButtonStateHandle;
 
 use crate::Appearance;
-use crate::ai::agent::AIAgentActionResultType;
 use crate::ai::agent::AIAgentOutput;
 use crate::ai::agent::AIAgentTextSection;
 use crate::ai::agent::AIIdentifiers;
 use crate::ai::agent::MessageId;
-use crate::ai::agent::RequestFileEditsResult;
-use crate::ai::agent::SearchCodebaseResult;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::inline_action::ask_user_question_view::{
     self, AskUserQuestionView, AskUserQuestionViewEvent,
 };
@@ -73,12 +70,15 @@ use crate::ai::blocklist::inline_action::search_codebase::{
 };
 use crate::code_review::events::CodeReviewPaneEntrypoint;
 use crate::terminal::view::{CodeDiffAction, TerminalAction};
-use crate::ui_components::icons::Icon;
 #[cfg(feature = "local_fs")]
 use crate::util::openable_file_type::{FileTarget, is_supported_image_file};
 use crate::view_components::action_button::ActionButton;
 use crate::view_components::action_button::ButtonSize;
 use crate::view_components::action_button::KeystrokeSource;
+use ai::agent::action_result::AIAgentActionResultType;
+use ai::agent::action_result::RequestFileEditsResult;
+use ai::agent::action_result::SearchCodebaseResult;
+use ai_types::AIConversationId;
 use indexmap::IndexMap;
 use parking_lot::{Mutex, RwLock};
 use std::cmp::Ordering;
@@ -88,6 +88,7 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::Arc;
 use string_offset::StringRange;
+use warp_core::ui::icons::Icon;
 use warp_util::path::ShellFamily;
 use warp_util::standardized_path::StandardizedPath;
 
@@ -113,12 +114,6 @@ use warpui::{
 };
 
 use crate::ToastStack;
-use crate::ai::agent::{
-    AIAgentAction, AIAgentActionId, AIAgentActionType, AIAgentAttachment, AIAgentCitation,
-    AIAgentContext, AIAgentOutputMessageType, CreateDocumentsRequest, CreateDocumentsResult,
-    DocumentToCreate, EditDocumentsResult, ProgrammingLanguage, RequestCommandOutputResult,
-    SummarizationType,
-};
 use crate::ai::blocklist::inline_action::code_diff_view;
 use crate::ai::blocklist::inline_action::requested_command::{
     self, RequestedActionViewType, RequestedCommand, RequestedCommandView,
@@ -127,7 +122,6 @@ use crate::ai::blocklist::inline_action::requested_command::{
 use crate::ai::blocklist::permissions::{
     CommandExecutionPermission, CommandExecutionPermissionDeniedReason,
 };
-use crate::ai::document::ai_document_model::{AIDocumentId, AIDocumentModel, AIDocumentVersion};
 use crate::ai::get_relevant_files::controller::{
     GetRelevantFilesController, GetRelevantFilesControllerEvent,
 };
@@ -135,12 +129,25 @@ use crate::code::editor::view::{CodeEditorEvent, CodeEditorView};
 use crate::notebooks::editor::model::FileLinkResolutionContext;
 use crate::notebooks::editor::view::{EditorViewEvent, RichTextEditorView};
 use crate::terminal::model::session::active_session::{ActiveSession, ActiveSessionEvent};
-use crate::terminal::{ShellLaunchData, TerminalView};
 use crate::util::time_format::format_message_timestamp;
 use crate::view_components::DismissibleToast;
 use crate::workspace::{ForkAIConversationParams, ForkedConversationDestination, WorkspaceAction};
 use agent_client_protocol::schema::{Diff as AcpDiff, ToolCallContent};
 use ai::agent::action::{AskUserQuestionItem, InsertReviewComment};
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::agent::AIAgentAttachment,
+    crate::ai::agent::AIAgentContext, crate::ai::agent::AIAgentOutputMessageType,
+    crate::ai::agent::ProgrammingLanguage, crate::ai::agent::SummarizationType,
+    ai::agent::AIAgentCitation, ai::agent::action::AIAgentActionType,
+    ai::agent::action::CreateDocumentsRequest, ai::agent::action::DocumentToCreate,
+    ai::agent::action_result::CreateDocumentsResult, ai::agent::action_result::EditDocumentsResult,
+    ai::agent::action_result::RequestCommandOutputResult, ai_types::AIAgentActionId,
+};
+use {
+    crate::ai::document::ai_document_model::AIDocumentModel, ai::document::AIDocumentId,
+    ai::document::AIDocumentVersion,
+};
+use {crate::terminal::TerminalView, warp_terminal::shell::ShellLaunchData};
 
 use crate::editor::InteractionState;
 use crate::settings::{FontSettings, InputModeSettings, InputModeSettingsChangedEvent};
@@ -1676,16 +1683,14 @@ impl AIBlock {
                             base_branch,
                         },
                     ..
-                } => {
-                    if self.model.is_restored() {
-                        self.handle_insert_code_review_comments(
-                            id.clone(),
-                            repo_path,
-                            comments,
-                            base_branch.as_deref(),
-                            ctx,
-                        );
-                    }
+                } if self.model.is_restored() => {
+                    self.handle_insert_code_review_comments(
+                        id.clone(),
+                        repo_path,
+                        comments,
+                        base_branch.as_deref(),
+                        ctx,
+                    );
                 }
                 _ => (),
             }
@@ -2180,10 +2185,10 @@ impl AIBlock {
                         entrypoint: *entrypoint,
                     });
                 }
-                CodeDiffViewEvent::LoadedDiffs => {
-                    if me.model.request_type(ctx).is_passive_code_diff() {
-                        ctx.emit(AIBlockEvent::PassiveCodeDiffLoaded);
-                    }
+                CodeDiffViewEvent::LoadedDiffs
+                    if me.model.request_type(ctx).is_passive_code_diff() =>
+                {
+                    ctx.emit(AIBlockEvent::PassiveCodeDiffLoaded);
                 }
                 _ => (),
             }
@@ -2213,7 +2218,7 @@ impl AIBlock {
     pub fn set_restored_file_edits(
         &mut self,
         action_id: &AIAgentActionId,
-        file_edits: Vec<crate::ai::agent::FileEdit>,
+        file_edits: Vec<FileEdit>,
         ctx: &mut ViewContext<Self>,
     ) {
         let current_working_directory = self
@@ -4941,10 +4946,12 @@ impl TypedActionView for AIBlock {
                         continue;
                     };
                     let AIAgentActionResultType::UseComputer(
-                        crate::ai::agent::UseComputerResult::Success(computer_use::ActionResult {
-                            screenshot: Some(screenshot),
-                            ..
-                        }),
+                        ai::agent::action_result::UseComputerResult::Success(
+                            computer_use::ActionResult {
+                                screenshot: Some(screenshot),
+                                ..
+                            },
+                        ),
                     ) = &result.result
                     else {
                         continue;

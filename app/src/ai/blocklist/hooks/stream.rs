@@ -7,10 +7,10 @@ use super::envelope::{
     EnvelopeSite, envelope_for_reasoning_complete, envelope_for_response_complete,
 };
 use super::{HookRuntime, owns_turn_lifecycle};
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::BlocklistAIHistoryModel;
 use crate::ai::blocklist::ResponseStreamId;
 use crate::terminal::model::session::active_session::ActiveSession;
+use ai_types::AIConversationId;
 
 /// How one client action changes a message's text.
 #[derive(Debug, Clone, PartialEq, Eq)]

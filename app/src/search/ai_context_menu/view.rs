@@ -1,4 +1,3 @@
-use crate::appearance::Appearance;
 use crate::debounce::debounce;
 use crate::search::ai_context_menu::blocks::data_source::BlockDataSource;
 use crate::search::ai_context_menu::code::data_source::{CodeSymbolCache, code_data_source};
@@ -23,6 +22,7 @@ use settings::Setting as _;
 use std::collections::HashSet;
 use std::ops::Range;
 use std::time::Duration;
+use warp_core::ui::appearance::Appearance;
 use warpui::elements::ConstrainedBox;
 use warpui::elements::CrossAxisAlignment;
 use warpui::elements::Empty;

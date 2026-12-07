@@ -45,14 +45,14 @@ use self::session::SessionStarts;
 use self::stream::StreamObserverState;
 use self::tool_result::ShellCompletions;
 use self::turn::TurnStops;
-use crate::ai::agent::AIAgentActionId;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::BlocklistAIHistoryModel;
 use crate::ai::blocklist::history_model::BlocklistAIHistoryEvent;
 #[cfg(feature = "local_tty")]
 use crate::process_environment::InitialProcessEnvironment;
 #[cfg(feature = "local_tty")]
 use crate::terminal::local_shell::LocalShellState;
+use ai_types::AIAgentActionId;
+use ai_types::AIConversationId;
 
 /// Which kind of headless run this process is. The fork has no server-dispatched runs, so a
 /// headless run is always a command-line one.
@@ -312,7 +312,7 @@ impl HookRuntime {
     /// hook in the process sees the same PATH.
     #[cfg(all(feature = "local_tty", feature = "local_fs"))]
     pub fn load_project_hook_sources(ctx: &mut AppContext) {
-        use ai::hooks::adapters::HookDirectory;
+        use ai::hooks::HookDirectory;
         use ai::hooks::{
             ExplicitHookSource, HookFormat, HookSourceKind, HookSourcePolicy, load_explicit_sources,
         };
@@ -363,7 +363,7 @@ impl HookRuntime {
     /// process's PATH and the log says so; the launch goes on.
     #[cfg(feature = "local_tty")]
     fn wait_for_login_shell_path(ctx: &mut AppContext, within: Duration) {
-        use ai::hooks::model::DiagnosticSeverity;
+        use ai::hooks::DiagnosticSeverity;
         use ai::hooks::{HookDiagnostic, HookSourceId, HookSourceKind, HookSourceLocation};
         use warpui::r#async::FutureExt as _;
 

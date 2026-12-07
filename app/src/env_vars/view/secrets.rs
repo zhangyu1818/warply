@@ -19,19 +19,17 @@ use super::env_var_collection::{
     CORE_MAX_WIDTH, EnvVarCollectionAction, EnvVarCollectionView, ROW_SPACING, VariableRowIndex,
 };
 
-use crate::{
-    env_vars::{EnvVarValue, active_env_var_collection_data::SavingStatus},
-    external_secrets::{ExternalSecretManager, SecretManager},
-    search::external_secrets::{
-        searcher::ExternalSecretSearchItemAction, view::ExternalSecretsMenuEvent,
-    },
-    ui_components::icons::Icon,
-};
 #[cfg(feature = "local_tty")]
 use crate::{
     terminal::local_shell::LocalShellState,
     view_components::{DismissibleToast, ToastLink},
     workspace::{ToastStack, WorkspaceAction},
+};
+use {
+    crate::env_vars::EnvVarValue, crate::env_vars::active_env_var_collection_data::SavingStatus,
+    crate::external_secrets::ExternalSecretManager, crate::external_secrets::SecretManager,
+    crate::search::external_secrets::searcher::ExternalSecretSearchItemAction,
+    crate::search::external_secrets::view::ExternalSecretsMenuEvent, warp_core::ui::icons::Icon,
 };
 
 impl EnvVarCollectionView {

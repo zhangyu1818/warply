@@ -29,6 +29,7 @@ uuid.workspace = true
 version-compare.workspace = true
 vte.workspace = true
 warp_completer.workspace = true
+warp_features.workspace = true
 warp_core.workspace = true
 warp_util.workspace = true
 warpui.workspace = true

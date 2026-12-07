@@ -17,21 +17,15 @@ use warpui::{
     ui_components::{button::ButtonVariant, components::UiComponent},
 };
 
-use crate::{
-    appearance::Appearance,
-    cloud_object::{CloudObject, model::persistence::CloudModel},
-    completer::SessionAgnosticContext,
-    notebooks::{
-        events::{ActionEntrypoint, BlockInfo},
-        styles::block_footer_action_button,
-    },
-    object_ids::{HashableId, ToServerId},
-    settings::FontSettings,
-    terminal::input::decorations::{ParsedTokensSnapshot, parse_current_commands_and_tokens},
-    themes::theme::AnsiColorIdentifier,
-    ui_components::icons::Icon,
-    util::bindings::CustomAction,
-    workflows::{SavedWorkflow, WorkflowId},
+use {
+    crate::cloud_object::CloudObject, crate::cloud_object::model::persistence::CloudModel,
+    crate::completer::SessionAgnosticContext, crate::notebooks::events::ActionEntrypoint,
+    crate::notebooks::events::BlockInfo, crate::notebooks::styles::block_footer_action_button,
+    crate::object_ids::HashableId, crate::object_ids::ToServerId, crate::settings::FontSettings,
+    crate::util::bindings::CustomAction, crate::workflows::SavedWorkflow,
+    crate::workflows::WorkflowId, warp_completer::ParsedTokensSnapshot,
+    warp_completer::util::parse_current_commands_and_tokens, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons::Icon, warp_core::ui::theme::AnsiColorIdentifier,
 };
 
 use super::{
@@ -43,7 +37,6 @@ use super::{
     rich_text_styles,
     view::EditorViewAction,
 };
-
 #[derive(Default)]
 struct MouseStateHandles {
     insert_button_state: MouseStateHandle,
@@ -186,13 +179,7 @@ impl NotebookEmbed {
         local_object_model
             .get_by_uid(&id.to_server_id().uid())
             .and_then(|object| object.as_any().downcast_ref::<SavedWorkflow>())
-            .and_then(|workflow| {
-                if workflow.is_trashed(local_object_model) {
-                    None
-                } else {
-                    Some(workflow)
-                }
-            })
+            .filter(|&workflow| !workflow.is_trashed(local_object_model))
     }
 
     pub fn start_offset(&self, ctx: &impl ModelAsRef) -> Option<CharOffset> {

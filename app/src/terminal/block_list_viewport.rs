@@ -15,23 +15,19 @@ use crate::{
 };
 use crate::{ai::blocklist::agent_view::AgentViewState, terminal::model::blocks::RichContentItem};
 
-use super::{
-    HEIGHT_FUDGE_FACTOR_LINES, SizeInfo,
-    block_list_element::{
-        GridType, SnackbarHeader, SnackbarHeaderState, SnackbarPoint, VisibleItem,
-    },
-    height_in_range_approx, heights_approx_gt, heights_approx_gte, heights_approx_lt,
-    heights_approx_lte,
-    model::{
-        block::{Block, BlockSection},
-        blocks::{
-            BlockHeight, BlockHeightItem, BlockHeightSummary, BlockList, BlockListPoint,
-            SelectionRange, TotalIndex,
-        },
-        selection::SelectionPoint,
-        terminal_model::{BlockIndex, BlockSortDirection, WithinBlock},
-    },
-    view::BlockVisibilityMode,
+use {
+    super::HEIGHT_FUDGE_FACTOR_LINES, super::SizeInfo, super::block_list_element::GridType,
+    super::block_list_element::SnackbarHeader, super::block_list_element::SnackbarHeaderState,
+    super::block_list_element::SnackbarPoint, super::block_list_element::VisibleItem,
+    super::height_in_range_approx, super::heights_approx_gt, super::heights_approx_gte,
+    super::heights_approx_lt, super::heights_approx_lte, super::model::block::Block,
+    super::model::block::BlockSection, super::model::blocks::BlockHeight,
+    super::model::blocks::BlockHeightItem, super::model::blocks::BlockHeightSummary,
+    super::model::blocks::BlockList, super::model::blocks::BlockListPoint,
+    super::model::blocks::SelectionRange, super::model::blocks::TotalIndex,
+    super::model::selection::SelectionPoint, super::model::terminal_model::BlockSortDirection,
+    super::model::terminal_model::WithinBlock, super::view::BlockVisibilityMode,
+    warp_terminal::model::BlockIndex,
 };
 
 /// Wraps a scroll position for the purposes of centralizing update logic.

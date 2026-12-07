@@ -30,13 +30,12 @@ use warpui::{
 };
 
 use crate::{
-    Appearance,
-    ai::blocklist::{
-        block::keyboard_navigable_buttons::{KeyboardNavigableButtons, rich_navigation_button},
-        inline_action::inline_action_header::{HeaderConfig, INLINE_ACTION_HORIZONTAL_PADDING},
-    },
-    terminal::warpify::settings::{SshExtensionInstallMode, WarpifySettings},
-    ui_components::blended_colors,
+    Appearance, ai::blocklist::block::keyboard_navigable_buttons::KeyboardNavigableButtons,
+    ai::blocklist::block::keyboard_navigable_buttons::rich_navigation_button,
+    ai::blocklist::inline_action::inline_action_header::HeaderConfig,
+    ai::blocklist::inline_action::inline_action_header::INLINE_ACTION_HORIZONTAL_PADDING,
+    terminal::warpify::settings::SshExtensionInstallMode,
+    terminal::warpify::settings::WarpifySettings,
 };
 use warp_core::SessionId;
 
@@ -199,7 +198,7 @@ impl SshRemoteServerChoiceView {
             .with_child(manage_settings_link)
             .finish();
 
-        let border_color = blended_colors::neutral_2(theme);
+        let border_color = internal_colors::neutral_2(theme);
         Container::new(row)
             .with_padding_top(8.)
             .with_padding_bottom(8.)
@@ -239,7 +238,7 @@ impl View for SshRemoteServerChoiceView {
             .with_child(self.render_footer(appearance))
             .finish();
 
-        let border_color = blended_colors::neutral_2(theme);
+        let border_color = internal_colors::neutral_2(theme);
         let card = Container::new(content)
             .with_corner_radius(CornerRadius::with_all(Radius::Pixels(PROMPT_BORDER_RADIUS)))
             .with_background_color(theme.background().into_solid())

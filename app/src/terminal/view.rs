@@ -7,6 +7,8 @@ mod cli_agent_footer;
 pub mod init;
 pub mod inline_banner;
 pub mod load_ai_conversation;
+use crate::ai::conversation_details_panel::ConversationDetailsPanelEvent;
+use ai::agent::action_result::RequestFileEditsResult;
 pub use load_ai_conversation::ConversationRestorationInNewPaneType;
 // TODO(advait): if we align on prompt suggestions banner in Input, move code out of inline_banner mod.
 mod init_project;
@@ -81,7 +83,6 @@ use crate::ai::blocklist::block::cli_controller::{
 };
 use crate::ai::blocklist::block::status_bar::BlocklistAIStatusBarEvent;
 use crate::ai::blocklist::{SlashCommandRequest, block_context_from_terminal_model};
-use crate::ai::document::ai_document_model::{AIDocumentId, AIDocumentModel, AIDocumentVersion};
 use crate::ai::loading::shimmering_warp_loading_text;
 #[cfg(feature = "local_fs")]
 use crate::code_review::DiffSetScope;
@@ -94,15 +95,14 @@ use crate::terminal::model::blocks::{AgentTranscriptNavigableItem, RemovableBloc
 #[cfg(feature = "local_fs")]
 use crate::util::file::external_editor::{EditorSettings, settings::EditorLayout};
 use crate::util::truncation::truncate_from_end;
+use {
+    crate::ai::document::ai_document_model::AIDocumentModel, ai::document::AIDocumentId,
+    ai::document::AIDocumentVersion,
+};
 
 pub use self::link_detection::GridHighlightedLink;
 pub use self::link_detection::{RichContentLink, RichContentLinkTooltipInfo};
-use crate::ai::agent::InsertReviewComment;
 use crate::ai::agent::todos::popup::{AgentTodosPopupEvent, AgentTodosPopupView};
-use crate::ai::agent::{
-    AIAgentPtyWriteMode, AgentReviewCommentBatch, CancellationReason, PassiveSuggestionTrigger,
-    ShellCommandCompletedTrigger,
-};
 use crate::ai::blocklist::block::{AIBlockAction, FinishReason};
 use crate::ai::blocklist::model::AIBlockOutputStatus;
 #[cfg(feature = "local_fs")]
@@ -119,7 +119,6 @@ use crate::code_review::git_status_update::{
     GitRepoStatusModel, GitStatusMetadata, GitStatusUpdateModel,
 };
 use crate::projects::ProjectManagementModel;
-use crate::remote_server::manager::{RemoteServerManager, RemoteServerManagerEvent};
 use crate::terminal::cli_agent_sessions::event::{
     CLI_AGENT_NOTIFICATION_SENTINEL, CLIAgentEvent, CLIAgentEventPayload, CLIAgentEventType,
     parse_event,
@@ -137,12 +136,14 @@ use crate::terminal::view::ssh_remote_server_failed_banner::{
     SshRemoteServerFailedBanner, SshRemoteServerFailedBannerEvent,
 };
 pub use action::TerminalAction;
+use ai::agent::action::InsertReviewComment;
 pub use block_banner::{BLOCK_BANNER_HEIGHT, WithinBlockBanner};
 pub use init::{
     CANCEL_COMMAND_KEYBINDING, TOGGLE_AUTOEXECUTE_MODE_KEYBINDING,
     TOGGLE_HIDE_CLI_RESPONSES_KEYBINDING, TOGGLE_QUEUE_NEXT_PROMPT_KEYBINDING, init,
 };
 pub use inline_banner::{NotificationsDiscoveryBannerAction, NotificationsErrorBannerAction};
+use remote_server::manager::{RemoteServerManager, RemoteServerManagerEvent};
 use repo_metadata::CanonicalizedPath;
 #[cfg(feature = "local_fs")]
 use repo_metadata::repositories::{DetectedRepositories, RepoDetectionSource};
@@ -152,40 +153,22 @@ use warp_core::channel::ChannelState;
 use warpui::elements::{Border, ChildView, shimmering_text::ShimmeringTextStateHandle};
 use warpui::fonts::Properties;
 use warpui::{ViewHandle, WeakModelHandle};
+use {
+    crate::ai::agent::AgentReviewCommentBatch, crate::ai::agent::CancellationReason,
+    crate::ai::agent::PassiveSuggestionTrigger, crate::ai::agent::ShellCommandCompletedTrigger,
+    ai::agent::action::AIAgentPtyWriteMode,
+};
 
-use crate::ai::agent::conversation::{AIConversation, AIConversationId, ConversationStatus};
+use {
+    crate::ai::agent::conversation::AIConversation,
+    crate::ai::agent::conversation::ConversationStatus, ai_types::AIConversationId,
+};
 
-use crate::AIAgentActionResultType;
 use crate::ActiveSession as WindowActiveSession;
 #[cfg(any(test, feature = "integration_tests"))]
 use crate::ai::agent::UserQueryMode;
-use crate::ai::agent::{
-    AIAgentActionType, AIAgentOutputStatus, AIAgentTextSection, FinishedAIAgentOutput,
-    RenderableAIError,
-};
 use crate::ai::blocklist::agent_view::agent_input_footer::toolbar_item::AgentToolbarItemKind;
 use crate::ai::blocklist::{ClientIdentifiers, model::AIBlockModelImpl};
-use crate::ai::{
-    agent::{
-        AIAgentActionId, AIAgentCitation, AIAgentContext, AIAgentExchangeId, AIAgentInput,
-        FileLocations,
-    },
-    blocklist::{
-        AIBlock, AIBlockEvent, ATTACH_AS_AGENT_MODE_CONTEXT_TEXT, AutofireAction,
-        BlocklistAIActionEvent, BlocklistAIActionModel, BlocklistAIContextEvent,
-        BlocklistAIContextModel, BlocklistAIController, BlocklistAIControllerEvent,
-        BlocklistAIHistoryEvent, BlocklistAIHistoryModel, BlocklistAIInputEvent,
-        BlocklistAIInputModel, ConversationStatusUpdate, InputConfig, InputType, PRE_REWIND_PREFIX,
-        PassiveSuggestionsModels, PendingQueryState, QueuedQueryId, QueuedQueryModel,
-        QueuedQueryOrigin, ShellCommandExecutor, ShellCommandExecutorEvent,
-        TerminalPassiveSuggestionsEvent, TerminalPassiveSuggestionsModel, ai_brand_color,
-        get_ai_block_overflow_menu_element_position_id,
-        get_attached_blocks_chip_element_position_id, inline_action::code_diff_view::CodeDiffView,
-        is_lrc_auto_queue_active, summarization_cancel_dialog::SummarizationCancelDialog,
-    },
-    execution_profiles::profiles::{AIExecutionProfilesModel, ClientProfileId},
-    get_relevant_files::controller::GetRelevantFilesController,
-};
 use crate::cloud_object::model::actions::ObjectActionType;
 use crate::cloud_object::model::persistence::CloudModel;
 use crate::cloud_object::update_manager::UpdateManager;
@@ -217,7 +200,6 @@ use crate::settings_view::SettingsSection;
 use crate::settings_view::flags;
 use crate::settings_view::keybindings::KeybindingChangedNotifier;
 use crate::shell_indicator::ShellIndicatorType;
-use crate::terminal::ShellLaunchData;
 use crate::terminal::alias::{AliasedCommand, check_for_alias_async};
 use crate::terminal::alt_screen_reporting::{AltScreenReporting, AltScreenReportingChangedEvent};
 use crate::terminal::block_filter::{
@@ -228,7 +210,6 @@ use crate::terminal::block_list_viewport::OverhangingBlock;
 use crate::terminal::block_list_viewport::ScrollPositionUpdate;
 use crate::terminal::block_list_viewport::ScrollState;
 use crate::terminal::command_corrections_denylist::COMMAND_CORRECTIONS_PREFERRED_DENYLIST;
-use crate::terminal::event::RemoteServerSetupState;
 use crate::terminal::general_settings::GeneralSettings;
 use crate::terminal::grid_size_util::grid_cell_dimensions;
 use crate::terminal::input::decorations::InputBackgroundJobOptions;
@@ -240,9 +221,9 @@ use crate::terminal::ligature_settings::{LigatureSettings, should_use_ligature_r
 use crate::terminal::local_tty::get_shell_starter;
 #[cfg(feature = "local_tty")]
 use crate::terminal::local_tty::shell::ShellStarter;
+use crate::terminal::model::secrets::{ObfuscateSecrets, RespectObfuscatedSecrets, SecretHandle};
 use crate::terminal::model::session::Session;
 use crate::terminal::model::session::active_session::ActiveSession;
-use crate::terminal::model::{ObfuscateSecrets, RespectObfuscatedSecrets, SecretHandle};
 use crate::terminal::recorder::PtyRecorder;
 use crate::terminal::safe_mode_settings::get_secret_obfuscation_mode;
 use crate::terminal::session_settings::ToolbarChipSelection;
@@ -262,8 +243,6 @@ use crate::terminal::{BlockListSettings, BlockListSettingsChangedEvent};
 use crate::terminal::{CellSizeAndWindowPadding, heights_approx_eq};
 use crate::terminal::{HistoryEntry, element_size_at_last_frame};
 use crate::terminal::{SizeUpdate, height_in_range_approx, heights_approx_gt, heights_approx_gte};
-use crate::themes::theme::WarpTheme;
-use crate::ui_components::icons::{self};
 use crate::util::bindings::{
     CustomAction, custom_tag_to_keystroke, keybinding_name_to_display_string,
     keybinding_name_to_keystroke,
@@ -278,6 +257,44 @@ use crate::workflows::workflow::Workflow;
 use crate::workspace::sync_inputs::SyncedInputState;
 use crate::workspace::{CommandSearchOptions, ToastStack, WorkspaceAction, WorkspaceRegistry};
 use crate::workspace::{ForkAIConversationParams, ForkFromExchange, ForkedConversationDestination};
+use ai::agent::action_result::AIAgentActionResultType;
+use remote_server::setup::RemoteServerSetupState;
+use warp_core::ui::icons::{self};
+use warp_core::ui::theme::WarpTheme;
+use warp_terminal::shell::ShellLaunchData;
+use {
+    crate::ai::agent::AIAgentContext, crate::ai::agent::AIAgentExchangeId,
+    crate::ai::agent::AIAgentInput, crate::ai::blocklist::AIBlock,
+    crate::ai::blocklist::AIBlockEvent, crate::ai::blocklist::ATTACH_AS_AGENT_MODE_CONTEXT_TEXT,
+    crate::ai::blocklist::AutofireAction, crate::ai::blocklist::BlocklistAIActionEvent,
+    crate::ai::blocklist::BlocklistAIActionModel, crate::ai::blocklist::BlocklistAIContextEvent,
+    crate::ai::blocklist::BlocklistAIContextModel, crate::ai::blocklist::BlocklistAIController,
+    crate::ai::blocklist::BlocklistAIControllerEvent,
+    crate::ai::blocklist::BlocklistAIHistoryEvent, crate::ai::blocklist::BlocklistAIHistoryModel,
+    crate::ai::blocklist::BlocklistAIInputEvent, crate::ai::blocklist::BlocklistAIInputModel,
+    crate::ai::blocklist::ConversationStatusUpdate, crate::ai::blocklist::InputConfig,
+    crate::ai::blocklist::PRE_REWIND_PREFIX, crate::ai::blocklist::PassiveSuggestionsModels,
+    crate::ai::blocklist::PendingQueryState, crate::ai::blocklist::QueuedQueryId,
+    crate::ai::blocklist::QueuedQueryModel, crate::ai::blocklist::QueuedQueryOrigin,
+    crate::ai::blocklist::ShellCommandExecutor, crate::ai::blocklist::ShellCommandExecutorEvent,
+    crate::ai::blocklist::TerminalPassiveSuggestionsEvent,
+    crate::ai::blocklist::TerminalPassiveSuggestionsModel, crate::ai::blocklist::ai_brand_color,
+    crate::ai::blocklist::get_ai_block_overflow_menu_element_position_id,
+    crate::ai::blocklist::get_attached_blocks_chip_element_position_id,
+    crate::ai::blocklist::inline_action::code_diff_view::CodeDiffView,
+    crate::ai::blocklist::is_lrc_auto_queue_active,
+    crate::ai::blocklist::summarization_cancel_dialog::SummarizationCancelDialog,
+    crate::ai::execution_profiles::profiles::AIExecutionProfilesModel,
+    crate::ai::execution_profiles::profiles::ClientProfileId,
+    crate::ai::get_relevant_files::controller::GetRelevantFilesController,
+    ai::agent::AIAgentCitation, ai::agent::FileLocations, ai_types::AIAgentActionId,
+    input_classifier::InputType,
+};
+use {
+    crate::ai::agent::AIAgentOutputStatus, crate::ai::agent::AIAgentTextSection,
+    crate::ai::agent::FinishedAIAgentOutput, crate::ai::agent::RenderableAIError,
+    ai::agent::action::AIAgentActionType,
+};
 
 use async_channel::{Receiver, Sender};
 use chrono::{Local, NaiveDateTime};
@@ -360,14 +377,12 @@ use warpui::{
 use warpui::{CursorInfo, EntityId, EventContext, ModelAsRef, SingletonEntity, Tracked, windowing};
 
 use crate::ai::AskAIType;
-use crate::appearance::{Appearance, AppearanceEvent};
 use crate::banner::{
     Banner, BannerAction, BannerEvent, BannerState, BannerTextButton, BannerTextContent,
     DismissalType,
 };
 use crate::debounce::debounce;
 use crate::editor::{AutosuggestionType, EditorAction};
-use crate::features::FeatureFlag;
 use crate::pane_group::SplitPaneState;
 use crate::pane_group::{
     CodeReviewPanelArg, PaneConfiguration, PaneEvent, PaneHeaderAction, TerminalViewResources,
@@ -390,16 +405,12 @@ use crate::terminal::event::UserBlockCompleted;
 use crate::terminal::find::{BlockGridMatch, BlockListMatch, TerminalFindModel};
 use crate::terminal::input::{InputState, MenuPositioning, MenuPositioningProvider};
 use crate::terminal::model::block::{AgentInteractionMetadata, BlockMetadata};
-use crate::terminal::model::block::{Block, BlockId};
 use crate::terminal::model::blocks::{BlockFilter, BlockList};
 use crate::terminal::model::blocks::{BlockHeight, BlockHeightItem, BlockHeightSummary, Gap};
-use crate::terminal::model::escape_sequences::{self, C1, EscCodes, ToEscapeSequence};
 use crate::terminal::model::grid::grid_handler::{FragmentBoundary, TermMode};
 use crate::terminal::model::index::{Point, Side};
-use crate::terminal::model::mouse::MouseState;
 use crate::terminal::model::selection::{SelectAction, SelectionDirection};
 use crate::terminal::model::session::{BootstrapSessionType, SessionType, Sessions, SessionsEvent};
-use crate::terminal::model::terminal_model::{BlockIndex, TerminalInputState};
 use crate::terminal::model::terminal_model::{
     BlockSelectionCardinality, SelectedBlocks, WithinModel,
 };
@@ -414,21 +425,30 @@ use crate::terminal::view::inline_banner::{
 };
 use crate::terminal::view::ssh_file_upload::FileUploadId;
 use crate::terminal::waterfall_gap_element::WaterfallGapElement;
-use crate::terminal::{
-    TerminalModel,
-    block_list_element::BlockHoverAction,
-    // find::{Event as FindEvent, Find, FindDirection},
-    input::{Event as InputEvent, INPUT_A11Y_HELPER, INPUT_A11Y_LABEL, Input},
-    model::block::SerializedBlock,
-    shell::ShellType,
-    terminal_size_element::TerminalSizeElement,
-};
 use crate::ui_events::PaletteSource;
 use crate::view_components::find::{Event as FindEvent, Find, FindDirection, FindWithinBlockState};
 use settings::Setting;
 use warp_core::semantic_selection::SemanticSelection;
+use warp_core::ui::appearance::{Appearance, AppearanceEvent};
+use warp_features::FeatureFlag;
+use warp_terminal::model::mouse::MouseState;
+use warp_terminal::model::{
+    escape_sequences, escape_sequences::C1, escape_sequences::EscCodes,
+    escape_sequences::ToEscapeSequence,
+};
 use warp_util::local_or_remote_path::LocalOrRemotePath;
 use warpui::text::SelectionType;
+use {
+    crate::terminal::TerminalModel, crate::terminal::block_list_element::BlockHoverAction,
+    crate::terminal::input::Event as InputEvent, crate::terminal::input::INPUT_A11Y_HELPER,
+    crate::terminal::input::INPUT_A11Y_LABEL, crate::terminal::input::Input,
+    crate::terminal::model::block::SerializedBlock,
+    crate::terminal::terminal_size_element::TerminalSizeElement, warp_terminal::shell::ShellType,
+};
+use {crate::terminal::model::block::Block, warp_terminal::model::BlockId};
+use {
+    crate::terminal::model::terminal_model::TerminalInputState, warp_terminal::model::BlockIndex,
+};
 
 use crate::menu::{Event as MenuEvent, Menu, MenuItem, MenuItemFields};
 use crate::terminal::{History, SizeInfo, color};
@@ -436,7 +456,7 @@ use crate::terminal::{block_list_element::BlockListMenuSource, prompt};
 use crate::terminal::{color::List, model::block::LONG_RUNNING_BOTTOM_PADDING_LINES};
 use crate::terminal::{event::AfterBlockCompletedEvent, event::BlockType};
 use crate::throttle::throttle;
-use crate::util::color::darken;
+use warp_core::ui::color::darken;
 
 use self::link_detection::HighlightedLinkOption;
 use super::GridType;
@@ -2861,10 +2881,10 @@ impl TerminalView {
                     );
                     ctx.notify();
                 }
-                TerminalSettingsChangedEvent::AltScreenPadding { .. } => {
-                    if me.model.lock().is_alt_screen_active() {
-                        me.refresh_size(ctx);
-                    }
+                TerminalSettingsChangedEvent::AltScreenPadding { .. }
+                    if me.model.lock().is_alt_screen_active() =>
+                {
+                    me.refresh_size(ctx);
                 }
                 _ => {}
             },
@@ -3389,15 +3409,15 @@ impl TerminalView {
                 ctx,
             )
         });
-        ctx.subscribe_to_view(&conversation_details_panel, |me, _, event, ctx| {
-            use crate::ai::conversation_details_panel::ConversationDetailsPanelEvent;
-            match event {
+        ctx.subscribe_to_view(
+            &conversation_details_panel,
+            |me, _, event, ctx| match event {
                 ConversationDetailsPanelEvent::Close => {
                     me.is_conversation_details_panel_open = false;
                     ctx.notify();
                 }
-            }
-        });
+            },
+        );
 
         let window_id = ctx.window_id();
         let mut terminal_view = Self {
@@ -5268,7 +5288,7 @@ impl TerminalView {
                 // Auto-open code review pane on first accepted file edits
                 if let Some(result) = action_result {
                     if let AIAgentActionResultType::RequestFileEdits(
-                        crate::ai::agent::RequestFileEditsResult::Success { .. },
+                        RequestFileEditsResult::Success { .. },
                     ) = &result.result
                     {
                         let history_model = BlocklistAIHistoryModel::handle(ctx);
@@ -10566,7 +10586,7 @@ impl TerminalView {
         correct_command(
             command,
             &session_metadata,
-            DEFAULT_IGNORED_RULES_FOR_COMMAND_CORRECTIONS.into_iter(),
+            *DEFAULT_IGNORED_RULES_FOR_COMMAND_CORRECTIONS,
         )
     }
 
@@ -15382,7 +15402,7 @@ impl TerminalView {
                 base_branch,
             } => {
                 let arg = CodeReviewPanelArg {
-                    repo_path: Some(repo_path.clone().into()),
+                    repo_path: Some(repo_path.clone()),
                     terminal_view: self.view_handle.clone(),
                     entrypoint: CodeReviewPaneEntrypoint::AgentModeRunning,
                     focus_new_pane: true,

@@ -1,13 +1,11 @@
-use settings::Setting as _;
 use warpui::{App, ViewHandle, platform::WindowStyle};
 
-use crate::{
-    appearance::{Appearance, AppearanceManager},
-    resource_center::TipsCompleted,
-    settings::ThemeSettings,
-    settings_view::keybindings::KeybindingChangedNotifier,
-    test_util::settings::initialize_settings_for_tests,
-    themes::theme::{SelectedSystemThemes, ThemeKind},
+use {
+    crate::appearance::AppearanceManager, crate::resource_center::TipsCompleted,
+    crate::settings::ThemeSettings, crate::settings_view::keybindings::KeybindingChangedNotifier,
+    crate::test_util::settings::initialize_settings_for_tests,
+    crate::themes::theme::SelectedSystemThemes, crate::themes::theme::ThemeKind,
+    warp_core::ui::appearance::Appearance,
 };
 
 use super::*;

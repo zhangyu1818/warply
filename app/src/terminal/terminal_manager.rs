@@ -4,10 +4,10 @@ use settings::Setting as _;
 use std::{any::Any, path::PathBuf, sync::Arc};
 use warpui::{AppContext, SingletonEntity, ViewHandle};
 
-use crate::{
-    ai::blocklist::SerializedBlockListItem,
-    appearance::Appearance,
-    settings::{BlockVisibilitySettings, DebugSettings, InputModeSettings},
+use {
+    crate::ai::blocklist::SerializedBlockListItem, crate::settings::BlockVisibilitySettings,
+    crate::settings::DebugSettings, crate::settings::InputModeSettings,
+    warp_core::ui::appearance::Appearance,
 };
 
 use super::{

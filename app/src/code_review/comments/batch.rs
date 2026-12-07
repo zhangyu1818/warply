@@ -1,7 +1,9 @@
 use super::{AttachedReviewComment, AttachedReviewCommentTarget, CommentId};
-use crate::code::{buffer_location::LocalOrRemotePath, editor::EditorReviewComment};
 use warp_editor::render::model::LineCount;
 use warpui::{Entity, ModelContext};
+use {
+    crate::code::editor::EditorReviewComment, warp_util::local_or_remote_path::LocalOrRemotePath,
+};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ReviewCommentBatchEvent {

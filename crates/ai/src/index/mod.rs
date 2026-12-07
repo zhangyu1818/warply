@@ -3,10 +3,8 @@ pub mod locations;
 
 pub use file_outline::build_outline;
 pub use file_outline::{Outline, Symbol};
-pub use repo_metadata::{BuildTreeError, DirectoryEntry, Entry, FileId, FileMetadata};
-pub use repo_metadata::{matches_gitignores, path_passes_filters};
-
 use native::*;
+pub use repo_metadata::path_passes_filters;
 
 mod native {
     use std::thread::available_parallelism;

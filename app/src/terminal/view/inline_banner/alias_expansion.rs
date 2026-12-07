@@ -3,9 +3,9 @@ use warpui::{
     elements::{MouseStateHandle, Text},
 };
 
-use crate::appearance::Appearance;
 use crate::terminal::alias::AliasedCommand;
 use crate::terminal::view::TerminalAction;
+use warp_core::ui::appearance::Appearance;
 
 use super::{
     InlineBannerButtonState, InlineBannerCloseButton, InlineBannerContent, InlineBannerStyle,

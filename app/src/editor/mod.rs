@@ -6,8 +6,8 @@ mod view;
 /// Consumers of the editor should only interface with the view.
 /// They should _not_ be able to interface with the internal
 /// details of the editor (e.g. the [`Buffer`]).
+pub use crate::code::editor::model::{CodeEditorModel, CodeEditorModelEvent, LineBound};
 pub use view::*;
-pub use warpui::text::point::Point;
 
 use std::{cmp, ops::Range};
 use warpui::AppContext;

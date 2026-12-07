@@ -1,4 +1,5 @@
 use std::sync::{Arc, Mutex};
+use warp_util::host_id::HostId;
 
 use warp_core::SessionId;
 use warp_util::remote_path::RemotePath;
@@ -21,7 +22,7 @@ impl RemoteDiffStateModel {
     ) -> Self {
         Self {
             remote_path: RemotePath::new(
-                remote_server::HostId::new("test-host".to_string()),
+                HostId::new("test-host".to_string()),
                 warp_util::standardized_path::StandardizedPath::try_new("/test/repo")
                     .expect("test repo path should be valid and absolute"),
             ),

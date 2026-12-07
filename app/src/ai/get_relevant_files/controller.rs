@@ -7,9 +7,8 @@ use std::{
 
 use warpui::{AppContext, Entity, ModelContext, SingletonEntity};
 
-use crate::ai::{
-    agent::AIAgentActionId,
-    outline::{OutlineStatus, RepoOutlines},
+use {
+    crate::ai::outline::OutlineStatus, crate::ai::outline::RepoOutlines, ai_types::AIAgentActionId,
 };
 
 #[derive(Debug)]

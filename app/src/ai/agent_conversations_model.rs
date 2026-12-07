@@ -3,7 +3,6 @@ pub mod entry;
 pub use entry::AgentConversationEntry;
 
 use crate::ai::active_agent_views_model::ActiveAgentViewsModel;
-use crate::ai::agent::conversation::{AIConversationId, ConversationStatus};
 use crate::ai::blocklist::{BlocklistAIHistoryEvent, BlocklistAIHistoryModel};
 use crate::ai::conversation_navigation::ConversationNavigationData;
 use crate::workspace::{RestoreConversationLayout, WorkspaceAction};
@@ -11,6 +10,7 @@ use std::collections::HashMap;
 use warp_core::ui::theme::{WarpTheme, color::internal_colors};
 use warpui::color::ColorU;
 use warpui::{AppContext, Entity, ModelContext, SingletonEntity};
+use {crate::ai::agent::conversation::ConversationStatus, ai_types::AIConversationId};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum AgentRunDisplayStatus {
@@ -48,29 +48,24 @@ impl AgentRunDisplayStatus {
         }
     }
 
-    pub fn status_icon_and_color(
-        &self,
-        theme: &WarpTheme,
-    ) -> (crate::ui_components::icons::Icon, ColorU) {
+    pub fn status_icon_and_color(&self, theme: &WarpTheme) -> (warp_core::ui::icons::Icon, ColorU) {
         match self {
             AgentRunDisplayStatus::ConversationInProgress => (
-                crate::ui_components::icons::Icon::ClockLoader,
+                warp_core::ui::icons::Icon::ClockLoader,
                 theme.ansi_fg_magenta(),
             ),
-            AgentRunDisplayStatus::ConversationSucceeded => (
-                crate::ui_components::icons::Icon::Check,
-                theme.ansi_fg_green(),
-            ),
-            AgentRunDisplayStatus::ConversationError => (
-                crate::ui_components::icons::Icon::Triangle,
-                theme.ansi_fg_red(),
-            ),
+            AgentRunDisplayStatus::ConversationSucceeded => {
+                (warp_core::ui::icons::Icon::Check, theme.ansi_fg_green())
+            }
+            AgentRunDisplayStatus::ConversationError => {
+                (warp_core::ui::icons::Icon::Triangle, theme.ansi_fg_red())
+            }
             AgentRunDisplayStatus::ConversationBlocked { .. } => (
-                crate::ui_components::icons::Icon::StopFilled,
+                warp_core::ui::icons::Icon::StopFilled,
                 theme.ansi_fg_yellow(),
             ),
             AgentRunDisplayStatus::ConversationCancelled => (
-                crate::ui_components::icons::Icon::StopFilled,
+                warp_core::ui::icons::Icon::StopFilled,
                 internal_colors::neutral_5(theme),
             ),
         }
@@ -135,7 +130,7 @@ impl AgentConversationsModel {
             .values()
             .map(|conversation| entry::entry_for_conversation(conversation, history_model))
             .collect();
-        entries.sort_by(|a, b| b.display.last_updated.cmp(&a.display.last_updated));
+        entries.sort_by_key(|entry| std::cmp::Reverse(entry.display.last_updated));
         entries
     }
 

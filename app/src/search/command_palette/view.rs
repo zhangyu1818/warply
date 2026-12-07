@@ -1,18 +1,18 @@
 use crate::ToastStack;
-use crate::appearance::Appearance;
-use crate::search::QueryFilter;
 use crate::search::binding_source::{BindingFilterFn, BindingSource};
 use crate::search::command_palette::SelectedItems;
 use crate::search::command_palette::mixer::CommandPaletteItemAction;
+use crate::search::data_source::QueryFilter;
 use crate::search::result_renderer::QueryResultRenderer;
 use crate::search::search_bar::SelectionUpdate;
 use crate::search::search_bar::{SearchBar, SearchBarEvent, SearchBarState, SearchResultOrdering};
 use crate::settings::CtrlTabBehavior;
 use crate::terminal::keys_settings::KeysSettings;
-use crate::themes::theme::WarpTheme;
 use crate::ui_events::LaunchConfigUiLocation;
 use crate::view_components::DismissibleToast;
 use lazy_static::lazy_static;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::theme::WarpTheme;
 use warp_util::path::LineAndColumnArg;
 
 use crate::search::action::search_item::MatchedBinding;

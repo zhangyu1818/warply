@@ -2,7 +2,6 @@ use std::rc::Rc;
 
 use strum::IntoEnumIterator;
 use strum_macros::{EnumIter, IntoStaticStr};
-use warp_core::{features::FeatureFlag, ui::appearance::Appearance};
 use warp_editor::editor::NavigationKey;
 use warpui::{
     AppContext, Element, Entity, FocusContext, SingletonEntity, TypedActionView, View, ViewContext,
@@ -18,16 +17,15 @@ use warpui::{
         toggle_menu::{ToggleMenuItem, ToggleMenuStateHandle},
     },
 };
+use {warp_core::ui::appearance::Appearance, warp_features::FeatureFlag};
 
-use crate::{
-    cloud_object::{Revision, model::persistence::CloudModel},
-    editor::{
-        EditorOptions, EditorView, Event, PropagateAndNoOpNavigationKeys, SingleLineEditorOptions,
-        TextOptions,
-    },
-    object_ids::{ClientId, SyncId},
-    ui_components::{buttons::icon_button, icons::Icon},
-    workflows::workflow_enum::EnumVariants,
+use {
+    crate::cloud_object::Revision, crate::cloud_object::model::persistence::CloudModel,
+    crate::editor::EditorOptions, crate::editor::EditorView, crate::editor::Event,
+    crate::editor::PropagateAndNoOpNavigationKeys, crate::editor::SingleLineEditorOptions,
+    crate::editor::TextOptions, crate::object_ids::ClientId, crate::object_ids::SyncId,
+    crate::ui_components::buttons::icon_button, crate::workflows::workflow_enum::EnumVariants,
+    warp_core::ui::icons::Icon,
 };
 
 const CONTAINER_PADDING: f32 = 16.;

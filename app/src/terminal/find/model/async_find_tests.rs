@@ -14,9 +14,11 @@ use crate::terminal::model::TerminalModel;
 use crate::terminal::model::blocks::TotalIndex;
 use crate::terminal::model::grid::grid_handler::AbsolutePoint;
 use crate::terminal::model::index::Point;
-use crate::terminal::model::terminal_model::{BlockIndex, BlockSortDirection};
 use crate::test_util::assert_eventually;
 use crate::view_components::find::FindDirection;
+use {
+    crate::terminal::model::terminal_model::BlockSortDirection, warp_terminal::model::BlockIndex,
+};
 
 use super::{
     AbsoluteMatch, AsyncFindConfig, AsyncFindController, AsyncFindStatus, BlockFindResults,

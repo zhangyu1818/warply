@@ -9,10 +9,6 @@ use std::{
 use warp_core::{SessionId, command::ExitCode};
 use warpui::{AppContext, Entity, ModelContext, SingletonEntity};
 
-use super::{
-    model::block::{AgentInteractionMetadata, Block, SerializedAIMetadata, SerializedBlock},
-    shell::ShellType,
-};
 use crate::{
     cloud_object::model::persistence::CloudModel,
     object_ids::{ClientId, HashableId as _, SyncId},
@@ -21,6 +17,11 @@ use crate::{
     workflows::{
         WorkflowSource, WorkflowType, local_workflows::LocalWorkflows, workflow::Workflow,
     },
+};
+use {
+    super::model::block::AgentInteractionMetadata, super::model::block::Block,
+    super::model::block::SerializedAIMetadata, super::model::block::SerializedBlock,
+    warp_terminal::shell::ShellType,
 };
 
 mod up_arrow;
@@ -44,8 +45,8 @@ pub struct PersistedCommand {
     pub is_agent_executed: bool,
 }
 
-impl From<crate::persistence::model::Command> for PersistedCommand {
-    fn from(command: crate::persistence::model::Command) -> Self {
+impl From<persistence::model::Command> for PersistedCommand {
+    fn from(command: persistence::model::Command) -> Self {
         PersistedCommand {
             id: command.id,
             command: command.command,
@@ -109,7 +110,7 @@ impl ShellHost {
         }
     }
 
-    pub fn try_from_persisted_block(block: &crate::persistence::model::Block) -> Option<Self> {
+    pub fn try_from_persisted_block(block: &persistence::model::Block) -> Option<Self> {
         block
             .shell
             .as_ref()

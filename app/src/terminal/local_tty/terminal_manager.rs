@@ -2,7 +2,6 @@ use crate::identity::LocalIdentityProvider;
 use crate::identity::local_identity::LocalIdentity;
 use crate::terminal::TerminalManager as _;
 use crate::terminal::model::terminal_model::{ExitReason, ShellProcessInfo};
-use crate::terminal::shell::ShellName;
 use crate::terminal::warpify::settings::WarpifySettings;
 use anyhow::Context as _;
 use async_broadcast::InactiveReceiver;
@@ -11,10 +10,11 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::mpsc::{SendError, SyncSender};
 use std::{collections::HashMap, ffi::OsString, path::PathBuf, sync::Arc, thread::JoinHandle};
+use warp_terminal::shell::ShellName;
 
-use crate::terminal::ShellLaunchData;
 use crate::terminal::ShellLaunchState;
 use crate::terminal::available_shells::{AvailableShell, AvailableShells};
+use warp_terminal::shell::ShellLaunchData;
 
 use parking_lot::{FairMutex, Mutex};
 use pathfinder_geometry::vector::Vector2F;
@@ -59,8 +59,8 @@ use super::{event_loop::EventLoop, shell::ShellStarterSource};
 use {
     super::terminal_attributes::TerminalAttributesPoller,
     crate::terminal::local_tty::terminal_attributes::Event as TerminalAttributesPollerEvent,
-    crate::terminal::model::terminal_model::BlockIndex,
     crate::terminal::session_settings::NotificationsMode, nix::sys::termios::LocalFlags,
+    warp_terminal::model::BlockIndex,
 };
 
 type PtyController = writeable_pty::PtyController<mio_channel::Sender<Message>>;
@@ -542,7 +542,7 @@ impl TerminalManager {
         session_id: SessionId,
     ) -> Result<(), SendError<Message>> {
         let shell_type = shell_starter.shell_type();
-        if shell_type == crate::terminal::shell::ShellType::Zsh {
+        if shell_type == warp_terminal::shell::ShellType::Zsh {
             let init_shell_script = crate::terminal::bootstrap::init_shell_script_for_shell(
                 shell_type,
                 &crate::ASSETS,

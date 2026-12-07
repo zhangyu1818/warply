@@ -4,16 +4,11 @@
 
 use pathfinder_color::ColorU;
 
-use crate::{
-    terminal::{
-        color,
-        model::{
-            ObfuscateSecrets,
-            ansi::{Color, NamedColor, color_index},
-            cell::{Cell, Flags},
-        },
-    },
-    util::color::OPAQUE,
+use {
+    crate::terminal::color, crate::terminal::model::ansi::Color,
+    crate::terminal::model::ansi::NamedColor, crate::terminal::model::ansi::color_index,
+    crate::terminal::model::secrets::ObfuscateSecrets, warp_core::ui::color::OPAQUE,
+    warp_terminal::model::grid::cell::Cell, warp_terminal::model::grid::cell::Flags,
 };
 
 use super::{BLOCK_FILTER_MATCH_COLOR, FOCUSED_MATCH_COLOR, MATCH_COLOR, URL_COLOR};

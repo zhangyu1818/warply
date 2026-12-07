@@ -2,23 +2,20 @@ use pathfinder_geometry::vector::Vector2F;
 use warpui::integration::TestStep;
 use warpui::{SingletonEntity, windowing::WindowManager};
 
-use crate::{
-    ai::blocklist::{InputConfig, InputType},
-    integration_testing::{
-        step::new_step_with_default_assertions,
-        terminal::assert_context_menu_is_open,
-        view_getters::{
-            single_input_view_for_tab, single_terminal_view, single_terminal_view_for_tab,
-        },
-    },
-    terminal::{
-        CLIAgent,
-        cli_agent_sessions::{
-            CLIAgentInputEntrypoint, CLIAgentInputState, CLIAgentSession, CLIAgentSessionContext,
-            CLIAgentSessionStatus, CLIAgentSessionsModel,
-        },
-        view::TerminalAction,
-    },
+use {
+    crate::ai::blocklist::InputConfig,
+    crate::integration_testing::step::new_step_with_default_assertions,
+    crate::integration_testing::terminal::assert_context_menu_is_open,
+    crate::integration_testing::view_getters::single_input_view_for_tab,
+    crate::integration_testing::view_getters::single_terminal_view,
+    crate::integration_testing::view_getters::single_terminal_view_for_tab,
+    crate::terminal::CLIAgent, crate::terminal::cli_agent_sessions::CLIAgentInputEntrypoint,
+    crate::terminal::cli_agent_sessions::CLIAgentInputState,
+    crate::terminal::cli_agent_sessions::CLIAgentSession,
+    crate::terminal::cli_agent_sessions::CLIAgentSessionContext,
+    crate::terminal::cli_agent_sessions::CLIAgentSessionStatus,
+    crate::terminal::cli_agent_sessions::CLIAgentSessionsModel,
+    crate::terminal::view::TerminalAction, input_classifier::InputType,
 };
 
 /// Opens the CLI-agent Rich Input for the terminal view at `tab_index`.

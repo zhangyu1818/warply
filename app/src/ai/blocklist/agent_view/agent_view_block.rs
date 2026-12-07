@@ -15,17 +15,13 @@ use warpui::{
     text_layout::ClipConfig,
 };
 
-use crate::{
-    BlocklistAIHistoryModel,
-    ai::{
-        active_agent_views_model::ActiveAgentViewsModel,
-        agent::conversation::{AIConversationId, ConversationStatus},
-        blocklist::BlocklistAIHistoryEvent,
-    },
-    terminal::BlockListSettings,
-    ui_components::blended_colors,
-    view_components::DismissibleToast,
-    workspace::{ToastStack, WorkspaceAction},
+use {
+    crate::BlocklistAIHistoryModel, crate::ai::active_agent_views_model::ActiveAgentViewsModel,
+    crate::ai::agent::conversation::ConversationStatus,
+    crate::ai::blocklist::BlocklistAIHistoryEvent, crate::terminal::BlockListSettings,
+    crate::view_components::DismissibleToast, crate::workspace::ToastStack,
+    crate::workspace::WorkspaceAction, ai_types::AIConversationId,
+    warp_core::ui::theme::color::internal_colors,
 };
 
 use super::{AgentViewController, AgentViewEntryOrigin};
@@ -151,7 +147,7 @@ fn render_subtext(text: String, appearance: &Appearance) -> Box<dyn Element> {
             appearance.ui_font_family(),
             appearance.monospace_font_size() - 2.,
         )
-        .with_color(blended_colors::text_disabled(
+        .with_color(internal_colors::text_disabled(
             appearance.theme(),
             appearance.theme().background(),
         ))
@@ -185,9 +181,9 @@ where
         .with_corner_radius(CornerRadius::with_all(Radius::Pixels(5.)));
 
         let container = if state.is_clicked() {
-            container.with_background(blended_colors::fg_overlay_4(appearance.theme()))
+            container.with_background(internal_colors::fg_overlay_4(appearance.theme()))
         } else if state.is_hovered() {
-            container.with_background(blended_colors::fg_overlay_3(appearance.theme()))
+            container.with_background(internal_colors::fg_overlay_3(appearance.theme()))
         } else {
             container
         };
@@ -206,7 +202,7 @@ fn render_deleted_state(
     are_block_dividers_enabled: bool,
 ) -> Box<dyn Element> {
     let disabled_color =
-        blended_colors::text_disabled(appearance.theme(), appearance.theme().background());
+        internal_colors::text_disabled(appearance.theme(), appearance.theme().background());
 
     let row = Flex::row()
         .with_cross_axis_alignment(CrossAxisAlignment::Center)
@@ -230,7 +226,7 @@ fn render_deleted_state(
     render_block_container(
         origin,
         row,
-        blended_colors::fg_overlay_1(appearance.theme()).into(),
+        internal_colors::fg_overlay_1(appearance.theme()).into(),
         appearance,
         are_block_dividers_enabled,
     )
@@ -279,7 +275,7 @@ impl View for AgentViewEntryBlock {
             ConversationStatus::Success => with_opacity(appearance.theme().ansi_fg_green(), 25),
             ConversationStatus::Error => with_opacity(appearance.theme().ansi_fg_red(), 25),
             ConversationStatus::Cancelled => {
-                with_opacity(blended_colors::neutral_5(appearance.theme()), 25)
+                with_opacity(internal_colors::neutral_5(appearance.theme()), 25)
             }
             ConversationStatus::Blocked { .. } => {
                 with_opacity(appearance.theme().ansi_fg_yellow(), 25)
@@ -314,7 +310,7 @@ impl View for AgentViewEntryBlock {
 
         let conversation_id = self.conversation_id;
         let icon_color =
-            blended_colors::text_sub(appearance.theme(), appearance.theme().background());
+            internal_colors::text_sub(appearance.theme(), appearance.theme().background());
         let fork_button = ConstrainedBox::new(render_agent_view_block_button(
             Icon::ArrowSplit,
             icon_color,
@@ -356,7 +352,7 @@ impl View for AgentViewEntryBlock {
                         appearance.ui_font_family(),
                         appearance.monospace_font_size(),
                     )
-                    .with_color(blended_colors::text_main(
+                    .with_color(internal_colors::text_main(
                         appearance.theme(),
                         appearance.theme().background(),
                     ))
@@ -400,9 +396,9 @@ impl View for AgentViewEntryBlock {
         SavePosition::new(
             Hoverable::new(self.state_handles.block.clone(), move |hoverable_state| {
                 let background = if hoverable_state.is_hovered() {
-                    blended_colors::fg_overlay_2(appearance.theme())
+                    internal_colors::fg_overlay_2(appearance.theme())
                 } else {
-                    blended_colors::fg_overlay_1(appearance.theme())
+                    internal_colors::fg_overlay_1(appearance.theme())
                 };
                 render_block_container(
                     origin,

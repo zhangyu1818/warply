@@ -1,7 +1,7 @@
 //! Exports helper test-only methods for use in unit and integration tests.
 use itertools::Itertools;
 
-use crate::terminal::model::terminal_model::BlockIndex;
+use warp_terminal::model::BlockIndex;
 
 use super::{BlockListFindRun, TerminalFindModel, block_list::BlockListMatch};
 

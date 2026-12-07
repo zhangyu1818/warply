@@ -13,9 +13,7 @@ use warpui::{
 use crate::terminal::input::message_bar::{Message, MessageItem};
 use crate::terminal::input::slash_commands::SlashCommandTrigger;
 use crate::util::bindings::keybinding_name_to_keystroke;
-use crate::{
-    BlocklistAIHistoryModel, ai::agent::conversation::AIConversationId, terminal::TerminalModel,
-};
+use {crate::BlocklistAIHistoryModel, crate::terminal::TerminalModel, ai_types::AIConversationId};
 
 use super::{DismissalStrategy, EphemeralMessage, EphemeralMessageModel};
 

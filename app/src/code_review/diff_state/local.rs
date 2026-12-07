@@ -3,6 +3,8 @@
 //! Some of the code in this module is adapted from GitHub Desktop, which is licensed under the MIT license,
 //! Copyright (c) GitHub, Inc.  See GITHUB-DESKTOP-LICENSE in this directory.
 
+#[cfg(feature = "local_fs")]
+use crate::throttle::throttle;
 use anyhow::{Result, anyhow};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -12,6 +14,7 @@ use std::{
     path::{Path, PathBuf},
     sync::Arc,
 };
+use warpui::SingletonEntity;
 
 cfg_if::cfg_if! {
     if #[cfg(feature = "local_fs")] {
@@ -42,7 +45,6 @@ use warp_core::safe_warn;
 cfg_if::cfg_if! {
     if #[cfg(feature = "local_fs")] {
         use repo_metadata::repositories::{DetectedRepositories, RepoDetectionSource};
-        use warpui::SingletonEntity;
         use repo_metadata::{
             repository::{RepositorySubscriber, SubscriberId},
             RepoMetadataError, Repository, RepositoryUpdate,
@@ -289,6 +291,10 @@ impl DiffMode {
 /// and changes against the main branch.
 #[derive(Clone, Default)]
 enum InternalDiffState {
+    /// Repo detection has been kicked off but hasn't completed yet.
+    /// We don't yet know whether the path is inside a git repository, so this is
+    /// surfaced as a loading state rather than a premature "not a repository" verdict.
+    Detecting,
     #[default]
     NotInRepository,
     Loading,
@@ -417,7 +423,11 @@ impl LocalDiffStateModel {
         let model = Self {
             #[cfg(feature = "local_fs")]
             repository: None,
-            state: InternalDiffState::default(),
+            state: if repo_path.is_some() {
+                InternalDiffState::Detecting
+            } else {
+                InternalDiffState::NotInRepository
+            },
             #[cfg(feature = "local_fs")]
             subscriber_id: None,
             mode: DiffMode::default(),
@@ -442,6 +452,9 @@ impl LocalDiffStateModel {
 
                 ctx.spawn(fut, move |me, repo_path_opt, ctx| {
                     me.maybe_set_new_active_repository(repo_path_opt.as_deref(), ctx);
+                    if me.repository.is_none() {
+                        me.state = InternalDiffState::NotInRepository;
+                    }
                 });
             }
         }
@@ -477,8 +490,8 @@ impl LocalDiffStateModel {
 
     pub fn get(&self) -> DiffState {
         match &self.state {
+            InternalDiffState::Detecting | InternalDiffState::Loading => DiffState::Loading,
             InternalDiffState::NotInRepository => DiffState::NotInRepository,
-            InternalDiffState::Loading => DiffState::Loading,
             InternalDiffState::Loaded(diffs) => match &diffs.changes {
                 Ok(_) => DiffState::Loaded,
                 Err(err) => DiffState::Error(err.clone()),
@@ -1253,7 +1266,6 @@ impl LocalDiffStateModel {
 
         use std::time::Duration;
 
-        use crate::throttle::throttle;
         if let Some(old_repository) = &self.repository {
             if let Some(subscriber_id) = self.subscriber_id {
                 old_repository.update(ctx, |old_repository, ctx| {

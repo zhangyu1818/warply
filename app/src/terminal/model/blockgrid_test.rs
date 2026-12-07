@@ -8,7 +8,7 @@ use crate::terminal::model::kitty::{CursorMovementPolicy, KittyAction};
 use crate::terminal::model::secrets::ObfuscateSecrets;
 use crate::terminal::model::test_utils;
 use crate::test_util::mock_blockgrid;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 
 #[test]
 pub fn test_finish_truncates_grid_basic() {

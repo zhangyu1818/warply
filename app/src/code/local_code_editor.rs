@@ -52,18 +52,6 @@ use warpui::{ModelHandle, platform::SaveFilePickerConfiguration};
 use crate::menu::{Event, Menu, MenuItem, MenuItemFields};
 
 use crate::{
-    code::{
-        SaveOutcome, ShowFindReferencesCardProvider,
-        buffer_location::LocalOrRemotePath as BufferFileLocation,
-        editor::model::HoverableLink,
-        footer::{CodeFooterView, CodeFooterViewEvent},
-        global_buffer_model::{BufferState, GlobalBufferModel},
-    },
-    debounce::debounce,
-    settings::{AISettings, CodeSettings},
-    terminal::TerminalView,
-};
-use crate::{
     code::{editor::EditorReviewComment, global_buffer_model::GlobalBufferModelEvent},
     code_review::comments::CommentId,
 };
@@ -73,6 +61,14 @@ use pathfinder_color::ColorU;
 use repo_metadata::repositories::DetectedRepositories;
 use vim::vim::{MotionType, VimMode};
 use warp_core::ui::icons::Icon;
+use {
+    crate::code::SaveOutcome, crate::code::ShowFindReferencesCardProvider,
+    crate::code::editor::model::HoverableLink, crate::code::footer::CodeFooterView,
+    crate::code::footer::CodeFooterViewEvent, crate::code::global_buffer_model::BufferState,
+    crate::code::global_buffer_model::GlobalBufferModel, crate::debounce::debounce,
+    crate::settings::AISettings, crate::settings::CodeSettings, crate::terminal::TerminalView,
+    warp_util::local_or_remote_path::LocalOrRemotePath as BufferFileLocation,
+};
 
 use crate::ai::persisted_workspace::{PersistedWorkspace, PersistedWorkspaceEvent};
 
@@ -1109,7 +1105,7 @@ impl LocalCodeEditorView {
                         }
 
                         // Sort edits by start position in reverse order to avoid offset shifting issues
-                        edits.sort_by(|a, b| b.1.start.cmp(&a.1.start));
+                        edits.sort_by_key(|edit| std::cmp::Reverse(edit.1.start));
 
                         if let Ok(edits) = Vec1::try_from_vec(edits) {
                             editor.apply_edits(edits, ctx);

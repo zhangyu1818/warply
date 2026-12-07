@@ -2,17 +2,14 @@ use pathfinder_geometry::vector::Vector2F;
 use warp_core::context_flag::ContextFlag;
 use warpui::{SingletonEntity, ViewContext, ViewHandle, keymap::Trigger};
 
-use crate::{
-    AppContext,
-    cloud_object::GenericStringObjectFormat,
-    cloud_object::update_manager::UpdateManager,
-    drive::CloudObjectTypeAndId,
-    env_vars::active_env_var_collection_data::TrashStatus,
-    external_secrets::SecretManager,
-    menu::{Event as MenuEvent, Menu, MenuItem, MenuItemFields},
-    pane_group::PaneEvent,
-    ui_components::icons::Icon,
-    util::bindings::{CustomAction, keybinding_name_to_display_string, trigger_to_keystroke},
+use {
+    crate::AppContext, crate::cloud_object::GenericStringObjectFormat,
+    crate::cloud_object::update_manager::UpdateManager, crate::drive::CloudObjectTypeAndId,
+    crate::env_vars::active_env_var_collection_data::TrashStatus,
+    crate::external_secrets::SecretManager, crate::menu::Event as MenuEvent, crate::menu::Menu,
+    crate::menu::MenuItem, crate::menu::MenuItemFields, crate::pane_group::PaneEvent,
+    crate::util::bindings::CustomAction, crate::util::bindings::keybinding_name_to_display_string,
+    crate::util::bindings::trigger_to_keystroke, warp_core::ui::icons::Icon,
 };
 
 use super::env_var_collection::{EnvVarCollectionAction, EnvVarCollectionView, VariableRowIndex};

@@ -1,12 +1,12 @@
 use std::collections::HashMap;
 
-use crate::interval_timer::IntervalTimer;
 use crate::settings::import::config::{Config, ConfigError};
+use warp_core::interval_timer::IntervalTimer;
 
 use serde::Serialize;
 use strum::IntoEnumIterator;
 use strum_macros::{EnumDiscriminants, EnumIter};
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::Entity;
 use warpui::ModelContext;
 use warpui::SingletonEntity;

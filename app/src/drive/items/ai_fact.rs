@@ -5,16 +5,14 @@ use warpui::{
     ui_components::components::{UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    ai::facts::{AIFact, AIMemory, CloudAIFact},
-    appearance::Appearance,
-    cloud_object::CloudObjectMetadata,
-    drive::{CloudObjectTypeAndId, DriveObjectType},
-    themes::theme::Fill,
+use {
+    crate::ai::facts::AIFact, crate::ai::facts::AIMemory, crate::ai::facts::CloudAIFact,
+    crate::cloud_object::CloudObjectMetadata, crate::drive::CloudObjectTypeAndId,
+    crate::drive::DriveObjectType, warp_core::ui::appearance::Appearance,
+    warp_core::ui::theme::Fill,
 };
 
 use super::{LocalObjectItem, LocalObjectItemId};
-
 #[derive(Clone)]
 pub struct LocalObjectAIFact {
     id: CloudObjectTypeAndId,

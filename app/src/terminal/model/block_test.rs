@@ -1,21 +1,19 @@
 use std::{collections::HashMap, pin::pin, time::Duration};
 
 use super::*;
-use crate::{
-    ai::blocklist::agent_view::AgentViewState,
-    terminal::model::{
-        ansi::{Attr, Handler},
-        cell::Flags,
-        header_grid::PromptEndPoint,
-        session::SessionInfo,
-        test_utils::{TestBlockBuilder, create_test_block_with_grids, test_iterm_image},
-    },
-    test_util::mock_blockgrid,
-};
 use chrono::TimeZone;
 use float_cmp::assert_approx_eq;
 use futures_lite::stream::StreamExt;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
+use {
+    crate::ai::blocklist::agent_view::AgentViewState, crate::terminal::model::ansi::Attr,
+    crate::terminal::model::ansi::Handler, crate::terminal::model::header_grid::PromptEndPoint,
+    crate::terminal::model::session::SessionInfo,
+    crate::terminal::model::test_utils::TestBlockBuilder,
+    crate::terminal::model::test_utils::create_test_block_with_grids,
+    crate::terminal::model::test_utils::test_iterm_image, crate::test_util::mock_blockgrid,
+    warp_terminal::model::grid::cell::Flags,
+};
 
 impl float_cmp::ApproxEq for BlockSection {
     type Margin = float_cmp::F64Margin;

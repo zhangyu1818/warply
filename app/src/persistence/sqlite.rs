@@ -36,19 +36,10 @@ use super::block_list::{
     delete_ai_conversation, delete_blocks, save_block, update_block_agent_view_visibility,
     upsert_ai_query,
 };
-use super::model::{
-    self, AI_DOCUMENT_PANE_KIND, AI_FACT_PANE_KIND, CODE_PANE_KIND, ENV_VAR_COLLECTION_PANE_KIND,
-    EXECUTION_PROFILE_EDITOR_PANE_KIND, NewApp, NewCommand, NewFolder, NewTab, NewTabGroup,
-    NewWindow, NewWorkspaceMetadata, ObjectMetadata, ObjectPermissions, Project,
-    SETTINGS_PANE_KIND, TERMINAL_PANE_KIND, Tab, TabGroup, WELCOME_PANE_KIND, WORKFLOW_PANE_KIND,
-    Window, WorkspaceMetadata as WorkspaceMetadataModel,
-};
-use super::schema;
 use super::{
     BlockCompleted, FinishedCommandMetadata, ModelEvent, PersistedData, StartedCommandMetadata,
     WriterHandles,
 };
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::facts::{CloudAIFact, CloudAIFactModel};
 use crate::ai::persisted_workspace::EnablementState;
 use crate::app_state::{
@@ -73,13 +64,9 @@ use crate::env_vars::{SavedEnvVarCollection, SavedEnvVarCollectionModel};
 use crate::object_ids::{ClientId, HashableId, SyncId, ToServerId};
 use crate::persistence::agent::read_agent_conversations;
 use crate::persistence::block_list::{get_all_restored_blocks, read_ai_queries};
-use crate::persistence::model::{
-    CODE_REVIEW_PANE_KIND, NewGenericStringObject, NewPersistedObjectAction, ProjectRules,
-};
 use crate::settings_view::SettingsSection;
 use crate::suggestions::ignored_suggestions_model::SuggestionType;
 use crate::tab::SelectedTabColor;
-use crate::terminal::ShellLaunchData;
 use crate::terminal::history::PersistedCommand;
 use crate::workflows::workflow_enum::{SavedWorkflowEnum, SavedWorkflowEnumModel};
 use crate::workflows::{SavedWorkflow, WorkflowId};
@@ -88,8 +75,22 @@ use crate::{
     cloud_object::{CloudObjectPermissions, CloudObjectStatuses, CloudObjectSyncStatus},
     workflows::SavedWorkflowModel,
 };
+use ::persistence::schema;
+use ai_types::AIConversationId;
 use lsp::supported_servers::LSPServerType;
-
+use persistence::model::{
+    CODE_REVIEW_PANE_KIND, NewGenericStringObject, NewPersistedObjectAction, ProjectRules,
+};
+use persistence::{
+    model, model::AI_DOCUMENT_PANE_KIND, model::AI_FACT_PANE_KIND, model::CODE_PANE_KIND,
+    model::ENV_VAR_COLLECTION_PANE_KIND, model::EXECUTION_PROFILE_EDITOR_PANE_KIND, model::NewApp,
+    model::NewCommand, model::NewFolder, model::NewTab, model::NewTabGroup, model::NewWindow,
+    model::NewWorkspaceMetadata, model::ObjectMetadata, model::ObjectPermissions, model::Project,
+    model::SETTINGS_PANE_KIND, model::TERMINAL_PANE_KIND, model::Tab, model::TabGroup,
+    model::WELCOME_PANE_KIND, model::WORKFLOW_PANE_KIND, model::Window,
+    model::WorkspaceMetadata as WorkspaceMetadataModel,
+};
+use warp_terminal::shell::ShellLaunchData;
 diesel::define_sql_function! {
     fn json_extract(target: diesel::sql_types::Text, path: diesel::sql_types::Text) -> diesel::sql_types::Text;
 }

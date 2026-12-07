@@ -4,7 +4,7 @@ pub mod agent_view;
 pub mod block;
 pub mod code_block;
 mod context_model;
-mod controller;
+pub(crate) mod controller;
 mod passive_suggestions;
 pub(super) use controller::RequestInput;
 pub mod history_model;
@@ -40,9 +40,6 @@ pub(crate) use history_model::{
     AIQueryHistory, AIQueryHistoryOutputStatus, AcpResponseStreamTarget, BlocklistAIHistoryEvent,
     BlocklistAIHistoryModel, ConversationStatusUpdate, FORK_PREFIX, PRE_REWIND_PREFIX,
 };
-pub(crate) use input_model::{
-    BlocklistAIInputEvent, BlocklistAIInputModel, InputConfig, InputType,
-};
 pub(crate) use passive_suggestions::{
     PassiveSuggestionsModels, TerminalPassiveSuggestionsEvent, TerminalPassiveSuggestionsModel,
 };
@@ -56,6 +53,10 @@ pub(crate) use view_util::{
     ATTACH_AS_AGENT_MODE_CONTEXT_TEXT, CLAUDE_ORANGE, ai_brand_color, ai_indicator_height,
     get_ai_block_overflow_menu_element_position_id, get_attached_blocks_chip_element_position_id,
     render_ai_agent_mode_icon,
+};
+pub(crate) use {
+    input_classifier::InputType, input_model::BlocklistAIInputEvent,
+    input_model::BlocklistAIInputModel, input_model::InputConfig,
 };
 
 pub use crate::ai::blocklist::block::{TextLocation, secret_redaction};

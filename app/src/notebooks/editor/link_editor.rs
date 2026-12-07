@@ -13,12 +13,10 @@ use warpui::{
     },
 };
 
-use crate::{
-    appearance::Appearance,
-    editor::{
-        EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys, SingleLineEditorOptions,
-        TextOptions,
-    },
+use {
+    crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::PropagateAndNoOpNavigationKeys, crate::editor::SingleLineEditorOptions,
+    crate::editor::TextOptions, warp_core::ui::appearance::Appearance,
 };
 
 use super::model::NotebooksEditorModel;

@@ -5,12 +5,12 @@ use std::{collections::HashMap, path::PathBuf, process::Stdio};
 
 #[cfg(feature = "local_tty")]
 use super::model::session::LocalCommandExecutor;
-use super::{local_tty::shell::ShellStarter, shell::ShellType};
 use crate::terminal::available_shells::AvailableShells;
 use crate::terminal::local_tty::shell::ShellStarterSourceResult;
 #[cfg(feature = "local_tty")]
 use command::r#async::Command;
 use warpui::{Entity, ModelContext, SingletonEntity};
+use {super::local_tty::shell::ShellStarter, warp_terminal::shell::ShellType};
 
 #[derive(Debug)]
 pub enum LocalShellState {

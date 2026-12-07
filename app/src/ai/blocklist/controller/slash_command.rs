@@ -2,16 +2,11 @@ use std::sync::Arc;
 
 use warpui::{AppContext, ModelContext, SingletonEntity};
 
-use crate::{
-    BlocklistAIHistoryModel,
-    ai::{
-        agent::{
-            AIAgentContext, AIAgentInput, CancellationReason, CloneRepositoryURL,
-            conversation::AIConversationId,
-        },
-        blocklist::agent_view::AgentViewEntryOrigin,
-    },
-    terminal::input::slash_commands::SlashCommandTrigger,
+use {
+    crate::BlocklistAIHistoryModel, crate::ai::agent::AIAgentContext,
+    crate::ai::agent::AIAgentInput, crate::ai::agent::CancellationReason,
+    crate::ai::agent::CloneRepositoryURL, crate::ai::blocklist::agent_view::AgentViewEntryOrigin,
+    crate::terminal::input::slash_commands::SlashCommandTrigger, ai_types::AIConversationId,
 };
 
 use super::{BlocklistAIController, RequestInput, input_context_for_request};

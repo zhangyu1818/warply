@@ -27,7 +27,6 @@ mod gpu_state;
 mod http_api;
 mod identity;
 mod input_classifier;
-mod interval_timer;
 mod linear;
 mod login_item;
 mod menu;
@@ -85,9 +84,7 @@ mod window_settings;
 // functions will allow us to keep types internal to this crate and expose a
 // simpler API for integration tests to consume.
 pub mod appearance;
-pub mod channel;
 pub mod editor;
-pub mod features;
 pub mod input_suggestions;
 #[cfg(feature = "integration_tests")]
 pub mod integration_testing;
@@ -103,9 +100,9 @@ pub mod tab_configs;
 pub mod terminal;
 pub mod themes;
 use crate::ai::active_agent_views_model::ActiveAgentViewsModel;
+pub use crate::ai::agent::todos::AIAgentTodoList;
 use ::ai::hooks::{HookRegistry, LogOnlyMessenger, UnavailableRunner};
 use ::ai::project_context::model::ProjectContextModel;
-pub use ai::agent::{AIAgentActionResultType, FileEdit, TodoOperation, todos::AIAgentTodoList};
 use ai::agent_conversations_model::AgentConversationsModel;
 use ai::blocklist::hooks::HookRuntime;
 use ai::blocklist::{BlocklistAIHistoryModel, BlocklistAIPermissions};
@@ -163,7 +160,6 @@ use crate::palette::PaletteMode;
 use crate::persistence::PersistenceWriter;
 use crate::projects::ProjectManagementModel;
 use crate::session_management::{RunningSessionSummary, SessionNavigationData};
-use crate::settings::manager::SettingsManager;
 use crate::settings::{
     AccessibilitySettings, ScrollSettings, SelectionSettings, log_setting_result,
 };
@@ -184,13 +180,11 @@ use crate::warp_managed_paths_watcher::{WarpManagedPathsWatcher, ensure_warp_wat
 use crate::workflows::aliases::WorkflowAliases;
 use crate::workflows::local_workflows::LocalWorkflows;
 use crate::workspace::{ActiveSession, ToastStack};
+use ::settings::manager::SettingsManager;
 #[cfg(feature = "local_tty")]
 use anyhow::Context;
 use anyhow::{Result, anyhow};
-use appearance::{Appearance, AppearanceManager};
-use channel::ChannelState;
 use http_api::HttpApiProvider;
-use interval_timer::IntervalTimer;
 use itertools::Itertools;
 use rust_embed::RustEmbed;
 use settings::ExtraMetaKeys;
@@ -200,12 +194,14 @@ use std::sync::Arc;
 use terminal::input;
 use terminal::session_settings::SessionSettings;
 use url::Url;
+use warp_core::channel::ChannelState;
 use warp_core::execution_mode::{AppExecutionMode, ExecutionMode};
+use warp_core::interval_timer::IntervalTimer;
 use workspace::sync_inputs::SyncedInputState;
+use {appearance::AppearanceManager, warp_core::ui::appearance::Appearance};
 
 use warpui::{App, AssetProvider, Event, integration::TestDriver};
 
-use self::features::FeatureFlag;
 use crate::app_state::AppState;
 use crate::cloud_object::model::persistence::CloudModel;
 use crate::drive::CloudObjectTypeAndId;
@@ -217,6 +213,7 @@ use crate::root_view::{
 use crate::ui_events::PaletteSource;
 use crate::util::bindings::is_binding_supported_on_mac;
 use crate::workspace::{PaneViewLocator, Workspace, WorkspaceAction};
+use warp_features::FeatureFlag;
 use warp_logging::LogDestination;
 
 #[cfg(feature = "local_fs")]
@@ -786,7 +783,7 @@ pub(crate) fn initialize_app(
 
     ctx.add_singleton_model(|_ctx| SyncedInputState::new());
 
-    ctx.add_singleton_model(remote_server::manager::RemoteServerManager::new);
+    ctx.add_singleton_model(::remote_server::manager::RemoteServerManager::new);
     log::info!(
         "Starting warp with channel state {} and version {:?}",
         ChannelState::debug_str(),
@@ -845,7 +842,7 @@ pub(crate) fn initialize_app(
             // metadata snapshots and incremental updates populate the remote
             // sub-model and trigger RepoMetadataEvent emissions.
             {
-                use remote_server::manager::{RemoteServerManager, RemoteServerManagerEvent};
+                use ::remote_server::manager::{RemoteServerManager, RemoteServerManagerEvent};
                 let mgr = RemoteServerManager::handle(ctx);
                 ctx.subscribe_to_model(&mgr, |me, event, ctx| match event {
                     RemoteServerManagerEvent::RepoMetadataSnapshot { host_id, update } => {
@@ -1406,7 +1403,7 @@ pub fn init_feature_flags() {
     for flag in enabled_features() {
         flag.set_enabled(true);
     }
-    features::mark_initialized();
+    warp_features::mark_initialized();
 }
 
 /// Returns all feature flags which should be enabled in the current channel.
@@ -1416,7 +1413,7 @@ pub fn enabled_features() -> HashSet<FeatureFlag> {
 
     // Enable flags for release builds, if appropriate.
     if ChannelState::is_release_bundle() {
-        flags.extend(features::RELEASE_FLAGS);
+        flags.extend(warp_features::RELEASE_FLAGS);
     }
 
     flags.extend([

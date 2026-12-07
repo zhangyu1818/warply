@@ -1,4 +1,5 @@
 pub use block_list_element::GridType;
+pub use history::LinkedWorkflowData;
 use model::alt_screen::AltScreen;
 use model::blocks::BlockList;
 use model::index::Side;
@@ -11,7 +12,6 @@ mod package_installers;
 pub(crate) use history::UpArrowHistoryConfig;
 pub use view::Event;
 pub use view::TerminalView;
-pub use warp_terminal::shell::{self, ShellLaunchData};
 use warpui::AppContext;
 use warpui::SingletonEntity;
 use warpui::WindowId;

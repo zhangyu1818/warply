@@ -1,17 +1,16 @@
 use std::fmt::Debug;
 
-use crate::{
-    appearance::Appearance,
-    cloud_object::{
-        CloudModelType, CloudObject, GenericCloudObject, GenericStringObjectFormat,
-        GenericStringObjectUniqueKey, ObjectType, SerializedModel,
-    },
-    drive::{CloudObjectTypeAndId, items::LocalObjectItem},
-    object_ids::{ObjectUid, ServerId, SyncId},
-    persistence::ModelEvent,
-};
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
+use {
+    crate::cloud_object::CloudModelType, crate::cloud_object::CloudObject,
+    crate::cloud_object::GenericCloudObject, crate::cloud_object::GenericStringObjectFormat,
+    crate::cloud_object::GenericStringObjectUniqueKey, crate::cloud_object::ObjectType,
+    crate::cloud_object::SerializedModel, crate::drive::CloudObjectTypeAndId,
+    crate::drive::items::LocalObjectItem, crate::object_ids::ObjectUid,
+    crate::object_ids::ServerId, crate::object_ids::SyncId, crate::persistence::ModelEvent,
+    warp_core::ui::appearance::Appearance,
+};
 
 /// A trait that generic string-based objects should implement.
 pub trait CloudStringObject: CloudObject + Send + Sync {

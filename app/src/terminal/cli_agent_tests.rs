@@ -11,11 +11,11 @@ use super::{
     build_selection_substring_prompt,
 };
 use crate::ai::agent::{AgentReviewCommentBatch, DiffSetHunk};
-use crate::code::buffer_location::LocalOrRemotePath;
 use crate::code::editor::line::EditorLineLocation;
 use crate::code_review::comments::{
     AttachedReviewComment, AttachedReviewCommentTarget, CommentOrigin, LineDiffContent,
 };
+use warp_util::local_or_remote_path::LocalOrRemotePath;
 
 /// Helper to build an alias map from pairs.
 fn aliases(pairs: &[(&str, &str)]) -> HashMap<SmolStr, String> {
@@ -409,7 +409,7 @@ fn test_grok_public_configuration() {
     assert!(CLIAgent::Grok.supports_bash_mode());
     assert_eq!(
         CLIAgent::Grok.icon(),
-        Some(crate::ui_components::icons::Icon::GrokLogo)
+        Some(warp_core::ui::icons::Icon::GrokLogo)
     );
 }
 
@@ -420,7 +420,7 @@ fn test_muse_public_configuration() {
     assert!(CLIAgent::Muse.supports_bash_mode());
     assert_eq!(
         CLIAgent::Muse.icon(),
-        Some(crate::ui_components::icons::Icon::MuseLogo)
+        Some(warp_core::ui::icons::Icon::MuseLogo)
     );
 }
 

@@ -15,16 +15,15 @@ use super::{
 };
 #[cfg(feature = "local_fs")]
 use super::{ResolvedBlocklistImageSources, blocklist_image_asset_source};
-use crate::{
-    ai::agent::{
-        AIAgentInput, AIAgentTextSection, AgentOutputImage, AgentOutputImageLayout,
-        AgentOutputMermaidDiagram, MessageId, UserQueryMode,
-    },
-    features::FeatureFlag,
-    search::slash_command_menu::static_commands::commands,
-};
 use ui_components::lightbox::{LightboxImage, LightboxImageSource};
 use warpui::{Element, elements::Empty};
+use {
+    crate::ai::agent::AIAgentInput, crate::ai::agent::AIAgentTextSection,
+    crate::ai::agent::AgentOutputImage, crate::ai::agent::AgentOutputImageLayout,
+    crate::ai::agent::AgentOutputMermaidDiagram, crate::ai::agent::MessageId,
+    crate::ai::agent::UserQueryMode, crate::search::slash_command_menu::static_commands::commands,
+    warp_features::FeatureFlag,
+};
 
 #[test]
 fn user_query_surfaces_do_not_render_user_avatars() {

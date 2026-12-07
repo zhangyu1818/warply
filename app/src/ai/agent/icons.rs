@@ -1,18 +1,18 @@
+use warp_core::ui::icons::Icon;
+use warp_core::ui::theme::color::internal_colors;
 use warp_core::ui::{appearance::Appearance, theme::AnsiColorIdentifier};
-
-use crate::ui_components::{blended_colors, icons::Icon};
 
 pub fn todo_list_icon(appearance: &Appearance) -> warpui::elements::Icon {
     warpui::elements::Icon::new(
         Icon::BulletedListBlock.into(),
-        blended_colors::neutral_7(appearance.theme()),
+        internal_colors::neutral_7(appearance.theme()),
     )
 }
 
 pub fn pending_icon(appearance: &Appearance) -> warpui::elements::Icon {
     warpui::elements::Icon::new(
         Icon::Queued.into(),
-        blended_colors::neutral_5(appearance.theme()),
+        internal_colors::neutral_5(appearance.theme()),
     )
 }
 
@@ -48,7 +48,7 @@ pub fn failed_icon(appearance: &Appearance) -> warpui::elements::Icon {
 pub fn gray_stop_icon(appearance: &Appearance) -> warpui::elements::Icon {
     warpui::elements::Icon::new(
         Icon::StopFilled.into(),
-        blended_colors::neutral_5(appearance.theme()),
+        internal_colors::neutral_5(appearance.theme()),
     )
 }
 
@@ -56,7 +56,7 @@ pub fn gray_stop_icon(appearance: &Appearance) -> warpui::elements::Icon {
 pub fn gray_clock_icon(appearance: &Appearance) -> warpui::elements::Icon {
     warpui::elements::Icon::new(
         Icon::ClockSnooze.into(),
-        blended_colors::neutral_5(appearance.theme()),
+        internal_colors::neutral_5(appearance.theme()),
     )
 }
 
@@ -64,7 +64,7 @@ pub fn gray_clock_icon(appearance: &Appearance) -> warpui::elements::Icon {
 pub fn gray_circle_icon(appearance: &Appearance) -> warpui::elements::Icon {
     warpui::elements::Icon::new(
         Icon::Circle.into(),
-        blended_colors::neutral_5(appearance.theme()),
+        internal_colors::neutral_5(appearance.theme()),
     )
 }
 

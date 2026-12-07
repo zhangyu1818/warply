@@ -10,15 +10,13 @@ use warpui::{
     },
 };
 
-use crate::{
-    appearance::Appearance,
-    editor::{self, EditorView, SingleLineEditorOptions, TextOptions},
-    settings::log_setting_result,
-    settings_view::{
-        features_page::render_group,
-        settings_page::{ToggleState, render_body_item},
-    },
-    undo_close::UndoCloseSettings,
+use {
+    crate::editor, crate::editor::EditorView, crate::editor::SingleLineEditorOptions,
+    crate::editor::TextOptions, crate::settings::log_setting_result,
+    crate::settings_view::features_page::render_group,
+    crate::settings_view::settings_page::ToggleState,
+    crate::settings_view::settings_page::render_body_item, crate::undo_close::UndoCloseSettings,
+    warp_core::ui::appearance::Appearance,
 };
 
 #[derive(Debug, Clone, Copy)]
@@ -115,7 +113,7 @@ impl UndoCloseView {
         let border_color = if self.is_grace_period_valid {
             None
         } else {
-            Some(crate::themes::theme::Fill::error().into())
+            Some(warp_core::ui::theme::Fill::error().into())
         };
 
         let editor_style = UiComponentStyles {

@@ -1,10 +1,8 @@
 use crate::ai::agent::conversation::ConversationStatus;
 use crate::ai::conversation_status_ui::{STATUS_ELEMENT_PADDING, render_status_element};
-use crate::appearance::Appearance;
 /// Tab module contains structures related to Tabs (such as TabData or TabComponent) that simplify
 /// the rendering and management of tabs in general.
 use crate::editor::EditorView;
-use crate::features::FeatureFlag;
 use crate::launch_configs::launch_config::LaunchConfig;
 use crate::menu::{MenuAction, MenuItem, MenuItemFields};
 use crate::pane_group::{PaneGroup, PaneId};
@@ -12,15 +10,17 @@ use settings::Setting as _;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
+use warp_core::ui::appearance::Appearance;
+use warp_features::FeatureFlag;
 
 use crate::shell_indicator::ShellIndicatorType;
 use crate::terminal::view::TerminalViewState;
-use crate::themes::theme::{AnsiColorIdentifier, Fill as ThemeFill, VerticalGradient};
 use crate::ui_components::buttons::icon_button;
 use crate::ui_components::color_dot::{TAB_COLOR_OPTIONS, render_color_dot};
-use crate::ui_components::icons::{ICON_DIMENSIONS, Icon};
-use crate::util::color::{Opacity, coloru_with_opacity};
 use crate::util::truncation::truncate_from_end;
+use warp_core::ui::color::{Opacity, coloru_with_opacity};
+use warp_core::ui::icons::{ICON_DIMENSIONS, Icon};
+use warp_core::ui::theme::{AnsiColorIdentifier, Fill as ThemeFill, VerticalGradient};
 
 use crate::BlocklistAIHistoryModel;
 use crate::window_settings::WindowSettings;

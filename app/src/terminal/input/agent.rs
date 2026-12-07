@@ -5,26 +5,21 @@ use super::{
         add_workflow_info_overlay, wrap_input_with_terminal_padding_and_focus_handler,
     },
 };
-use crate::{
-    ai::blocklist::{
-        InputType,
-        agent_view::{
-            agent_view_bg_fill,
-            shortcuts::{AgentShortcutsViewContext, render_agent_shortcuts_view},
-        },
-    },
-    appearance::Appearance,
-    context_chips::spacing::{self},
-    settings::InputModeSettings,
-    terminal::{settings::TerminalSettings, view::TerminalAction},
-};
-use warp_core::settings::Setting;
+use ::settings::Setting;
 use warpui::{
     AppContext, SingletonEntity as _,
     elements::{
         Border, Container, DropTarget, Element, Flex, Hoverable, ParentElement, SavePosition, Stack,
     },
     presenter::ChildView,
+};
+use {
+    crate::ai::blocklist::agent_view::agent_view_bg_fill,
+    crate::ai::blocklist::agent_view::shortcuts::AgentShortcutsViewContext,
+    crate::ai::blocklist::agent_view::shortcuts::render_agent_shortcuts_view,
+    crate::context_chips::spacing, crate::settings::InputModeSettings,
+    crate::terminal::settings::TerminalSettings, crate::terminal::view::TerminalAction,
+    input_classifier::InputType, warp_core::ui::appearance::Appearance,
 };
 
 impl Input {
@@ -215,10 +210,9 @@ impl Input {
 pub mod styles {
     use pathfinder_color::ColorU;
     use warp_core::ui::theme::WarpTheme;
-
-    use crate::ui_components::blended_colors;
+    use warp_core::ui::theme::color::internal_colors;
 
     pub fn default_border_color(theme: &WarpTheme) -> ColorU {
-        blended_colors::neutral_2(theme)
+        internal_colors::neutral_2(theme)
     }
 }

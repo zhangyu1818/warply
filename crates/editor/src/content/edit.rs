@@ -15,7 +15,6 @@ use rangemap::RangeSet;
 use rayon::iter::{IndexedParallelIterator, IntoParallelIterator, ParallelIterator};
 use urlocator::{UrlLocation, UrlLocator};
 use vec1::Vec1;
-use warp_core::{features::FeatureFlag, ui::theme::Fill as ThemeFill};
 use warpui::{
     AppContext,
     assets::asset_cache::AssetSource,
@@ -24,6 +23,7 @@ use warpui::{
     text_layout::{StyleAndFont, TextAlignment},
     units::{IntoPixels, Pixels},
 };
+use {warp_core::ui::theme::Fill as ThemeFill, warp_features::FeatureFlag};
 
 use crate::{
     parallel_util::Last,
@@ -42,10 +42,11 @@ use crate::{
 use string_offset::{ByteOffset, CharOffset};
 use warpui::text::char_slice;
 
-use super::{
-    buffer::{StyledBufferBlock, StyledBufferRun, StyledTextBlock},
-    mermaid_diagram::mermaid_diagram_layout,
-    text::{BufferBlockItem, BufferBlockStyle, CodeBlockType, FormattedTable, TableBlockCache},
+use {
+    super::buffer::StyledBufferBlock, super::buffer::StyledBufferRun,
+    super::buffer::StyledTextBlock, super::mermaid_diagram::mermaid_diagram_layout,
+    super::text::BufferBlockItem, super::text::BufferBlockStyle, super::text::CodeBlockType,
+    super::text::TableBlockCache, markdown_parser::FormattedTable,
 };
 
 #[cfg(test)]

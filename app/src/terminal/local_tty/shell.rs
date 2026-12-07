@@ -7,15 +7,13 @@ use warp_core::channel::{Channel, ChannelState};
 use warp_core::session_id::SessionId;
 use warp_util::path::warp_shell_path;
 
-use crate::{
-    terminal::{
-        ShellLaunchData,
-        available_shells::AvailableShell,
-        bootstrap::{generate_session_id, init_shell_script_for_shell},
-        local_tty::docker_sandbox::DockerSandboxShellStarter,
-        shell::{ShellName, ShellType},
-    },
-    util::path::resolve_executable,
+use {
+    crate::terminal::available_shells::AvailableShell,
+    crate::terminal::bootstrap::generate_session_id,
+    crate::terminal::bootstrap::init_shell_script_for_shell,
+    crate::terminal::local_tty::docker_sandbox::DockerSandboxShellStarter,
+    crate::util::path::resolve_executable, warp_terminal::shell::ShellLaunchData,
+    warp_terminal::shell::ShellName, warp_terminal::shell::ShellType,
 };
 
 use crate::terminal::model::session::command_executor::shell_escape_single_quotes;

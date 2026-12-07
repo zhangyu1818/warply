@@ -4,8 +4,8 @@ use settings::Setting as _;
 use std::sync::Arc;
 use std::time::Duration;
 use std::{cmp::Ordering, rc::Rc};
-use warp_core::features::FeatureFlag;
 use warp_core::ui::theme::color::internal_colors;
+use warp_features::FeatureFlag;
 use warpui::elements::new_scrollable::SingleAxisConfig;
 use warpui::elements::{
     ClippedScrollStateHandle, ConstrainedBox, Empty, Fill, FormattedTextElement, Highlight,
@@ -44,7 +44,6 @@ use warpui::{
 };
 
 use crate::ToastStack;
-use crate::ai::agent::{AIAgentPtyWriteMode, CancellationReason};
 use crate::ai::blocklist::block::view_impl::common::{
     BLOCKED_ACTION_MESSAGE_FOR_GREP_OR_FILE_GLOB, BLOCKED_ACTION_MESSAGE_FOR_READING_FILES,
     BLOCKED_ACTION_MESSAGE_FOR_SEARCHING_CODEBASE,
@@ -59,38 +58,35 @@ use crate::code::editor::view::{CodeEditorEvent, CodeEditorRenderOptions};
 use crate::menu::MenuItemFields;
 use crate::settings::AISettings;
 use crate::terminal::input::SET_INPUT_MODE_TERMINAL_ACTION_NAME;
-use crate::terminal::model::block::BlockId;
-use crate::terminal::{ShellLaunchData, TerminalModel};
 use crate::view_components::DismissibleToast;
 use crate::workspace::WorkspaceAction;
-use crate::{
-    BlocklistAIHistoryModel,
-    ai::{
-        agent::{
-            AIAgentActionType, AIAgentOutput, AIAgentOutputMessageType, AIAgentText,
-            AIAgentTextSection, ProgrammingLanguage, conversation::AIConversationId, task::TaskId,
-        },
-        blocklist::{
-            BlocklistAIActionModel, BlocklistAIHistoryEvent, BlocklistAIPermissions,
-            code_block::CodeSnippetButtonHandles,
-        },
-        execution_profiles::profiles::{AIExecutionProfilesModel, AIExecutionProfilesModelEvent},
-    },
-    code::{editor::view::CodeEditorView, editor_management::CodeSource},
-    editor::InteractionState,
-    menu::{Event as MenuEvent, Menu, MenuVariant},
-    settings_view::SettingsSection,
-    terminal::safe_mode_settings::get_secret_obfuscation_mode,
-    ui_components::{blended_colors, icons::Icon},
-    view_components::{
-        action_button::{ButtonSize, KeystrokeSource, NakedTheme, PrimaryTheme},
-        compactible_action_button::{
-            CompactibleActionButton, RenderCompactibleActionButton,
-            render_compact_and_regular_button_rows,
-        },
-        compactible_split_action_button::CompactibleSplitActionButton,
-    },
+use warp_terminal::model::BlockId;
+use {
+    crate::BlocklistAIHistoryModel, crate::ai::agent::AIAgentOutput,
+    crate::ai::agent::AIAgentOutputMessageType, crate::ai::agent::AIAgentText,
+    crate::ai::agent::AIAgentTextSection, crate::ai::agent::ProgrammingLanguage,
+    crate::ai::blocklist::BlocklistAIActionModel, crate::ai::blocklist::BlocklistAIHistoryEvent,
+    crate::ai::blocklist::BlocklistAIPermissions,
+    crate::ai::blocklist::code_block::CodeSnippetButtonHandles,
+    crate::ai::execution_profiles::profiles::AIExecutionProfilesModel,
+    crate::ai::execution_profiles::profiles::AIExecutionProfilesModelEvent,
+    crate::code::editor::view::CodeEditorView, crate::code::editor_management::CodeSource,
+    crate::editor::InteractionState, crate::menu::Event as MenuEvent, crate::menu::Menu,
+    crate::menu::MenuVariant, crate::settings_view::SettingsSection,
+    crate::terminal::safe_mode_settings::get_secret_obfuscation_mode,
+    crate::view_components::action_button::ButtonSize,
+    crate::view_components::action_button::KeystrokeSource,
+    crate::view_components::action_button::NakedTheme,
+    crate::view_components::action_button::PrimaryTheme,
+    crate::view_components::compactible_action_button::CompactibleActionButton,
+    crate::view_components::compactible_action_button::RenderCompactibleActionButton,
+    crate::view_components::compactible_action_button::render_compact_and_regular_button_rows,
+    crate::view_components::compactible_split_action_button::CompactibleSplitActionButton,
+    ai::agent::action::AIAgentActionType, ai_types::AIConversationId, ai_types::TaskId,
+    warp_core::ui::icons::Icon,
 };
+use {crate::ai::agent::CancellationReason, ai::agent::action::AIAgentPtyWriteMode};
+use {crate::terminal::TerminalModel, warp_terminal::shell::ShellLaunchData};
 
 use crate::ai::agent::AIAgentInput;
 use crate::ai::blocklist::block::TextLocation;
@@ -612,23 +608,23 @@ impl CLISubagentView {
             AIAgentActionType::SearchCodebase(_)
             | AIAgentActionType::ReadFiles(_)
             | AIAgentActionType::Grep { .. }
-            | AIAgentActionType::FileGlobV2 { .. } => {
-                if should_show_read_files_speedbump(ctx) {
-                    AISettings::handle(ctx).update(ctx, |settings, ctx| {
-                        let _ = settings
-                            .should_show_agent_mode_autoread_files_speedbump
-                            .set_value(false, ctx);
-                    });
+            | AIAgentActionType::FileGlobV2 { .. }
+                if should_show_read_files_speedbump(ctx) =>
+            {
+                AISettings::handle(ctx).update(ctx, |settings, ctx| {
+                    let _ = settings
+                        .should_show_agent_mode_autoread_files_speedbump
+                        .set_value(false, ctx);
+                });
 
-                    BlocklistAIPermissions::handle(ctx).update(ctx, |permissions, ctx| {
-                        if let Err(_e) = permissions.set_always_allow_read_files(
-                            self.always_allow_read_files_checked,
-                            self.terminal_view_id,
-                            ctx,
-                        ) {}
-                    });
-                    ctx.notify();
-                }
+                BlocklistAIPermissions::handle(ctx).update(ctx, |permissions, ctx| {
+                    if let Err(_e) = permissions.set_always_allow_read_files(
+                        self.always_allow_read_files_checked,
+                        self.terminal_view_id,
+                        ctx,
+                    ) {}
+                });
+                ctx.notify();
             }
             _ => {}
         }
@@ -1060,7 +1056,7 @@ impl View for CLISubagentView {
                     AIAgentOutputMessageType::Text(AIAgentText { sections })
                         if !are_all_text_sections_empty(sections) =>
                     {
-                        let text_color = blended_colors::text_main(theme, theme.surface_1());
+                        let text_color = internal_colors::text_main(theme, theme.surface_1());
                         output_items.add_child(render_text_sections(
                             TextSectionsProps {
                                 model: self.model.as_ref(),
@@ -1489,7 +1485,7 @@ fn render_action(action: AIAgentActionType, app: &AppContext) -> Option<Box<dyn 
             appearance.monospace_font_family(),
             appearance.monospace_font_size(),
         )
-        .with_color(blended_colors::text_main(theme, theme.surface_1()))
+        .with_color(internal_colors::text_main(theme, theme.surface_1()))
         .finish(),
     )
     .finish();
@@ -1532,7 +1528,7 @@ fn render_dismissable_container(
                 ui_builder
                     .close_button(16., dismiss_mouse_state.clone())
                     .with_style(UiComponentStyles {
-                        font_color: Some(blended_colors::text_main(theme, theme.surface_1())),
+                        font_color: Some(internal_colors::text_main(theme, theme.surface_1())),
                         background: Some(internal_colors::accent_bg(theme).into()),
                         border_radius: Some(CornerRadius::with_all(Radius::Percentage(50.))),
                         border_width: Some(1.),
@@ -1704,7 +1700,7 @@ fn render_permissions_speedbump(
         font_color,
         props.ai_settings_link.clone(),
     )
-    .with_hyperlink_font_color(blended_colors::accent_fg_strong(theme).into())
+    .with_hyperlink_font_color(internal_colors::accent_fg_strong(theme).into())
     .register_default_click_handlers(|_, ctx, _| {
         ctx.dispatch_typed_action(WorkspaceAction::ShowSettingsPage(SettingsSection::AI));
     })
@@ -1743,7 +1739,7 @@ fn render_transfer_control_reason(reason: &str, app: &AppContext) -> Box<dyn Ele
         appearance.ai_font_family(),
         appearance.monospace_font_size(),
     )
-    .with_color(blended_colors::text_main(
+    .with_color(internal_colors::text_main(
         appearance.theme(),
         appearance.theme().surface_1(),
     ))
@@ -1911,7 +1907,7 @@ fn render_search_action_input(
         appearance.monospace_font_family(),
         appearance.monospace_font_size(),
     )
-    .with_color(blended_colors::text_main(theme, theme.surface_1()))
+    .with_color(internal_colors::text_main(theme, theme.surface_1()))
     .finish();
 
     Some(

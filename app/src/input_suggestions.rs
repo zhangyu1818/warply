@@ -1,5 +1,4 @@
 use crate::ai::blocklist::{AIQueryHistory, AIQueryHistoryOutputStatus, render_ai_agent_mode_icon};
-use crate::ui_components::icons::Icon as UIComponentsIcon;
 use async_channel::Sender;
 use chrono::{DateTime, Local};
 use fuzzy_match::match_indices;
@@ -13,6 +12,7 @@ use warp_completer::completer::{
     MatchType, PathSeparators, Suggestion, SuggestionResults, SuggestionType,
 };
 use warp_core::SessionId;
+use warp_core::ui::icons::Icon as UIComponentsIcon;
 use warp_core::ui::theme::AnsiColorIdentifier;
 use warpui::elements::{
     ChildAnchor, DispatchEventResult, Expanded, Hoverable, MouseStateHandle, ParentAnchor,
@@ -33,11 +33,11 @@ use warpui::{
     fonts::{Cache, Properties, Weight},
 };
 
-use crate::appearance::Appearance;
 use crate::terminal::HistoryEntry;
 use crate::terminal::history::LinkedWorkflowData;
 use crate::terminal::rich_history::{render_ai_query_rich_history, render_rich_history};
 use crate::util::time_format::format_approx_duration_from_now;
+use warp_core::ui::appearance::Appearance;
 
 /// This enum allows the parent view to indicate which type of details panel is shown.
 #[derive(Clone, Debug)]

@@ -14,7 +14,7 @@ use warpui::{
     platform::Cursor,
 };
 
-use crate::{Appearance, ui_components::icons::Icon};
+use {crate::Appearance, warp_core::ui::icons::Icon};
 
 const BANNER_TITLE: &str = "Couldn't connect to the Warp SSH extension";
 

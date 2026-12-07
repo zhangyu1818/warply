@@ -15,11 +15,11 @@ use syntax_tree::TextSlice;
 
 use crate::index::THREADPOOL;
 use crate::index::file_outline::{FileOutline, Outline, Symbol};
-use crate::index::{Entry, FileId, FileMetadata};
+use repo_metadata::{Entry, FileId, FileMetadata};
 
 cfg_if::cfg_if! {
     if #[cfg(feature = "local_fs")] {
-        use crate::index::matches_gitignores;
+        use repo_metadata::matches_gitignores;
     }
 }
 
@@ -123,7 +123,7 @@ impl Outline {
         // Extract paths from TargetFile for addition, filtering out gitignored files
         for target_file in added
             .into_iter()
-            .chain(modified.into_iter())
+            .chain(modified)
             .chain(moved.keys().cloned())
             .filter(|target_file| !target_file.is_ignored)
         {

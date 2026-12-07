@@ -1,22 +1,4 @@
 use crate::pane_group::focus_state::PaneFocusHandle;
-use crate::{
-    GlobalResourceHandlesProvider,
-    appearance::Appearance,
-    editor::{
-        EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys, SingleLineEditorOptions,
-        TextOptions,
-    },
-    menu::{self, Menu, MenuItem, MenuItemFields},
-    pane_group::{
-        BackingView, Direction, PaneConfiguration, PaneEvent, SplitPaneState, pane::view,
-    },
-    settings::{BlockVisibilitySettings, SettingsFileError, log_setting_result},
-    terminal::{SizeInfo, model::blockgrid::BlockGrid},
-    ui_components::icons,
-    util::bindings::{BindingGroup, CustomAction, keybinding_name_to_display_string},
-    view_components::ToastFlavor,
-    workspace::WorkspaceAction,
-};
 use about_page::AboutPageView;
 use ai_page::{AISettingsPageAction, AISettingsPageEvent, AISettingsPageView};
 use appearance_page::{AppearancePageAction, AppearanceSettingsPageView};
@@ -33,10 +15,6 @@ use settings_page::{
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::str::FromStr;
-use warp_core::{
-    channel::ChannelState, context_flag::ContextFlag, features::FeatureFlag,
-    settings::ToggleableSetting as _, ui::theme::color::internal_colors,
-};
 use warp_editor::editor::NavigationKey;
 use warpify_page::{WarpifyPageAction, WarpifyPageView};
 use warpui::Element;
@@ -53,6 +31,26 @@ use warpui::{
     fonts::{Properties, Weight},
     id,
     keymap::{ContextPredicate, EnabledPredicate, FixedBinding},
+};
+use {
+    crate::GlobalResourceHandlesProvider, crate::editor::EditorView,
+    crate::editor::Event as EditorEvent, crate::editor::PropagateAndNoOpNavigationKeys,
+    crate::editor::SingleLineEditorOptions, crate::editor::TextOptions, crate::menu,
+    crate::menu::Menu, crate::menu::MenuItem, crate::menu::MenuItemFields,
+    crate::pane_group::BackingView, crate::pane_group::Direction,
+    crate::pane_group::PaneConfiguration, crate::pane_group::PaneEvent,
+    crate::pane_group::SplitPaneState, crate::pane_group::pane::view,
+    crate::settings::BlockVisibilitySettings, crate::settings::SettingsFileError,
+    crate::settings::log_setting_result, crate::terminal::SizeInfo,
+    crate::terminal::model::blockgrid::BlockGrid, crate::util::bindings::BindingGroup,
+    crate::util::bindings::CustomAction, crate::util::bindings::keybinding_name_to_display_string,
+    crate::view_components::ToastFlavor, crate::workspace::WorkspaceAction,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons,
+};
+use {
+    settings::ToggleableSetting as _, warp_core::channel::ChannelState,
+    warp_core::context_flag::ContextFlag, warp_core::ui::theme::color::internal_colors,
+    warp_features::FeatureFlag,
 };
 
 mod about_page;

@@ -9,10 +9,10 @@ use warpui::{
 };
 
 use super::HistoryEntry;
-use crate::{
-    appearance::Appearance,
-    ui_components::icons::Icon as UiIcon,
-    util::time_format::{format_approx_duration_from_now, human_readable_precise_duration},
+use {
+    crate::util::time_format::format_approx_duration_from_now,
+    crate::util::time_format::human_readable_precise_duration,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons::Icon as UiIcon,
 };
 
 /// Vertical spacing between line items in rich history details.

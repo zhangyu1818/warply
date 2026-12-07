@@ -20,6 +20,7 @@
 
 pub(super) mod common;
 pub use common::FindContext;
+use warp_core::ui::theme::color::internal_colors;
 mod comments;
 mod header;
 mod imported_comments;
@@ -32,8 +33,8 @@ use common::get_highlight_ranges_for_find_matches;
 use pathfinder_color::ColorU;
 use settings::Setting as _;
 use std::collections::{HashMap, HashSet};
-use warp_core::features::FeatureFlag;
 use warp_core::semantic_selection::SemanticSelection;
+use warp_features::FeatureFlag;
 use warpui::elements::{
     Align, ConstrainedBox, CornerRadius, CrossAxisAlignment, Empty, Expanded, FormattedTextElement,
     Hoverable, MainAxisAlignment, MainAxisSize, MouseStateHandle, Radius, SavePosition,
@@ -45,18 +46,18 @@ use warpui::{
 };
 use warpui::{View, ViewContext};
 
-use crate::ai::agent::AIAgentCitation;
 use crate::ai::agent::AIAgentInput;
 use crate::ai::blocklist::block::view_impl::header::{
     OVERFLOW_BUTTON_SIZE, render_overflow_menu_button,
 };
 use crate::ai::blocklist::inline_action::inline_action_icons::icon_size;
 use crate::ai::blocklist::model::AIBlockModelHelper;
-use crate::appearance::Appearance;
 use crate::settings::{AISettings, InputModeSettings};
 use crate::terminal::model::blocks::{BlockHeightItem, RemovableBlocklistItem, RichContentItem};
 use crate::terminal::model::rich_content::RichContentType;
 use crate::util::truncation::truncate_from_end;
+use ai::agent::AIAgentCitation;
+use warp_core::ui::appearance::Appearance;
 
 use super::secret_redaction::SecretRedactionState;
 use super::{
@@ -73,10 +74,9 @@ use crate::cloud_object::model::persistence::CloudModel;
 use crate::settings_view::SettingsSection;
 use crate::terminal::block_list_element::BlockListMenuSource;
 use crate::terminal::grid_renderer::URL_COLOR;
-use crate::terminal::model::ObfuscateSecrets;
+use crate::terminal::model::secrets::ObfuscateSecrets;
 use crate::terminal::safe_mode_settings::get_secret_obfuscation_mode;
 use crate::terminal::view::TerminalAction;
-use crate::ui_components::blended_colors;
 use crate::util::link_detection::DetectedLinkType;
 use crate::workspace::WorkspaceAction;
 use itertools::Itertools;
@@ -695,7 +695,7 @@ pub fn render_citation(
     let chip = Container::new(row.finish())
         .with_uniform_padding(padding)
         .with_corner_radius(CornerRadius::with_all(Radius::Pixels(4.)))
-        .with_background(blended_colors::neutral_3(theme))
+        .with_background(internal_colors::neutral_3(theme))
         .finish();
     let citation_clone = citation.clone();
     Some(
@@ -744,7 +744,7 @@ pub fn render_autonomy_checkbox_setting_speedbump_footer(
                     appearance.ui_font_family(),
                     appearance.monospace_font_size() - 1.,
                 )
-                .with_color(blended_colors::text_sub(theme, theme.surface_1()))
+                .with_color(internal_colors::text_sub(theme, theme.surface_1()))
                 .with_selectable(false)
                 .finish(),
             )

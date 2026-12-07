@@ -1,23 +1,18 @@
-use warp::{
-    integration_testing::{
-        agent_mode::AgentViewState,
-        step::new_step_with_default_assertions,
-        terminal::{
-            assert_active_block_output_for_single_terminal_in_tab, assert_input_editor_contents,
-            assert_long_running_block_executing_for_single_terminal_in_tab,
-            assert_no_visible_background_blocks, util::current_shell_starter_and_version,
-            wait_until_bootstrapped_single_pane_for_tab,
-        },
-        view_getters::single_terminal_view_for_tab,
-    },
-    terminal::{
-        model::terminal_model::BlockIndex,
-        shell::{Shell, ShellType},
-    },
-};
 use warpui::{
     async_assert, async_assert_eq,
     integration::{AssertionCallback, AssertionOutcome, TestStep},
+};
+use {
+    warp::integration_testing::agent_mode::AgentViewState,
+    warp::integration_testing::step::new_step_with_default_assertions,
+    warp::integration_testing::terminal::assert_active_block_output_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::assert_input_editor_contents,
+    warp::integration_testing::terminal::assert_long_running_block_executing_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::assert_no_visible_background_blocks,
+    warp::integration_testing::terminal::util::current_shell_starter_and_version,
+    warp::integration_testing::terminal::wait_until_bootstrapped_single_pane_for_tab,
+    warp::integration_testing::view_getters::single_terminal_view_for_tab,
+    warp_terminal::model::BlockIndex, warp_terminal::shell::Shell, warp_terminal::shell::ShellType,
 };
 
 use crate::util::skip_if_powershell_core_2303;

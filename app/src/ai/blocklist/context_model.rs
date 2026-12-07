@@ -8,9 +8,9 @@ use std::{
     sync::Arc,
 };
 
-use crate::ai::{
-    agent::{AnyFileContent, FileContext},
-    block_context::BlockContext,
+use {
+    crate::ai::block_context::BlockContext, ai::agent::action_result::AnyFileContent,
+    ai::agent::action_result::FileContext,
 };
 
 use super::agent_view::{AgentViewController, AgentViewEntryOrigin, EnterAgentViewError};
@@ -19,25 +19,15 @@ use parking_lot::FairMutex;
 use warpui::{AppContext, Entity, EntityId, ModelContext, ModelHandle, SingletonEntity};
 
 use crate::ai::agent::conversation::{AIConversationAutoexecuteMode, ConversationStatus};
-use crate::{
-    ai::{
-        agent::todos::AIAgentTodoList,
-        agent::{
-            AIAgentAttachment, AIAgentContext, ImageContext,
-            conversation::{AIConversation, AIConversationId},
-        },
-        document::ai_document_model::AIDocumentId,
-        outline::RepoOutlines,
-    },
-    terminal::{
-        TerminalModel,
-        event::{BlockCompletedEvent, BlockType},
-        model::{
-            block::{BlockId, BlockMetadata},
-            session::Sessions,
-        },
-        model_events::{ModelEvent, ModelEventDispatcher},
-    },
+use {
+    crate::ai::agent::AIAgentAttachment, crate::ai::agent::AIAgentContext,
+    crate::ai::agent::ImageContext, crate::ai::agent::conversation::AIConversation,
+    crate::ai::agent::todos::AIAgentTodoList, crate::ai::outline::RepoOutlines,
+    crate::terminal::TerminalModel, crate::terminal::event::BlockCompletedEvent,
+    crate::terminal::event::BlockType, crate::terminal::model::block::BlockMetadata,
+    crate::terminal::model::session::Sessions, crate::terminal::model_events::ModelEvent,
+    crate::terminal::model_events::ModelEventDispatcher, ai::document::AIDocumentId,
+    ai_types::AIConversationId, warp_terminal::model::BlockId,
 };
 
 use super::{
@@ -750,14 +740,7 @@ impl BlocklistAIContextModel {
     ) -> Option<&'a AIAgentTodoList> {
         self.selected_conversation(ctx)
             .and_then(|c| c.active_todo_list())
-            .and_then(|todo_list| {
-                // Don't show todo list if it's empty or finished
-                if todo_list.is_empty() || todo_list.is_finished() {
-                    None
-                } else {
-                    Some(todo_list)
-                }
-            })
+            .filter(|todo_list| !(todo_list.is_empty() || todo_list.is_finished()))
     }
 
     pub fn pending_query_autoexecute_override(

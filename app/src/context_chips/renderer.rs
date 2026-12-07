@@ -15,8 +15,8 @@ use warpui::{
     elements::{Container, CrossAxisAlignment, Flex, Text},
 };
 
-use crate::appearance::Appearance;
-use crate::ui_components::icons;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons;
 
 use super::context_chip::ContextChip;
 use super::display_chip::{chip_container, udi_font_size};

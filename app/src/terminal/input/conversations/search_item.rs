@@ -17,11 +17,11 @@ use crate::ai::agent::conversation::ConversationStatus;
 use crate::ai::blocklist::BlocklistAIHistoryModel;
 use crate::ai::conversation_navigation::ConversationNavigationData;
 use crate::ai::conversation_status_ui::{STATUS_ELEMENT_PADDING, render_status_element};
-use crate::appearance::Appearance;
-use crate::search::{ItemHighlightState, SearchItem};
+use crate::search::{item::SearchItem, result_renderer::ItemHighlightState};
 use crate::terminal::input::conversations::AcceptConversation;
 use crate::terminal::input::inline_menu::styles as inline_styles;
 use crate::util::time_format::format_approx_duration_from_now_utc;
+use warp_core::ui::appearance::Appearance;
 
 /// Search item for rendering a conversation in the inline conversation menu.
 #[derive(Debug, Clone)]

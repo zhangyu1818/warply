@@ -1,4 +1,3 @@
-use crate::appearance::Appearance;
 use crate::drive::DriveObjectType;
 use crate::drive::cloud_object_styling::local_object_icon_color;
 use crate::search::command_palette::mixer::CommandPaletteItemAction;
@@ -7,12 +6,13 @@ use crate::search::command_palette::render_util::{
 };
 use crate::search::item::SearchItem;
 use crate::search::result_renderer::ItemHighlightState;
-use crate::ui_components::icons::Icon;
 use crate::util::bindings::{BindingGroup, CommandBinding};
 use fuzzy_match::FuzzyMatchResult;
 use ordered_float::OrderedFloat;
 use pathfinder_color::ColorU;
 use std::sync::Arc;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons::Icon;
 use warpui::elements::{
     Align, ConstrainedBox, Container, Flex, Highlight, ParentElement, Shrinkable, Text,
 };
@@ -146,8 +146,7 @@ impl SearchItem for MatchedBinding {
 
         format!(
             "Selected {}, {}.",
-            &self
-                .binding
+            self.binding
                 .description
                 .in_context(DescriptionContext::Default),
             trigger.map(Keystroke::normalized).unwrap_or_default()

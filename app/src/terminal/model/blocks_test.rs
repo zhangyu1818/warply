@@ -3,7 +3,6 @@ use warpui::units::IntoLines;
 use warpui::{App, elements::DEFAULT_UI_LINE_HEIGHT_RATIO};
 
 use super::*;
-use crate::ai::agent::AIAgentActionId;
 use crate::ai::blocklist::agent_view::{
     AgentViewDisplayMode, AgentViewEntryOrigin, AgentViewState,
 };
@@ -20,7 +19,8 @@ use crate::{
         model::{ansi::Handler, test_utils::TestBlockListBuilder},
     },
 };
-use warp_core::features::FeatureFlag;
+use ai_types::AIAgentActionId;
+use warp_features::FeatureFlag;
 
 pub fn input_string(block_list: &mut BlockList, input: &str) {
     for c in input.chars() {

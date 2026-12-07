@@ -9,7 +9,6 @@ use warpui::{Element, Entity, ModelHandle, SingletonEntity, View, ViewContext, V
 use crate::ai::active_agent_views_model::ActiveAgentViewsModel;
 use crate::ai::blocklist::agent_view::AgentViewController;
 use crate::ai::conversation_navigation::ConversationNavigationData;
-use crate::features::FeatureFlag;
 use crate::search::data_source::{Query, QueryFilter};
 use crate::search::mixer::SearchMixer;
 use crate::terminal::input::buffer_model::{InputBufferModel, InputBufferUpdateEvent};
@@ -22,6 +21,7 @@ use crate::terminal::input::suggestions_mode_model::{
     InputSuggestionsModeEvent, InputSuggestionsModeModel,
 };
 use crate::terminal::model::session::active_session::ActiveSession;
+use warp_features::FeatureFlag;
 
 /// Events emitted by InlineConversationMenuView.
 #[derive(Debug, Clone)]
@@ -131,7 +131,7 @@ impl InlineConversationMenuView {
                 .as_ref(ctx)
                 .is_conversation_menu()
             {
-                let InputBufferUpdateEvent { new_content: _, .. } = event;
+                let InputBufferUpdateEvent { .. } = event;
                 me.rerun_query(ctx);
             }
         });

@@ -2,7 +2,6 @@ use std::cmp::Ordering;
 
 use itertools::Itertools;
 use pathfinder_color::ColorU;
-use warp_core::{features::FeatureFlag, ui::appearance::Appearance};
 use warp_editor::editor::NavigationKey;
 use warpui::{
     AppContext, Element, SingletonEntity as _, ViewContext, ViewHandle,
@@ -16,20 +15,18 @@ use warpui::{
         components::{Coords, UiComponent, UiComponentStyles},
     },
 };
+use {warp_core::ui::appearance::Appearance, warp_features::FeatureFlag};
 
-use crate::{
-    drive::workflows::{
-        workflow_arg_selector::{WorkflowArgSelector, WorkflowArgSelectorStyles},
-        workflow_arg_type_helpers::{self, ArgumentTypeEditor},
-    },
-    editor::{
-        EditOrigin, EditorView, Event as EditorEvent, InteractionState,
-        PlainTextEditorViewAction as EditorAction,
-    },
-    pane_group::PaneEvent,
-    ui_components::{buttons::icon_button, icons::Icon},
-    workflows::workflow::Workflow,
-    workspace::WorkspaceAction,
+use {
+    crate::drive::workflows::workflow_arg_selector::WorkflowArgSelector,
+    crate::drive::workflows::workflow_arg_selector::WorkflowArgSelectorStyles,
+    crate::drive::workflows::workflow_arg_type_helpers,
+    crate::drive::workflows::workflow_arg_type_helpers::ArgumentTypeEditor,
+    crate::editor::EditOrigin, crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::InteractionState, crate::editor::PlainTextEditorViewAction as EditorAction,
+    crate::pane_group::PaneEvent, crate::ui_components::buttons::icon_button,
+    crate::workflows::workflow::Workflow, crate::workspace::WorkspaceAction,
+    warp_core::ui::icons::Icon,
 };
 
 use super::alias_argument_selector::{AliasArgumentSelector, AliasArgumentSelectorEvent};

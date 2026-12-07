@@ -9,24 +9,18 @@ use warpui::{
     windowing::WindowManager,
 };
 
-use crate::{
-    ai::blocklist::agent_view::AgentViewState,
-    integration_testing::view_getters::{
-        single_input_view_for_tab, single_terminal_view, single_terminal_view_for_tab,
-        terminal_view,
-    },
-    settings::InputModeSettings,
-    terminal::{
-        History,
-        block_list_viewport::InputMode,
-        block_list_viewport::ScrollPosition,
-        model::block::BlockState,
-        model::bootstrap::BootstrapStage,
-        model::grid::grid_handler::TermMode,
-        model::{blocks::BlockFilter, terminal_model::BlockIndex},
-        view::TerminalViewState,
-    },
-    workspace::{ActiveSession, Workspace},
+use {
+    crate::ai::blocklist::agent_view::AgentViewState,
+    crate::integration_testing::view_getters::single_input_view_for_tab,
+    crate::integration_testing::view_getters::single_terminal_view,
+    crate::integration_testing::view_getters::single_terminal_view_for_tab,
+    crate::integration_testing::view_getters::terminal_view, crate::settings::InputModeSettings,
+    crate::terminal::History, crate::terminal::block_list_viewport::InputMode,
+    crate::terminal::block_list_viewport::ScrollPosition,
+    crate::terminal::model::block::BlockState, crate::terminal::model::blocks::BlockFilter,
+    crate::terminal::model::bootstrap::BootstrapStage,
+    crate::terminal::model::grid::grid_handler::TermMode, crate::terminal::view::TerminalViewState,
+    crate::workspace::ActiveSession, crate::workspace::Workspace, warp_terminal::model::BlockIndex,
 };
 
 use super::util::ExpectedOutput;

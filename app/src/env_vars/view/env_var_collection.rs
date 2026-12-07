@@ -17,47 +17,39 @@ use warpui::{
     ui_components::components::UiComponent,
 };
 
-use crate::{
-    Appearance, CloudObjectTypeAndId,
-    ai::blocklist::block::secret_redaction::find_secrets_in_text_with_levels,
-    cloud_object::update_manager::UpdateManager,
-    cloud_object::{
-        CloudObjectEventEntrypoint, Owner,
-        breadcrumbs::ContainingObject,
-        model::persistence::{CloudModel, CloudModelEvent},
-    },
-    editor::EditorView,
-    env_vars::{
-        EnvVar, EnvVarCollection, EnvVarCollectionType, EnvVarValue, SavedEnvVarCollection,
-        SavedEnvVarCollectionModel,
-        active_env_var_collection_data::{
-            ActiveEnvVarCollection, ActiveEnvVarCollectionData, ActiveEnvVarCollectionDataEvent,
-            SavingStatus, TrashStatus,
-        },
-    },
-    external_secrets::SecretManager,
-    menu::MenuItem,
-    object_ids::SyncId,
-    pane_group::{
-        BackingView, PaneConfiguration, PaneEvent, focus_state::PaneFocusHandle, pane::view,
-    },
-    search::external_secrets::view::ExternalSecretsMenu,
-    terminal::{model::secrets::SecretLevel, safe_mode_settings::get_secret_obfuscation_mode},
-    ui_components::{
-        breadcrumb::{BreadcrumbState, render_breadcrumbs},
-        buttons::icon_button,
-        icons::Icon,
-        menu_button::{
-            MenuDirection, highlight_icon_button_with_context_menu, icon_button_with_context_menu,
-        },
-    },
-    util::bindings::CustomAction,
-    view_components::{Alert, DismissibleToast, ToastType, alert::AlertConfig},
-    workspace::ToastStack,
+use {
+    crate::Appearance, crate::CloudObjectTypeAndId,
+    crate::cloud_object::CloudObjectEventEntrypoint, crate::cloud_object::Owner,
+    crate::cloud_object::breadcrumbs::ContainingObject,
+    crate::cloud_object::model::persistence::CloudModel,
+    crate::cloud_object::model::persistence::CloudModelEvent,
+    crate::cloud_object::update_manager::UpdateManager, crate::editor::EditorView,
+    crate::env_vars::EnvVar, crate::env_vars::EnvVarCollection,
+    crate::env_vars::EnvVarCollectionType, crate::env_vars::EnvVarValue,
+    crate::env_vars::SavedEnvVarCollection, crate::env_vars::SavedEnvVarCollectionModel,
+    crate::env_vars::active_env_var_collection_data::ActiveEnvVarCollection,
+    crate::env_vars::active_env_var_collection_data::ActiveEnvVarCollectionData,
+    crate::env_vars::active_env_var_collection_data::ActiveEnvVarCollectionDataEvent,
+    crate::env_vars::active_env_var_collection_data::SavingStatus,
+    crate::env_vars::active_env_var_collection_data::TrashStatus,
+    crate::external_secrets::SecretManager, crate::menu::MenuItem, crate::object_ids::SyncId,
+    crate::pane_group::BackingView, crate::pane_group::PaneConfiguration,
+    crate::pane_group::PaneEvent, crate::pane_group::focus_state::PaneFocusHandle,
+    crate::pane_group::pane::view, crate::search::external_secrets::view::ExternalSecretsMenu,
+    crate::terminal::safe_mode_settings::get_secret_obfuscation_mode,
+    crate::ui_components::breadcrumb::BreadcrumbState,
+    crate::ui_components::breadcrumb::render_breadcrumbs,
+    crate::ui_components::buttons::icon_button, crate::ui_components::menu_button::MenuDirection,
+    crate::ui_components::menu_button::highlight_icon_button_with_context_menu,
+    crate::ui_components::menu_button::icon_button_with_context_menu,
+    crate::util::bindings::CustomAction, crate::view_components::Alert,
+    crate::view_components::DismissibleToast, crate::view_components::ToastType,
+    crate::view_components::alert::AlertConfig, crate::workspace::ToastStack,
+    secret_redaction::SecretLevel, secret_redaction::find_secrets_in_text_with_levels,
+    warp_core::ui::icons::Icon,
 };
 
 use super::{command_dialog::EnvVarCommandDialog, menus::Menus};
-
 // Universal
 pub(super) const CORE_HORIZONATAL_MARGIN: f32 = 24.;
 pub(super) const CORE_MAX_WIDTH: f32 = 800.;

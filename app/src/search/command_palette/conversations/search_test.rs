@@ -1,7 +1,5 @@
-use crate::ai::{
-    agent::conversation::AIConversationId, conversation_navigation::ConversationNavigationData,
-};
 use warpui::{EntityId, WindowId};
+use {crate::ai::conversation_navigation::ConversationNavigationData, ai_types::AIConversationId};
 
 #[test]
 fn test_conversation_navigation_data_ordering() {

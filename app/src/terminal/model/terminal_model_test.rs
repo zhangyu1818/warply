@@ -1,6 +1,6 @@
 use super::*;
+use crate::terminal::event_listener::ChannelEventListener;
 use crate::terminal::model::ansi::Handler;
-use crate::terminal::model::block::{BlockId, SerializedBlock};
 use crate::terminal::model::bootstrap::BootstrapStage;
 use crate::terminal::model::grid::Dimensions as _;
 use crate::terminal::model::image_map::StoredImageMetadata;
@@ -15,6 +15,7 @@ use warp_core::command::ExitCode;
 use warp_terminal::model::ansi::ClearMode;
 use warpui::text::SelectionType;
 use warpui::text::str_to_byte_vec;
+use {crate::terminal::model::block::SerializedBlock, warp_terminal::model::BlockId};
 
 /// Helper function to create a SerializedBlock with default values,
 /// including the new is_local field.

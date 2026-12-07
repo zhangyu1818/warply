@@ -18,7 +18,7 @@ use std::path::PathBuf;
 use std::process::Stdio;
 use std::time::Duration;
 
-use super::super::setup;
+use ::remote_server::setup;
 
 const SUN_PATH_MAX: usize = 103;
 

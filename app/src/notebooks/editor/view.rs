@@ -56,25 +56,20 @@ use warpui::{
 use warpui::{actions::StandardAction, elements::Hoverable};
 use warpui::{keymap::PerPlatformKeystroke, windowing::WindowManager};
 
-use crate::{
-    appearance::Appearance,
-    cmd_or_ctrl_shift,
-    editor::InteractionState,
-    features::FeatureFlag,
-    notebooks::{
-        editor::{find_bar::FindBarAction, model::word_unit},
-        events::{ActionEntrypoint, BlockInfo},
-        link::{LinkEvent, LinkTarget, NotebookLinks, ResolveError},
-    },
-    object_ids::SyncId,
-    settings::{AppEditorSettings, FontSettings, SelectionSettings},
-    terminal::{grid_renderer::URL_COLOR, links::directly_open_link_keybinding_string},
-    ui_components::icons::ICON_DIMENSIONS,
-    util::{
-        bindings::CustomAction,
-        tooltips::{TooltipLink, TooltipRedaction, render_tooltip, should_show_open_in_warp_link},
-    },
-    view_components::DismissibleToast,
+use {
+    crate::cmd_or_ctrl_shift, crate::editor::InteractionState,
+    crate::notebooks::editor::find_bar::FindBarAction, crate::notebooks::editor::model::word_unit,
+    crate::notebooks::events::ActionEntrypoint, crate::notebooks::events::BlockInfo,
+    crate::notebooks::link::LinkEvent, crate::notebooks::link::LinkTarget,
+    crate::notebooks::link::NotebookLinks, crate::notebooks::link::ResolveError,
+    crate::object_ids::SyncId, crate::settings::AppEditorSettings, crate::settings::FontSettings,
+    crate::settings::SelectionSettings, crate::terminal::grid_renderer::URL_COLOR,
+    crate::terminal::links::directly_open_link_keybinding_string,
+    crate::util::bindings::CustomAction, crate::util::tooltips::TooltipLink,
+    crate::util::tooltips::TooltipRedaction, crate::util::tooltips::render_tooltip,
+    crate::util::tooltips::should_show_open_in_warp_link, crate::view_components::DismissibleToast,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons::ICON_DIMENSIONS,
+    warp_features::FeatureFlag,
 };
 
 #[cfg(feature = "local_fs")]

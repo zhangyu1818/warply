@@ -1,4 +1,4 @@
-use crate::util::color::OPAQUE;
+use warp_core::ui::color::OPAQUE;
 
 use super::*;
 

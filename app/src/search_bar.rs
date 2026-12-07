@@ -1,4 +1,3 @@
-use crate::{appearance::Appearance, editor::EditorView};
 use warpui::SingletonEntity;
 use warpui::{
     Element, Entity, TypedActionView, View, ViewContext, ViewHandle,
@@ -8,6 +7,7 @@ use warpui::{
     },
     ui_components::components::{Coords, UiComponentStyles},
 };
+use {crate::editor::EditorView, warp_core::ui::appearance::Appearance};
 
 const SEARCH_ICON_PATH: &str = "bundled/svg/search.svg";
 const ICON_SIZE: f32 = 12.;

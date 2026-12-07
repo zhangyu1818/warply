@@ -39,21 +39,21 @@ use warpui::color::ColorU;
 use crate::terminal::SizeInfo;
 use crate::terminal::event_listener::ChannelEventListener;
 use crate::terminal::model::ansi::{self, Color, CursorStyle, Handler, NamedColor};
-use crate::terminal::model::cell::{Cell, DEFAULT_CHAR, Flags, LineLength};
-use crate::terminal::model::char_or_str::{CharOrStr, PushCharOrStr};
 use crate::terminal::model::grid::{Dimensions, GridStorage};
 use crate::terminal::model::image_map::ImageMap;
 use crate::terminal::model::index::{IndexRange, Point, VisibleRow};
 use crate::terminal::model::secrets::{ObfuscateSecrets, SecretMap};
 use crate::util::extensions::TrimStringExt;
+use warp_terminal::model::char_or_str::{CharOrStr, PushCharOrStr};
+use warp_terminal::model::grid::cell::{Cell, DEFAULT_CHAR, Flags, LineLength};
 
 use crate::terminal::model::grid::RespectDisplayedOutput;
 use crate::terminal::model::secrets::RespectObfuscatedSecrets;
 use crate::terminal::model::terminal_model::RangeInModel;
 use crate::terminal::model::{Secret, SecretHandle};
-use crate::terminal::model::{
-    find::{Match, RegexDFAs},
-    index::Direction,
+use {
+    crate::terminal::model::find::Match, crate::terminal::model::index::Direction,
+    regex_dfas::RegexDFAs,
 };
 
 use super::displayed_output::DisplayedOutput;

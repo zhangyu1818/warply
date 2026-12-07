@@ -28,18 +28,12 @@ use std::{any::Any, fmt::Display};
 use crate::pane_group::focus_state::PaneFocusHandle;
 use crate::view_components::action_button::ActionButton;
 use crate::{
-    ai::execution_profiles::editor::ExecutionProfileEditorView,
-    ai::{
-        ai_document_view::AIDocumentView, blocklist::inline_action::code_diff_view::CodeDiffView,
-        facts::AIFactView,
-    },
-    code::view::CodeView,
-    env_vars::view::env_var_collection::EnvVarCollectionView,
-    menu::MenuItem,
-    notebooks::file::FileNotebookView,
-    settings::PaneSettings,
-    settings_view::SettingsView,
-    terminal::{TerminalView, available_shells::AvailableShell},
+    ai::ai_document_view::AIDocumentView,
+    ai::blocklist::inline_action::code_diff_view::CodeDiffView,
+    ai::execution_profiles::editor::ExecutionProfileEditorView, ai::facts::view::AIFactView,
+    code::view::CodeView, env_vars::view::env_var_collection::EnvVarCollectionView, menu::MenuItem,
+    notebooks::file::FileNotebookView, settings::PaneSettings, settings_view::SettingsView,
+    terminal::TerminalView, terminal::available_shells::AvailableShell,
     workflows::workflow_view::WorkflowView,
 };
 use serde::{Deserialize, Serialize};

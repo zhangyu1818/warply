@@ -16,15 +16,13 @@ use warpui::{
     ui_components::components::{Coords, UiComponent, UiComponentStyles},
 };
 
-use crate::ui_components::icons::Icon as UiIcon;
+use warp_core::ui::icons::Icon as UiIcon;
 
-use crate::{
-    appearance::Appearance,
-    search::{
-        ai_queries::fuzzy_match::FuzzyMatchAIQueryResults,
-        command_search::searcher::CommandSearchItemAction, item::SearchItem,
-        result_renderer::ItemHighlightState,
-    },
+use {
+    crate::search::ai_queries::fuzzy_match::FuzzyMatchAIQueryResults,
+    crate::search::command_search::searcher::CommandSearchItemAction,
+    crate::search::item::SearchItem, crate::search::result_renderer::ItemHighlightState,
+    warp_core::ui::appearance::Appearance,
 };
 
 /// Stores data needed to display an AI query search result item in Command Search.

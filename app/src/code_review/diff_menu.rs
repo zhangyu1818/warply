@@ -21,14 +21,11 @@ use warpui::{
     ui_components::components::{Coords, UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    appearance::Appearance,
-    code_review::{diff_selector::DiffTarget, diff_state::DiffMode},
-    editor::{
-        EditorOptions, EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys,
-        TextOptions,
-    },
-    ui_components::icons::Icon,
+use {
+    crate::code_review::diff_selector::DiffTarget, crate::code_review::diff_state::DiffMode,
+    crate::editor::EditorOptions, crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::PropagateAndNoOpNavigationKeys, crate::editor::TextOptions,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons::Icon,
 };
 
 const MENU_WIDTH: f32 = 280.;

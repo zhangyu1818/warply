@@ -1,24 +1,20 @@
 use warpui::{Element, EntityId, View, ViewContext, ViewHandle, prelude::ChildView};
 
-use crate::{
-    ai::{
-        agent::{AIAgentExchangeId, conversation::AIConversationId},
-        blocklist::{AIBlock, agent_view::AgentViewEntryOrigin, block::PendingUserQueryBlock},
-    },
-    env_vars::env_var_collection_block::EnvVarCollectionBlock,
-    terminal::{
-        TerminalView,
-        block_list_viewport::ScrollPositionUpdate,
-        model::{
-            blocks::RichContentItem, rich_content::RichContentType, terminal_model::BlockIndex,
-        },
-        ssh::{error::SshErrorBlock, install_tmux::SshInstallTmuxBlock, warpify::SshWarpifyBlock},
-        view::{
-            ssh_remote_server_choice_view::SshRemoteServerChoiceView,
-            ssh_remote_server_failed_banner::SshRemoteServerFailedBanner,
-        },
-        warpify::success_block::WarpifySuccessBlock,
-    },
+use {
+    crate::ai::agent::AIAgentExchangeId, crate::ai::blocklist::AIBlock,
+    crate::ai::blocklist::agent_view::AgentViewEntryOrigin,
+    crate::ai::blocklist::block::PendingUserQueryBlock,
+    crate::env_vars::env_var_collection_block::EnvVarCollectionBlock,
+    crate::terminal::TerminalView, crate::terminal::block_list_viewport::ScrollPositionUpdate,
+    crate::terminal::model::blocks::RichContentItem,
+    crate::terminal::model::rich_content::RichContentType,
+    crate::terminal::ssh::error::SshErrorBlock,
+    crate::terminal::ssh::install_tmux::SshInstallTmuxBlock,
+    crate::terminal::ssh::warpify::SshWarpifyBlock,
+    crate::terminal::view::ssh_remote_server_choice_view::SshRemoteServerChoiceView,
+    crate::terminal::view::ssh_remote_server_failed_banner::SshRemoteServerFailedBanner,
+    crate::terminal::warpify::success_block::WarpifySuccessBlock, ai_types::AIConversationId,
+    warp_terminal::model::BlockIndex,
 };
 
 use super::{InitStepBlock, InitStepKind};

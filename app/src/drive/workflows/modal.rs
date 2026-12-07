@@ -1,6 +1,7 @@
 use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::collections::HashSet;
+use warp_core::ui::theme::color::internal_colors;
 
 use itertools::Itertools;
 use pathfinder_geometry::vector::vec2f;
@@ -28,35 +29,29 @@ use warpui::{
     },
 };
 
-use crate::{
-    appearance::Appearance,
-    cloud_object::{
-        CloudObject, CloudObjectEventEntrypoint, ObjectType, Owner, Revision,
-        breadcrumbs::ContainingObject,
-        model::persistence::{CloudModel, CloudModelEvent},
-        update_manager::UpdateManager,
-    },
-    drive::{CloudObjectTypeAndId, DriveObjectType, cloud_object_styling::local_object_icon_color},
-    editor::{
-        EditorOptions, EditorView, EnterAction, EnterSettings, Event as EditorEvent,
-        InteractionState, PlainTextEditorViewAction as EditorAction,
-        PropagateAndNoOpNavigationKeys, TextOptions, TextStyleOperation,
-    },
-    menu::{Event, Menu, MenuItem, MenuItemFields},
-    object_ids::{ClientId, SyncId},
-    themes::theme::AnsiColorIdentifier,
-    ui_components::{
-        blended_colors,
-        breadcrumb::{self, BreadcrumbState},
-        buttons::icon_button,
-        dialog::{Dialog, dialog_styles},
-        icons::{self, ICON_DIMENSIONS, Icon},
-        menu_button::{MenuDirection, icon_button_with_context_menu},
-    },
-    workflows::{
-        SavedWorkflow,
-        workflow::{Argument, Workflow},
-    },
+use {
+    crate::cloud_object::CloudObject, crate::cloud_object::CloudObjectEventEntrypoint,
+    crate::cloud_object::ObjectType, crate::cloud_object::Owner, crate::cloud_object::Revision,
+    crate::cloud_object::breadcrumbs::ContainingObject,
+    crate::cloud_object::model::persistence::CloudModel,
+    crate::cloud_object::model::persistence::CloudModelEvent,
+    crate::cloud_object::update_manager::UpdateManager, crate::drive::CloudObjectTypeAndId,
+    crate::drive::DriveObjectType, crate::drive::cloud_object_styling::local_object_icon_color,
+    crate::editor::EditorOptions, crate::editor::EditorView, crate::editor::EnterAction,
+    crate::editor::EnterSettings, crate::editor::Event as EditorEvent,
+    crate::editor::InteractionState, crate::editor::PlainTextEditorViewAction as EditorAction,
+    crate::editor::PropagateAndNoOpNavigationKeys, crate::editor::TextOptions,
+    crate::editor::TextStyleOperation, crate::menu::Event, crate::menu::Menu,
+    crate::menu::MenuItem, crate::menu::MenuItemFields, crate::object_ids::ClientId,
+    crate::object_ids::SyncId, crate::ui_components::breadcrumb,
+    crate::ui_components::breadcrumb::BreadcrumbState, crate::ui_components::buttons::icon_button,
+    crate::ui_components::dialog::Dialog, crate::ui_components::dialog::dialog_styles,
+    crate::ui_components::menu_button::MenuDirection,
+    crate::ui_components::menu_button::icon_button_with_context_menu,
+    crate::workflows::SavedWorkflow, crate::workflows::workflow::Argument,
+    crate::workflows::workflow::Workflow, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons, warp_core::ui::icons::ICON_DIMENSIONS, warp_core::ui::icons::Icon,
+    warp_core::ui::theme::AnsiColorIdentifier,
 };
 
 use super::arguments::ArgumentsState;
@@ -1539,8 +1534,8 @@ impl WorkflowModal {
         };
 
         let primary_hovered_and_clicked_styles = UiComponentStyles {
-            background: Some(blended_colors::accent_hover(appearance.theme()).into()),
-            border_color: Some(blended_colors::accent_hover(appearance.theme()).into()),
+            background: Some(internal_colors::accent_hover(appearance.theme()).into()),
+            border_color: Some(internal_colors::accent_hover(appearance.theme()).into()),
             ..primary_button_styles
         };
 

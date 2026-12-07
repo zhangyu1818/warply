@@ -1,5 +1,5 @@
 use vim::vim::VimMode;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::{App, keymap::Keystroke, platform::WindowStyle};
 
 use crate::editor::{DisplayPoint, EditorOptions, EditorView};

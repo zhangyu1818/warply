@@ -6,10 +6,10 @@
 use std::cmp::{Ordering, min};
 use std::mem;
 
-use crate::terminal::model::cell::{Cell, Flags};
 use crate::terminal::model::grid::grid_storage::{Dimensions, GridStorage};
 use crate::terminal::model::grid::row::Row;
 use crate::terminal::model::index::{VisiblePoint, VisibleRow};
+use warp_terminal::model::grid::cell::{Cell, Flags};
 
 impl GridStorage {
     /// Resize the grid's width and/or height.

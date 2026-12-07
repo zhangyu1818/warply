@@ -17,8 +17,7 @@ use warpui::{
     },
 };
 
-use crate::themes::theme::WarpTheme;
-
+use warp_core::ui::theme::WarpTheme;
 const CONSTRAINED_BANNER_HEIGHT: f32 = 48.;
 const BANNER_TOP_MARGIN: f32 = 16.;
 const BANNER_SIDE_MARGIN: f32 = 20.;

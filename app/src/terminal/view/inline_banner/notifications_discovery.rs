@@ -1,12 +1,10 @@
 use serde::Serialize;
 use warpui::{Element, elements::MouseStateHandle, notification::RequestPermissionsOutcome};
 
-use crate::{
-    appearance::Appearance,
-    terminal::{
-        session_settings::NotificationsMode,
-        view::{InlineBannerId, NotificationsTrigger, TerminalAction},
-    },
+use {
+    crate::terminal::session_settings::NotificationsMode, crate::terminal::view::InlineBannerId,
+    crate::terminal::view::NotificationsTrigger, crate::terminal::view::TerminalAction,
+    warp_core::ui::appearance::Appearance,
 };
 
 use super::{

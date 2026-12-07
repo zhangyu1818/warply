@@ -18,7 +18,6 @@ test-util = ["dep:mockito", "warp_features/test-util"]
 [dependencies]
 anyhow.workspace = true
 async-broadcast.workspace = true
-asset_macro.workspace = true
 chrono.workspace = true
 cocoa.workspace = true
 command-corrections.workspace = true
@@ -50,14 +49,12 @@ serde_json.workspace = true
 serde_with.workspace = true
 settings.workspace = true
 settings_value = { workspace = true, features = ["derive"] }
-shellexpand.workspace = true
 strum.workspace = true
 strum_macros.workspace = true
 string-offset.workspace = true
 sysinfo.workspace = true
 tempfile.workspace = true
 thiserror.workspace = true
-url.workspace = true
 warp_features.workspace = true
 warp_util.workspace = true
 warpui.workspace = true

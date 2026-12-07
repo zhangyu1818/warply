@@ -22,7 +22,6 @@ use crate::ai::execution_profiles::profiles::AIExecutionProfilesModel;
 use crate::ai::outline::RepoOutlines;
 use crate::ai::restored_conversations::RestoredAgentConversations;
 use crate::identity::LocalIdentityProvider;
-use crate::remote_server::manager::RemoteServerManager;
 use crate::suggestions::ignored_suggestions_model::IgnoredSuggestionsModel;
 use crate::undo_close::UndoCloseStack;
 use crate::workspace::WorkspaceRegistry;
@@ -43,6 +42,7 @@ use crate::{
     workflows::local_workflows::LocalWorkflows,
     workspace::{ActiveSession, sync_inputs::SyncedInputState},
 };
+use remote_server::manager::RemoteServerManager;
 use repo_metadata::watcher::DirectoryWatcher;
 
 /// Initializes all of the necessary models to use a terminal view.

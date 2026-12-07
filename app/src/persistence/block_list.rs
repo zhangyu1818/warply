@@ -9,10 +9,10 @@ use itertools::Itertools;
 
 use crate::ai::blocklist::{PersistedAIInput, SerializedBlockListItem};
 use crate::terminal::model::block::{SerializedAgentViewVisibility, SerializedBlock};
-use crate::{app_state::PaneUuid, persistence::schema::ai_queries};
+use {crate::app_state::PaneUuid, persistence::schema::ai_queries};
 
-use super::model::Block;
-use super::{model, schema};
+use persistence::model::Block;
+use persistence::{model, schema};
 
 const MAX_TERMINAL_BLOCKS_TO_PERSIST_PER_SESSION: i64 = 100;
 
@@ -184,7 +184,7 @@ pub(super) fn get_all_restored_blocks(
         })
         .collect::<HashMap<_, Vec<SerializedBlockListItem>>>();
 
-    for (_, blocks) in all_block_items_by_pane.iter_mut() {
+    for blocks in all_block_items_by_pane.values_mut() {
         blocks.sort_by_key(|item| item.start_ts());
         // Only keep most recent command blocks
         blocks.drain(

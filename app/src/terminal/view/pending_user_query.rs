@@ -1,11 +1,10 @@
 use warpui::ViewContext;
 
-use crate::{
-    ai::{
-        agent::{CancellationReason, conversation::AIConversationId},
-        blocklist::block::{FinishReason, PendingUserQueryBlock, PendingUserQueryBlockEvent},
-    },
-    terminal::{TerminalView, view::PendingUserQueryKind},
+use {
+    crate::ai::agent::CancellationReason, crate::ai::blocklist::block::FinishReason,
+    crate::ai::blocklist::block::PendingUserQueryBlock,
+    crate::ai::blocklist::block::PendingUserQueryBlockEvent, crate::terminal::TerminalView,
+    crate::terminal::view::PendingUserQueryKind, ai_types::AIConversationId,
 };
 
 use super::rich_content::RichContentMetadata;

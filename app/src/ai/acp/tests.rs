@@ -221,7 +221,7 @@ fn test_acp_tool_call_preserves_meta_without_terminal_trace_inference() {
     initial_meta.insert(
         "terminal_info".to_string(),
         json!({
-            "command": "cargo test -p warp --lib ai::acp",
+            "command": "cargo test -p warp --lib crate::ai::acp",
             "cwd": "/repo"
         }),
     );

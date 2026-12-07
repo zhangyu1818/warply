@@ -20,13 +20,13 @@ use std::{collections::HashMap, sync::Arc};
 use alt_screen::{AltScreenFindRun, run_find_on_alt_screen};
 use parking_lot::FairMutex;
 use settings::Setting as _;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::{AppContext, Entity, EntityId, ModelContext, SingletonEntity, ViewHandle};
 
-use crate::{
-    settings::InputModeSettings,
-    terminal::model::{TerminalModel, terminal_model::BlockIndex},
-    view_components::find::{FindEvent, FindModel},
+use {
+    crate::settings::InputModeSettings, crate::terminal::model::TerminalModel,
+    crate::view_components::find::FindEvent, crate::view_components::find::FindModel,
+    warp_terminal::model::BlockIndex,
 };
 
 use crate::view_components::find::FindDirection;
@@ -592,7 +592,7 @@ impl TerminalFindModel {
         } else if let Some(controller) = &mut self.async_find_controller {
             controller.clear_results(ctx);
         } else if let Some(run) = self.block_list_find_run.take() {
-            for (_, rich_content_view) in self.rich_content_views.iter() {
+            for rich_content_view in self.rich_content_views.values() {
                 rich_content_view.clear_matches(ctx);
             }
             self.block_list_find_run = Some(run.cleared());

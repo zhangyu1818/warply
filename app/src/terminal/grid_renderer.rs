@@ -4,16 +4,16 @@ mod cell_type;
 
 use crate::terminal::grid_size_util::calculate_grid_baseline_position;
 use crate::terminal::model::ansi::{Color, CursorShape, CursorStyle};
-use crate::terminal::model::cell::{Cell, Flags};
 use crate::terminal::{SizeInfo, color};
+use warp_terminal::model::grid::cell::{Cell, Flags};
 
 use crate::terminal::model::grid::Dimensions;
 use crate::terminal::model::index::Point;
+use crate::terminal::model::secrets::{ObfuscateSecrets, SecretHandle};
 use crate::terminal::model::selection::SelectionPoint;
-use crate::terminal::model::{ObfuscateSecrets, SecretHandle};
 
-use crate::themes::theme::WarpTheme;
-use crate::util::color::{ContrastingColor, MinimumAllowedContrast};
+use warp_core::ui::color::{ContrastingColor, contrast::MinimumAllowedContrast};
+use warp_core::ui::theme::WarpTheme;
 
 use core::mem;
 use lazy_static::lazy_static;
@@ -22,7 +22,7 @@ use std::cmp::Ordering;
 use std::ops::Range;
 use std::{collections::HashMap, ops::RangeInclusive};
 use unicode_width::UnicodeWidthChar;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::assets::asset_cache::{AssetCache, AssetSource, AssetState};
 use warpui::color::ColorU;
 use warpui::elements::{Border, CornerRadius, DEFAULT_UI_LINE_HEIGHT_RATIO, Fill, Radius};
@@ -40,12 +40,12 @@ use self::cell_type::{CellType, IsFocused, Secret};
 
 use super::block_filter::{BLOCK_FILTER_DOTTED_LINE_DASH, BLOCK_FILTER_DOTTED_LINE_WIDTH};
 use super::blockgrid_renderer::GridRenderParams;
-use super::model::char_or_str::CharOrStr;
 use super::model::grid::RespectDisplayedOutput;
 use super::model::grid::grid_handler::{ContainsPoint, GridHandler, Link};
 use super::model::image_map::{ImagePlacementData, StoredImageMetadata};
 use super::model::terminal_model::RangeInModel;
 use crate::settings::EnforceMinimumContrast;
+use warp_terminal::model::char_or_str::CharOrStr;
 
 // The scale factor of the cursor relative to the cursor width.
 const CURSOR_THICKNESS_SCALE_FACTOR: f32 = 0.15;

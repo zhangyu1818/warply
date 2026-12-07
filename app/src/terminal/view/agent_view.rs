@@ -1,28 +1,25 @@
 use warp_core::ui::appearance::Appearance;
 use warpui::{EntityId, SingletonEntity, ViewContext, keymap::Keystroke};
 
-use crate::{
-    ai::{
-        agent::conversation::AIConversationId,
-        blocklist::{
-            BlocklistAIHistoryModel,
-            agent_view::{
-                AgentViewEntryBlock, AgentViewEntryBlockEvent, AgentViewEntryBlockParams,
-                AgentViewEntryOrigin, AutoTriggerBehavior, DismissalStrategy,
-                ENTER_OR_EXIT_CONFIRMATION_WINDOW, EnterAgentViewError, EphemeralMessage,
-            },
-        },
-    },
-    global_resource_handles::GlobalResourceHandlesProvider,
-    persistence::ModelEvent,
-    terminal::{
-        TerminalView,
-        input::message_bar::{Message, MessageItem},
-        model::rich_content::RichContentType,
-        view::{AgentViewEntryMetadata, RichContentInsertionPosition, RichContentMetadata},
-    },
-    view_components::DismissibleToast,
-    workspace::ToastStack,
+use {
+    crate::ai::blocklist::BlocklistAIHistoryModel,
+    crate::ai::blocklist::agent_view::AgentViewEntryBlock,
+    crate::ai::blocklist::agent_view::AgentViewEntryBlockEvent,
+    crate::ai::blocklist::agent_view::AgentViewEntryBlockParams,
+    crate::ai::blocklist::agent_view::AgentViewEntryOrigin,
+    crate::ai::blocklist::agent_view::AutoTriggerBehavior,
+    crate::ai::blocklist::agent_view::DismissalStrategy,
+    crate::ai::blocklist::agent_view::ENTER_OR_EXIT_CONFIRMATION_WINDOW,
+    crate::ai::blocklist::agent_view::EnterAgentViewError,
+    crate::ai::blocklist::agent_view::EphemeralMessage,
+    crate::global_resource_handles::GlobalResourceHandlesProvider, crate::persistence::ModelEvent,
+    crate::terminal::TerminalView, crate::terminal::input::message_bar::Message,
+    crate::terminal::input::message_bar::MessageItem,
+    crate::terminal::model::rich_content::RichContentType,
+    crate::terminal::view::AgentViewEntryMetadata,
+    crate::terminal::view::RichContentInsertionPosition,
+    crate::terminal::view::RichContentMetadata, crate::view_components::DismissibleToast,
+    crate::workspace::ToastStack, ai_types::AIConversationId,
 };
 
 pub const ENTER_AGAIN_TO_SEND_MESSAGE_ID: &str = "enter_again_to_send";

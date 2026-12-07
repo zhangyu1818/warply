@@ -1,5 +1,6 @@
 //! Rendering logic for todo list components in AI blocks.
 
+use warp_core::ui::theme::color::internal_colors;
 use warpui::fonts::Properties;
 use warpui::text_layout::TextStyle;
 use warpui::{
@@ -15,21 +16,15 @@ use crate::ai::agent::icons::{gray_stop_icon, in_progress_icon, pending_icon, su
 use crate::ai::agent::todos::AIAgentTodoList;
 use crate::ai::agent::{AIAgentTodo, MessageId};
 use crate::ai::blocklist::inline_action::inline_action_icons::cancelled_icon;
-use crate::{
-    ai::{
-        agent::icons::todo_list_icon,
-        blocklist::{
-            block::{AIBlockAction, TodoListElementState},
-            inline_action::{
-                inline_action_header::{
-                    ExpandedConfig, HeaderConfig, INLINE_ACTION_HORIZONTAL_PADDING, InteractionMode,
-                },
-                inline_action_icons::icon_size,
-            },
-        },
-    },
-    appearance::Appearance,
-    ui_components::{blended_colors, icons::Icon},
+use {
+    crate::ai::agent::icons::todo_list_icon, crate::ai::blocklist::block::AIBlockAction,
+    crate::ai::blocklist::block::TodoListElementState,
+    crate::ai::blocklist::inline_action::inline_action_header::ExpandedConfig,
+    crate::ai::blocklist::inline_action::inline_action_header::HeaderConfig,
+    crate::ai::blocklist::inline_action::inline_action_header::INLINE_ACTION_HORIZONTAL_PADDING,
+    crate::ai::blocklist::inline_action::inline_action_header::InteractionMode,
+    crate::ai::blocklist::inline_action::inline_action_icons::icon_size,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons::Icon,
 };
 
 use super::WithContentItemSpacing;
@@ -104,7 +99,7 @@ pub(super) fn render_todos(
 fn render_todo(todo: &AIAgentTodo, status: TodoStatus, app: &AppContext) -> Box<dyn Element> {
     let appearance = Appearance::as_ref(app);
     let theme = appearance.theme();
-    let text_color = blended_colors::text_main(theme, theme.surface_1());
+    let text_color = internal_colors::text_main(theme, theme.surface_1());
     let icon = match status {
         TodoStatus::Pending => pending_icon(appearance),
         TodoStatus::InProgress => in_progress_icon(appearance),
@@ -134,7 +129,7 @@ fn render_todo(todo: &AIAgentTodo, status: TodoStatus, app: &AppContext) -> Box<
         let strikethrough_highlight = Highlight::new().with_text_style(
             TextStyle::new()
                 .with_show_strikethrough(true)
-                .with_foreground_color(blended_colors::neutral_5(theme)),
+                .with_foreground_color(internal_colors::neutral_5(theme)),
         );
 
         item_text = item_text.with_single_highlight(strikethrough_highlight, highlight_indices);
@@ -164,7 +159,7 @@ pub(super) fn render_completed_todo_items(
 ) -> Option<Box<dyn Element>> {
     let appearance = Appearance::as_ref(app);
     let theme = appearance.theme();
-    let sub_text_color = blended_colors::text_sub(theme, theme.surface_1());
+    let sub_text_color = internal_colors::text_sub(theme, theme.surface_1());
 
     // Create a check mark icon
     let check_icon = Container::new(

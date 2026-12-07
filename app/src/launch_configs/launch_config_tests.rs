@@ -1,14 +1,13 @@
 use std::path::PathBuf;
 
 use super::{CommandTemplate, LaunchConfig, PaneMode, PaneTemplateType, TabTemplate};
-use crate::{
-    app_state::{
-        AppState, BranchSnapshot, LeafContents, LeafSnapshot, PaneFlex, PaneNodeSnapshot,
-        SplitDirection, TabGroupSnapshot, TabSnapshot, TerminalPaneSnapshot, WindowSnapshot,
-    },
-    tab::SelectedTabColor,
-    themes::theme::AnsiColorIdentifier,
-    workspace::tab_group::TabGroupId,
+use {
+    crate::app_state::AppState, crate::app_state::BranchSnapshot, crate::app_state::LeafContents,
+    crate::app_state::LeafSnapshot, crate::app_state::PaneFlex, crate::app_state::PaneNodeSnapshot,
+    crate::app_state::SplitDirection, crate::app_state::TabGroupSnapshot,
+    crate::app_state::TabSnapshot, crate::app_state::TerminalPaneSnapshot,
+    crate::app_state::WindowSnapshot, crate::tab::SelectedTabColor,
+    crate::workspace::tab_group::TabGroupId, warp_core::ui::theme::AnsiColorIdentifier,
 };
 
 fn single_tab_snapshot(root: PaneNodeSnapshot) -> AppState {

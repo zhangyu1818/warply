@@ -18,16 +18,11 @@ use warpui::{
 };
 
 use crate::{
-    AIAgentTodoList, BlocklistAIHistoryModel,
-    ai::{
-        agent::{
-            icons::todo_list_icon,
-            todos::popup::{AgentTodosPopupEvent, AgentTodosPopupView},
-        },
-        blocklist::{BlocklistAIContextEvent, BlocklistAIContextModel, BlocklistAIHistoryEvent},
-    },
-    terminal::input::{MenuPositioning, MenuPositioningProvider},
-    ui_components::blended_colors,
+    AIAgentTodoList, BlocklistAIHistoryModel, ai::agent::icons::todo_list_icon,
+    ai::agent::todos::popup::AgentTodosPopupEvent, ai::agent::todos::popup::AgentTodosPopupView,
+    ai::blocklist::BlocklistAIContextEvent, ai::blocklist::BlocklistAIContextModel,
+    ai::blocklist::BlocklistAIHistoryEvent, terminal::input::MenuPositioning,
+    terminal::input::MenuPositioningProvider,
 };
 use warpui::fonts::{Properties, Weight};
 
@@ -219,7 +214,10 @@ impl PlanAndTodoListView {
             appearance.ui_font_family(),
             chip_font_size,
         )
-        .with_color(blended_colors::text_main(appearance.theme(), primary_color))
+        .with_color(internal_colors::text_main(
+            appearance.theme(),
+            primary_color,
+        ))
         .with_line_height_ratio(line_height_ratio)
         .with_style(Properties::default().weight(Weight::Semibold))
         .finish();

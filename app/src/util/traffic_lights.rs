@@ -1,4 +1,4 @@
-use crate::themes::theme::WarpTheme;
+use warp_core::ui::theme::WarpTheme;
 use warpui::elements::{Empty, MouseStateHandle};
 use warpui::platform::FullscreenState;
 use warpui::{AppContext, Element, WindowId};

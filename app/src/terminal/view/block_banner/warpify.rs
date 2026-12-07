@@ -1,4 +1,5 @@
 use pathfinder_color::ColorU;
+use warp_core::ui::theme::color::internal_colors;
 use warpui::{
     AppContext, Element,
     elements::{
@@ -13,14 +14,10 @@ use warpui::{
     },
 };
 
-use crate::{
-    appearance::Appearance,
-    terminal::{
-        ssh::warpify::warpify_description,
-        view::{RememberForWarpification, TerminalAction},
-    },
-    themes::theme::Fill,
-    ui_components::blended_colors,
+use {
+    crate::terminal::ssh::warpify::warpify_description,
+    crate::terminal::view::RememberForWarpification, crate::terminal::view::TerminalAction,
+    warp_core::ui::appearance::Appearance, warp_core::ui::theme::Fill,
 };
 
 use super::{BLOCK_BANNER_DESCRIPTION_MAX_HEIGHT, render_block_banner};
@@ -255,7 +252,7 @@ fn render_yes_button(
                 height: Some(36.),
                 font_size: Some(appearance.ui_font_size() + 2.),
                 font_weight: Some(Weight::Bold),
-                font_color: Some(blended_colors::text_main(
+                font_color: Some(internal_colors::text_main(
                     appearance.theme(),
                     appearance.theme().background(),
                 )),
@@ -266,7 +263,7 @@ fn render_yes_button(
             })
             .with_hovered_styles(UiComponentStyles {
                 background: Some(appearance.theme().surface_3().into()),
-                border_color: Some(blended_colors::accent(appearance.theme()).into()),
+                border_color: Some(internal_colors::accent(appearance.theme()).into()),
                 ..Default::default()
             }),
     };

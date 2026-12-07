@@ -8,11 +8,11 @@ use warp_core::command::ExitCode;
 use rand::Rng;
 use rand::{distributions::Alphanumeric, thread_rng};
 use regex::Regex;
-
-use crate::terminal::shell::ShellType;
-use crate::terminal::{
-    local_tty::shell::{DirectShellStarter, ShellStarter, ShellStarterSource},
-    shell,
+use warp_terminal::shell::ShellType;
+use {
+    crate::terminal::local_tty::shell::DirectShellStarter,
+    crate::terminal::local_tty::shell::ShellStarter,
+    crate::terminal::local_tty::shell::ShellStarterSource, warp_terminal::shell,
 };
 
 /// Returns the shell starter along with the version of the shell about to be run.

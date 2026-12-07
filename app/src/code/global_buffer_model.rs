@@ -10,11 +10,11 @@ use lsp::types::TextDocumentContentChangeEvent;
 use lsp::{LspManagerModel, LspServerLogLevel, LspServerModel};
 use string_offset::{ByteOffset, CharOffset};
 use vec1::vec1;
-use warp_core::features::FeatureFlag;
 use warp_editor::content::buffer::{Buffer, ToBufferCharOffset};
 use warp_editor::content::diff::{TextDiff, text_diff};
 use warp_editor::content::edit::PreciseDelta;
 use warp_editor::content::version::BufferVersion;
+use warp_features::FeatureFlag;
 use warp_util::content_version::ContentVersion;
 use warp_util::file::{FileId, FileLoadError, FileSaveError};
 use warp_util::host_id::HostId;
@@ -1566,7 +1566,7 @@ impl GlobalBufferModel {
                     let Some(buffer) = state.buffer.upgrade(ctx) else {
                         return;
                     };
-                    let edits: Vec<remote_server::proto::TextEdit> = delta
+                    let edits: Vec<::remote_server::proto::TextEdit> = delta
                         .precise_deltas
                         .iter()
                         .map(|d| {
@@ -1575,7 +1575,7 @@ impl GlobalBufferModel {
                                 .as_ref(ctx)
                                 .text_in_range(d.resolved_range.clone())
                                 .into_string();
-                            remote_server::proto::TextEdit {
+                            ::remote_server::proto::TextEdit {
                                 start_offset: d.replaced_range.start.as_usize() as u64,
                                 end_offset: d.replaced_range.end.as_usize() as u64,
                                 text,
@@ -1766,7 +1766,7 @@ impl GlobalBufferModel {
     pub fn apply_client_edit(
         &mut self,
         file_id: FileId,
-        edits: &[super::super::remote_server::proto::TextEdit],
+        edits: &[::remote_server::proto::TextEdit],
         expected_server_version: ContentVersion,
         new_client_version: ContentVersion,
         ctx: &mut ModelContext<Self>,

@@ -17,8 +17,10 @@ use crate::ai::blocklist::inline_action::inline_action_header::{
     self, INLINE_ACTION_HORIZONTAL_PADDING, INLINE_ACTION_VERTICAL_PADDING,
 };
 use crate::ai::blocklist::inline_action::inline_action_icons::icon_size;
-use crate::ai::document::ai_document_model::{AIDocumentId, AIDocumentModel, AIDocumentVersion};
-
+use {
+    crate::ai::document::ai_document_model::AIDocumentModel, ai::document::AIDocumentId,
+    ai::document::AIDocumentVersion,
+};
 pub struct CreateOrEditDocumentAction {
     document_id: AIDocumentId,
     document_title: String,

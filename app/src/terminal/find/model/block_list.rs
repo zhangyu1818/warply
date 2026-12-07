@@ -4,20 +4,16 @@ use std::{collections::HashMap, iter, ops::RangeInclusive};
 use itertools::Itertools;
 use warpui::{AppContext, EntityId, units::Lines};
 
-use crate::terminal::{
-    GridType,
-    model::{
-        block::Block,
-        blocks::{
-            BlockHeight, BlockHeightItem, BlockHeightSummary, BlockList, RichContentItem,
-            TotalIndex,
-        },
-        find::{FindConfig, RegexDFAs},
-        index::Point,
-        terminal_model::{BlockIndex, BlockSortDirection},
-    },
-};
 use crate::view_components::find::FindDirection;
+use {
+    crate::terminal::GridType, crate::terminal::model::block::Block,
+    crate::terminal::model::blocks::BlockHeight, crate::terminal::model::blocks::BlockHeightItem,
+    crate::terminal::model::blocks::BlockHeightSummary, crate::terminal::model::blocks::BlockList,
+    crate::terminal::model::blocks::RichContentItem, crate::terminal::model::blocks::TotalIndex,
+    crate::terminal::model::index::Point,
+    crate::terminal::model::terminal_model::BlockSortDirection, regex_dfas::FindConfig,
+    regex_dfas::RegexDFAs, warp_terminal::model::BlockIndex,
+};
 
 use super::{
     FindOptions,

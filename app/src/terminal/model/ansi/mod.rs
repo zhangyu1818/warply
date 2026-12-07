@@ -21,10 +21,10 @@ use itertools::Itertools;
 pub use warp_terminal::model::ansi::control_sequence_parameters::*;
 use warp_terminal::model::{KeyboardModes, KeyboardModesApplyBehavior};
 
-use crate::features::FeatureFlag;
 use crate::terminal::model::completions::{ShellCompletion, ShellCompletionUpdate};
-use crate::terminal::model::escape_sequences::C0;
 use crate::terminal::model::index::VisibleRow;
+use warp_features::FeatureFlag;
+use warp_terminal::model::escape_sequences::C0;
 
 use crate::terminal::model::iterm_image::parse_iterm_image_metadata;
 
@@ -213,12 +213,11 @@ fn parse_number(input: &[u8]) -> Option<u8> {
     let mut num: u8 = 0;
     for c in input {
         let c = *c as char;
-        if let Some(digit) = c.to_digit(10) {
+        {
+            let digit = c.to_digit(10)?;
             num = num
                 .checked_mul(10)
                 .and_then(|v| v.checked_add(digit as u8))?
-        } else {
-            return None;
         }
     }
     Some(num)

@@ -6,13 +6,13 @@ use warpui::{
     ui_components::components::{Coords, UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    appearance::Appearance,
-    editor::{EditorView, Event as EditorEvent, SingleLineEditorOptions, TextOptions},
-    settings::log_setting_result,
-    settings_view::features_page::render_group,
-    terminal::session_settings::*,
-    view_components::{Dropdown, DropdownItem, dropdown::TOP_MENU_BAR_HEIGHT},
+use {
+    crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::SingleLineEditorOptions, crate::editor::TextOptions,
+    crate::settings::log_setting_result, crate::settings_view::features_page::render_group,
+    crate::terminal::session_settings::*, crate::view_components::Dropdown,
+    crate::view_components::DropdownItem, crate::view_components::dropdown::TOP_MENU_BAR_HEIGHT,
+    warp_core::ui::appearance::Appearance,
 };
 
 #[derive(Clone, Debug)]

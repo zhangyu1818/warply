@@ -16,23 +16,6 @@ use super::search_results_common::{
 };
 use crate::ai::blocklist::TextLocation;
 use crate::ai::{
-    agent::FileContext,
-    blocklist::{
-        action_model::AIActionStatus,
-        block::{
-            find::FindState,
-            secret_redaction::SecretRedactionState,
-            view_impl::{
-                FindContext, WithContentItemSpacing,
-                output::{
-                    LinkActionConstructors, RenderContext, RenderReadFileArg,
-                    render_read_files_text,
-                },
-            },
-        },
-    },
-};
-use crate::ai::{
     agent::icons::yellow_running_icon,
     blocklist::inline_action::{
         inline_action_header::{
@@ -42,10 +25,22 @@ use crate::ai::{
     },
 };
 use crate::terminal::view::RichContentLink;
-use crate::terminal::{ShellLaunchData, find::TerminalFindModel};
 use crate::util::link_detection::{
     DetectedLinkType, DetectedLinksState, LinkLocation, detect_links,
 };
+use {
+    crate::ai::blocklist::action_model::AIActionStatus,
+    crate::ai::blocklist::block::find::FindState,
+    crate::ai::blocklist::block::secret_redaction::SecretRedactionState,
+    crate::ai::blocklist::block::view_impl::FindContext,
+    crate::ai::blocklist::block::view_impl::WithContentItemSpacing,
+    crate::ai::blocklist::block::view_impl::output::LinkActionConstructors,
+    crate::ai::blocklist::block::view_impl::output::RenderContext,
+    crate::ai::blocklist::block::view_impl::output::RenderReadFileArg,
+    crate::ai::blocklist::block::view_impl::output::render_read_files_text,
+    ai::agent::action_result::FileContext,
+};
+use {crate::terminal::find::TerminalFindModel, warp_terminal::shell::ShellLaunchData};
 
 pub enum SearchCodebaseViewEvent {
     OpenLinkTooltip {

@@ -1,6 +1,6 @@
 use crate::launch_configs::launch_config::LaunchConfig;
-use crate::{appearance::Appearance, ui_components::icons::Icon};
 use fuzzy_match::FuzzyMatchResult;
+use warp_core::ui::{appearance::Appearance, icons::Icon};
 
 use crate::search::command_palette::mixer::CommandPaletteItemAction;
 use crate::search::command_palette::render_util::render_search_item_icon;

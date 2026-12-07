@@ -1,22 +1,21 @@
-use crate::appearance::Appearance;
 use crate::editor::{
     EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys, SingleLineEditorOptions,
     TextOptions,
 };
 use crate::settings::InputModeSettings;
-use crate::ui_components::{blended_colors, icons::Icon};
 use serde::Serialize;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons::Icon;
+use warp_core::ui::theme::color::internal_colors;
 
-use crate::themes::theme::Fill;
 use pathfinder_color::ColorU;
+use warp_core::ui::theme::Fill;
 use warpui::elements::{ChildAnchor, OffsetPositioning, Radius, SavePosition, Shrinkable};
 use warpui::keymap::EditableBinding;
 use warpui::ui_components::components::UiComponent;
-pub use warpui::{
-    AppContext,
-    accessibility::{AccessibilityContent, WarpA11yRole},
-    elements::{ParentElement as _, Stack},
-    geometry::vector::vec2f,
+use warpui::{
+    AppContext, accessibility::AccessibilityContent, accessibility::WarpA11yRole,
+    elements::ParentElement as _, elements::Stack, geometry::vector::vec2f,
 };
 use warpui::{
     Entity, SingletonEntity, TypedActionView, View,
@@ -309,7 +308,7 @@ impl<T: FindModel + Entity<Event = FindEvent> + 'static> Find<T> {
                 "Scanning...".to_string()
             };
             return Text::new_inline(label, appearance.ui_font_family(), FIND_EDITOR_FONT_SIZE)
-                .with_color(blended_colors::text_sub(
+                .with_color(internal_colors::text_sub(
                     appearance.theme(),
                     appearance.theme().surface_1(),
                 ))
@@ -324,7 +323,7 @@ impl<T: FindModel + Entity<Event = FindEvent> + 'static> Find<T> {
         };
         let label = format!("{}/{}", index, model.match_count());
         Text::new_inline(label, appearance.ui_font_family(), FIND_EDITOR_FONT_SIZE)
-            .with_color(blended_colors::text_sub(
+            .with_color(internal_colors::text_sub(
                 appearance.theme(),
                 appearance.theme().surface_1(),
             ))

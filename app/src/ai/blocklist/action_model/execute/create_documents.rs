@@ -1,17 +1,14 @@
 use warpui::{Entity, ModelContext, ModelHandle, SingletonEntity};
 
-use crate::{
-    ai::{
-        agent::{
-            AIAgentAction, AIAgentActionType, CreateDocumentsRequest, CreateDocumentsResult,
-            DocumentContext, conversation::AIConversationId,
-        },
-        artifacts::Artifact,
-        blocklist::BlocklistAIHistoryModel,
-        document::ai_document_model::{AIDocumentModel, AIDocumentVersion},
-    },
-    notebooks::editor::model::FileLinkResolutionContext,
-    terminal::model::session::active_session::ActiveSession,
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::artifacts::Artifact,
+    crate::ai::blocklist::BlocklistAIHistoryModel,
+    crate::ai::document::ai_document_model::AIDocumentModel,
+    crate::notebooks::editor::model::FileLinkResolutionContext,
+    crate::terminal::model::session::active_session::ActiveSession,
+    ai::agent::action::AIAgentActionType, ai::agent::action::CreateDocumentsRequest,
+    ai::agent::action_result::CreateDocumentsResult, ai::agent::action_result::DocumentContext,
+    ai::document::AIDocumentVersion, ai_types::AIConversationId,
 };
 
 use super::{ActionExecution, AnyActionExecution, ExecuteActionInput};

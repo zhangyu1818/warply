@@ -2,9 +2,9 @@ use crate::Appearance;
 use crate::ai::execution_profiles::{AIExecutionProfile, ActionPermission};
 use crate::editor::EditorView;
 use crate::settings::AISettings;
-use crate::ui_components::icons::Icon;
 use crate::view_components::{Dropdown, SubmittableTextInput};
 use pathfinder_geometry::vector::vec2f;
+use warp_core::ui::icons::Icon;
 use warpui::elements::Hoverable;
 use warpui::elements::MouseStateHandle;
 use warpui::elements::{

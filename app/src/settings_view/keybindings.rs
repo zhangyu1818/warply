@@ -11,7 +11,6 @@ use crate::search_bar::SearchBar;
 use crate::util::bindings::{
     filter_bindings_including_keystroke, reset_keybinding_to_default, set_custom_keybinding,
 };
-use crate::{appearance::Appearance, themes};
 use crate::{
     editor::EditorView, keyboard::write_custom_keybinding, util::bindings::CommandBinding,
 };
@@ -22,6 +21,7 @@ use crate::{
     keyboard::UserDefinedKeybinding,
 };
 use itertools::Itertools;
+use warp_core::ui::appearance::Appearance;
 
 use warp_core::ui::theme::color::internal_colors;
 use warpui::{
@@ -279,7 +279,7 @@ impl KeybindingRow {
                 if has_conflicting_binding {
                     keyshortcut = keyshortcut.with_style(UiComponentStyles {
                         border_width: Some(2.),
-                        border_color: Some(themes::theme::Fill::warn().into()),
+                        border_color: Some(warp_core::ui::theme::Fill::warn().into()),
                         ..Default::default()
                     });
                 }
@@ -386,8 +386,8 @@ impl KeybindingRow {
         &self,
         appearance: &Appearance,
         state: &MouseState,
-    ) -> themes::theme::Fill {
-        let main_text_color: themes::theme::Fill = appearance
+    ) -> warp_core::ui::theme::Fill {
+        let main_text_color: warp_core::ui::theme::Fill = appearance
             .theme()
             .main_text_color(appearance.theme().surface_2());
 
@@ -885,7 +885,7 @@ fn render_columns(
 fn render_button(
     text: &'static str,
     appearance: &Appearance,
-    line_color: themes::theme::Fill,
+    line_color: warp_core::ui::theme::Fill,
 ) -> Box<dyn Element> {
     Container::new(
         Text::new_inline(text, appearance.ui_font_family(), appearance.ui_font_size())

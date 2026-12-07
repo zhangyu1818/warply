@@ -15,8 +15,6 @@ use crate::integration_testing::view_getters::single_terminal_view_for_tab;
 use crate::integration_testing::{
     block::assert_num_blocks_in_model, terminal::assert_active_block_input_is_empty,
 };
-use crate::terminal::model::terminal_model::BlockIndex;
-use crate::terminal::shell::ShellType;
 use crate::{
     cmd_or_ctrl_shift, integration_testing::terminal::validate_block_output_on_finished_block,
 };
@@ -30,6 +28,8 @@ use crate::{
     },
     terminal::input::InputSuggestionsMode,
 };
+use warp_terminal::model::BlockIndex;
+use warp_terminal::shell::ShellType;
 
 use super::{
     PYTHON_PROMPT_READY, assert_active_block_output_for_single_terminal_in_tab,
@@ -77,7 +77,7 @@ pub fn open_context_menu_for_selected_block() -> Vec<TestStep> {
 /// with results.
 pub fn run_completer(tab_index: usize, input_text: impl Into<String>) -> TestStep {
     let input_text = input_text.into();
-    new_step_with_default_assertions(&format!("Type {} and hit tab", &input_text))
+    new_step_with_default_assertions(&format!("Type {input_text} and hit tab"))
         .with_typed_characters(&[&input_text])
         .with_keystrokes(&["tab"])
         .set_timeout(Duration::from_secs(2))

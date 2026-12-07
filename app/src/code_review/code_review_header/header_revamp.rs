@@ -15,7 +15,7 @@ use warpui::elements::{
 };
 use warpui::{Element, ViewHandle};
 
-use crate::appearance::Appearance;
+use warp_core::ui::appearance::Appearance;
 
 use super::CodeReviewHeader;
 

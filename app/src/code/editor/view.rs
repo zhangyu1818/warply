@@ -17,15 +17,6 @@ use crate::code::{
     DiffResult, NoopCommentEditorProvider, NoopFindReferencesCardProvider,
     ShowCommentEditorProvider, ShowFindReferencesCardProvider, editor::EditorReviewComment,
 };
-use crate::{
-    appearance::Appearance,
-    code_review::comments::{CommentId, CommentOrigin},
-    editor::InteractionState,
-    features::FeatureFlag,
-    notebooks::editor::rich_text_styles,
-    settings::{AppEditorSettings, CodeEditorLineNumberMode, FontSettings},
-    view_components::find::FindDirection,
-};
 use ai::diff_validation::DiffDelta;
 use lazy_static::lazy_static;
 use num_traits::SaturatingSub;
@@ -82,6 +73,13 @@ use warpui::{
     prelude::RectF,
     text::point::Point,
     units::Pixels,
+};
+use {
+    crate::code_review::comments::CommentId, crate::code_review::comments::CommentOrigin,
+    crate::editor::InteractionState, crate::notebooks::editor::rich_text_styles,
+    crate::settings::AppEditorSettings, crate::settings::CodeEditorLineNumberMode,
+    crate::settings::FontSettings, crate::view_components::find::FindDirection,
+    warp_core::ui::appearance::Appearance, warp_features::FeatureFlag,
 };
 
 mod actions;

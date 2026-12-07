@@ -1,9 +1,9 @@
 use serde::Serialize;
 use warpui::{Element, elements::MouseStateHandle};
 
-use crate::{
-    appearance::Appearance,
-    terminal::view::{InlineBannerId, TerminalAction},
+use {
+    crate::terminal::view::InlineBannerId, crate::terminal::view::TerminalAction,
+    warp_core::ui::appearance::Appearance,
 };
 
 use super::{

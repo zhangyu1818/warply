@@ -12,11 +12,14 @@ use warp_core::execution_mode::AppExecutionMode;
 use warpui::{AppContext, ModelHandle, SingletonEntity};
 
 use super::{HookRuntime, RunSurface};
-use crate::ai::agent::conversation::AIConversationId;
-use crate::ai::agent::{AIAgentAction, AIAgentActionResultType, CancellationReason};
 use crate::ai::blocklist::BlocklistAIHistoryModel;
-use crate::ai::llms::LLMId;
 use crate::terminal::model::session::active_session::ActiveSession;
+use ai::llm_id::LLMId;
+use ai_types::AIConversationId;
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::agent::CancellationReason,
+    ai::agent::action_result::AIAgentActionResultType,
+};
 
 /// Where the boundary fired from, as far as the envelope builders need to know.
 pub(crate) struct EnvelopeSite<'a> {

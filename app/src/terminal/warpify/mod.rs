@@ -5,7 +5,7 @@ pub mod trigger_state;
 
 use crate::ASSETS;
 use crate::terminal::model::terminal_model::SubshellInitializationInfo;
-use crate::terminal::shell::ShellType;
+use warp_terminal::shell::ShellType;
 use warpui::AssetProvider;
 
 #[derive(Debug)]
@@ -107,10 +107,7 @@ fn replace_template_chars_with_arguments(
     for argument in arguments {
         let template_i = templated_bytes.iter().position(|b| b == &TEMPLATE_CHAR);
         if let Some(template_i) = template_i {
-            templated_bytes.splice(
-                template_i..template_i + 1,
-                argument.into_bytes().into_iter(),
-            );
+            templated_bytes.splice(template_i..template_i + 1, argument.into_bytes());
         } else {
             debug_assert!(
                 false,

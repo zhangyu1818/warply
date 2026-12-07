@@ -1,13 +1,11 @@
-use crate::{
-    ai::agent::{CurrentHead, DiffBase},
-    code::{
-        buffer_location::LocalOrRemotePath,
-        editor::{EditorReviewComment, line::EditorLineLocation},
-    },
-};
 use chrono::{DateTime, Local};
 use std::fmt::{Display, Formatter};
 use warp_editor::render::model::LineCount;
+use {
+    crate::ai::agent::CurrentHead, crate::ai::agent::DiffBase,
+    crate::code::editor::EditorReviewComment, crate::code::editor::line::EditorLineLocation,
+    warp_util::local_or_remote_path::LocalOrRemotePath,
+};
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub enum CommentOrigin {

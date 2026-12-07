@@ -1,5 +1,6 @@
 //! Renders the AI block "header", which includes a version of the AI "prompt" as it was rendered
 //! when the query was submitted.
+use warp_core::ui::theme::color::internal_colors;
 use warpui::EntityId;
 use warpui::elements::MouseStateHandle;
 use warpui::elements::{ChildView, Hoverable, SavePosition};
@@ -13,16 +14,15 @@ use warpui::{
 };
 
 use crate::ai::agent::AIAgentExchangeId;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::{
     get_ai_block_overflow_menu_element_position_id, get_attached_blocks_chip_element_position_id,
 };
-use crate::appearance::Appearance;
 use crate::terminal::block_list_element::render_hoverable_block_button;
 use crate::terminal::view::{TerminalAction, WARP_PROMPT_HEIGHT_LINES};
-use crate::ui_components::blended_colors;
-use crate::ui_components::icons::Icon;
 use crate::view_components::action_button::ActionButton;
+use ai_types::AIConversationId;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons::Icon;
 use warpui::elements::Icon as ElementIcon;
 
 /// Data required to render the AI block header.
@@ -113,7 +113,7 @@ fn render_attached_context_chip(
     let appearance = Appearance::as_ref(app);
     let theme = appearance.theme();
     let font_size = prompt_font_size(appearance);
-    let block_count_color = blended_colors::text_sub(theme, theme.background());
+    let block_count_color = internal_colors::text_sub(theme, theme.background());
 
     SavePosition::new(
         Hoverable::new(attached_context_chip_mouse_state, |_state| {

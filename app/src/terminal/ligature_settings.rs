@@ -1,6 +1,5 @@
-use crate::features::FeatureFlag;
-
 use settings::{Setting, SupportedPlatforms, macros::define_settings_group};
+use warp_features::FeatureFlag;
 use warpui::{AppContext, SingletonEntity};
 
 define_settings_group!(LigatureSettings, settings: [

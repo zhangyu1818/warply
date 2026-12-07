@@ -49,18 +49,20 @@ use crate::terminal::view::{TerminalDropTargetData, TerminalView};
 use crate::ui_components::item_highlight::{ImageOrIcon, ItemHighlightState};
 #[cfg(feature = "local_fs")]
 use crate::util::file::external_editor::EditorSettings;
-use crate::util::openable_file_type::{EditorLayout, FileTarget, is_file_content_binary};
 #[cfg(feature = "local_fs")]
 use crate::util::openable_file_type::{
     resolve_file_target_to_open_in_warp, resolve_file_target_with_editor_choice,
 };
-use crate::{
-    appearance::Appearance,
-    menu::{Menu, MenuItem, MenuItemFields},
-    ui_components::icons::Icon,
-};
-use warp_core::HostId;
 use warp_core::ui::theme::{Fill, color::internal_colors};
+use warp_util::host_id::HostId;
+use {
+    crate::menu::Menu, crate::menu::MenuItem, crate::menu::MenuItemFields,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons::Icon,
+};
+use {
+    crate::util::openable_file_type::EditorLayout, crate::util::openable_file_type::FileTarget,
+    warp_util::file_type::is_file_content_binary,
+};
 
 mod editing;
 mod render;
@@ -371,8 +373,8 @@ impl FileTreeView {
             // workspace via `set_remote_root_directories`.
             let existing_remote_ids: Vec<_> = self
                 .root_directories
-                .iter()
-                .filter_map(|(_, root_dir)| {
+                .values()
+                .filter_map(|root_dir| {
                     let host_id = root_dir.remote_host_id.as_ref()?;
                     Some(repo_metadata::RemoteRepositoryIdentifier::new(
                         host_id.clone(),
@@ -1448,7 +1450,7 @@ impl FileTreeView {
         target_item: &FileTreeEntryState,
         ctx: &mut ViewContext<Self>,
     ) {
-        use crate::remote_server::manager::RemoteServerManager;
+        use ::remote_server::manager::RemoteServerManager;
 
         let Some(root_dir) = self.root_directories.get(root_path) else {
             return;

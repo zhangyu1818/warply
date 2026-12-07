@@ -1,4 +1,6 @@
 use settings::Setting as _;
+#[cfg(target_os = "macos")]
+use warp_core::channel::{Channel, ChannelState};
 use warpui::{
     AddSingletonModel, AppContext, AssetProvider, Entity, ModelContext, SingletonEntity,
     fonts::FamilyId,
@@ -11,25 +13,22 @@ mod macos_app_icon {
         base::{id, nil},
     };
     pub use objc::{class, msg_send, sel, sel_impl};
-    pub use warp_core::channel::{Channel, ChannelState};
     pub use warpui::platform::mac::{AutoreleasePoolGuard, make_nsstring};
 
     pub use crate::settings::app_icon::{AppIcon, AppIconSettings, AppIconSettingsChangedEvent};
 }
 use macos_app_icon::*;
 
-use crate::{
-    ASSETS,
-    settings::{
-        FontSettings, FontSettingsChangedEvent, MonospaceFontSize, Settings, ThemeSettings,
-        active_theme_kind,
-    },
-    themes::theme::{ThemeKind, WarpTheme},
+use {
+    crate::ASSETS, crate::settings::FontSettings, crate::settings::FontSettingsChangedEvent,
+    crate::settings::MonospaceFontSize, crate::settings::Settings, crate::settings::ThemeSettings,
+    crate::settings::active_theme_kind, crate::themes::theme::ThemeKind,
+    warp_core::ui::theme::WarpTheme,
 };
 
 use anyhow::anyhow;
 
-pub use warp_core::ui::appearance::{Appearance, AppearanceEvent};
+use warp_core::ui::appearance::Appearance;
 
 /// Manages the state of the app-wide Appearance settings, it is responsible
 /// for 1) listening to settings changes and update the underlying Appearance

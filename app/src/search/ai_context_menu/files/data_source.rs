@@ -6,7 +6,6 @@ use crate::search::async_snapshot_data_source::AsyncSnapshotDataSource;
 use crate::search::data_source::{Query, QueryResult};
 use crate::search::files::model::FileSearchModel;
 use crate::search::files::search_item::FileSearchResult;
-use crate::search::mixer::{BoxFuture, DataSourceRunErrorWrapper};
 use crate::workspace::ActiveSession;
 use futures_lite::future::yield_now;
 use fuzzy_match::FuzzyMatchResult;
@@ -17,6 +16,7 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use warpui::{AppContext, SingletonEntity};
+use {crate::search::mixer::DataSourceRunErrorWrapper, warpui::r#async::BoxFuture};
 
 const MAX_RESULTS: usize = 200;
 
@@ -182,11 +182,7 @@ async fn fuzzy_match_files_zero_state(
 
             if is_git_changed || is_recently_opened {
                 let rank = recency_index.get(&item.path).copied().unwrap_or(0);
-                let recency_bonus = if max_recency > 0 {
-                    (30 * rank / max_recency) as i64
-                } else {
-                    0
-                };
+                let recency_bonus = (30 * rank).checked_div(max_recency).unwrap_or(0) as i64;
                 let base_score = if is_git_changed { 10000 } else { 0 };
                 let match_result = FuzzyMatchResult {
                     score: base_score + recency_bonus,
@@ -248,11 +244,7 @@ async fn fuzzy_match_files_query(
 
                 // Add a recency bonus, capped at 30.
                 let rank = recency_index.get(&item.path).copied().unwrap_or(0);
-                let recency_bonus = if max_recency > 0 {
-                    (30 * rank / max_recency) as i64
-                } else {
-                    0
-                };
+                let recency_bonus = (30 * rank).checked_div(max_recency).unwrap_or(0) as i64;
 
                 match_result.score += recency_bonus;
 

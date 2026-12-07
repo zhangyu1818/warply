@@ -204,7 +204,7 @@ struct ShellCommandExecutionContext {
     command: String,
     current_dir_path: Option<String>,
     environment_variables: Option<HashMap<String, String>>,
-    shell_type: crate::terminal::shell::ShellType,
+    shell_type: warp_terminal::shell::ShellType,
 }
 
 impl CurrentPrompt {

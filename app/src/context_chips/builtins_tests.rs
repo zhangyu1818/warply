@@ -1,15 +1,12 @@
 use std::sync::Arc;
 
-use crate::{
-    context_chips::context_chip::GeneratorContext,
-    terminal::model::{
-        block::BlockMetadata,
-        session::{
-            BootstrapSessionType, Session, SessionInfo,
-            command_executor::testing::TestCommandExecutor,
-        },
-    },
-    terminal::shell::ShellType,
+use {
+    crate::context_chips::context_chip::GeneratorContext,
+    crate::terminal::model::block::BlockMetadata,
+    crate::terminal::model::session::BootstrapSessionType,
+    crate::terminal::model::session::Session, crate::terminal::model::session::SessionInfo,
+    crate::terminal::model::session::command_executor::testing::TestCommandExecutor,
+    warp_terminal::shell::ShellType,
 };
 
 #[test]

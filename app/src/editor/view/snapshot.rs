@@ -13,7 +13,6 @@ use parking_lot::Mutex;
 use pathfinder_geometry::vector::Vector2F;
 
 use anyhow::Result;
-use core::f32;
 use instant::Instant;
 use rayon::prelude::*;
 use std::borrow::Cow;

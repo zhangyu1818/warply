@@ -8,14 +8,11 @@ use warp_util::{
 };
 use warpui::{AppContext, Entity, ModelContext, ModelHandle};
 
-use crate::{
-    ai::execution_context::AiExecutionContext,
-    terminal::{
-        ShellLaunchData,
-        model::session::SessionsEvent,
-        model_events::{ModelEvent, ModelEventDispatcher},
-        shell::ShellType,
-    },
+use {
+    crate::ai::execution_context::AiExecutionContext,
+    crate::terminal::model::session::SessionsEvent, crate::terminal::model_events::ModelEvent,
+    crate::terminal::model_events::ModelEventDispatcher, warp_terminal::shell::ShellLaunchData,
+    warp_terminal::shell::ShellType,
 };
 
 use super::{Session, SessionType, Sessions};

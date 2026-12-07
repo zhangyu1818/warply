@@ -1,8 +1,8 @@
 use enum_iterator::Sequence;
 use serde::{Deserialize, Serialize};
-use warp_core::{
-    channel::{Channel, ChannelState},
-    settings::{SupportedPlatforms, macros::define_settings_group},
+use {
+    settings::SupportedPlatforms, settings::macros::define_settings_group,
+    warp_core::channel::Channel, warp_core::channel::ChannelState,
 };
 
 /// The app icon to use (mac-only).

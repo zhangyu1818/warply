@@ -7,22 +7,22 @@ use super::{
     position_id_for_cached_point, snapshot::ViewSnapshot,
 };
 use super::{LocalDrawableSelectionData, ReplicaId, position_id_for_cursor};
-use crate::appearance::Appearance;
 use crate::editor::accept_autosuggestion_keybinding_view::{
     AUTOSUGGESTION_HINT_MINIMUM_HEIGHT, AcceptAutosuggestionKeybinding,
 };
 use crate::editor::autosuggestion_ignore_view::AutosuggestionIgnore;
 use crate::editor::position_id_for_first_cursor;
 use crate::settings::CursorDisplayType;
-use crate::ui_components::blended_colors;
-use crate::ui_components::icons::Icon;
 use itertools::Itertools;
 use pathfinder_geometry::{
     rect::RectF,
     vector::{Vector2F, vec2f},
 };
 use vim::vim::{MotionType, VimMode};
+use warp_core::ui::appearance::Appearance;
 use warp_core::ui::appearance::DEFAULT_UI_FONT_SIZE;
+use warp_core::ui::icons::Icon;
+use warp_core::ui::theme::color::internal_colors;
 use warp_util::user_input::UserInput;
 use warpui::ViewHandle;
 use warpui::event::KeyState;
@@ -33,7 +33,6 @@ use warpui::text_selection_utils::{
 use warpui::{event::ModifiersState, text_layout::ComputeBaselinePositionArgs};
 
 use crate::editor::view::AutosuggestionLocation;
-use crate::themes::theme::Fill;
 use smallvec::SmallVec;
 use std::collections::HashMap;
 use std::{
@@ -42,6 +41,7 @@ use std::{
     sync::{Arc, Mutex},
     time::Duration,
 };
+use warp_core::ui::theme::Fill;
 use warpui::{
     AppContext, SingletonEntity, TaskId,
     elements::{
@@ -1432,7 +1432,7 @@ impl EditorElement {
             let appearance = Appearance::as_ref(ctx);
             Some(
                 self.render_cycle_next_command_hint(warp_core::ui::theme::Fill::Solid(
-                    blended_colors::semantic_text_disabled(appearance.theme()),
+                    internal_colors::semantic_text_disabled(appearance.theme()),
                 )),
             )
         } else {
