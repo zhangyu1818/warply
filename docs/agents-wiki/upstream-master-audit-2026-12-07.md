@@ -54,7 +54,7 @@ These five were listed under "Port Candidates" in `upstream-master-audit-2026-06
 
 ### `18e85d520` Make StandardizedPath::strip_prefix component-aware (#11936) — ported as `ce5278b03`
 
-`strip_prefix` matched raw bytes, so `/repo` stripped `/repository/` and returned `s/foo.rs`. It now gates on the component-aware `starts_with` and slices at the base length. Applies cleanly. `cargo nextest run -p warp_util`: 83 passed.
+`strip_prefix` matched raw bytes, so for `/repository/foo.rs` a base of `/repo` returned `sitory/foo.rs`. It now gates on the component-aware `starts_with` and slices at the base length. Applies cleanly. `cargo nextest run -p warp_util`: 83 passed.
 
 ### `5bee7a759` Fix "cannot detect diffs" error (#12126) — adapted, ported as `0c25efa20`
 
