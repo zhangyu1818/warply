@@ -291,6 +291,10 @@ impl DiffMode {
 /// and changes against the main branch.
 #[derive(Clone, Default)]
 enum InternalDiffState {
+    /// Repo detection has been kicked off but hasn't completed yet.
+    /// We don't yet know whether the path is inside a git repository, so this is
+    /// surfaced as a loading state rather than a premature "not a repository" verdict.
+    Detecting,
     #[default]
     NotInRepository,
     Loading,
@@ -419,7 +423,11 @@ impl LocalDiffStateModel {
         let model = Self {
             #[cfg(feature = "local_fs")]
             repository: None,
-            state: InternalDiffState::default(),
+            state: if repo_path.is_some() {
+                InternalDiffState::Detecting
+            } else {
+                InternalDiffState::NotInRepository
+            },
             #[cfg(feature = "local_fs")]
             subscriber_id: None,
             mode: DiffMode::default(),
@@ -444,6 +452,9 @@ impl LocalDiffStateModel {
 
                 ctx.spawn(fut, move |me, repo_path_opt, ctx| {
                     me.maybe_set_new_active_repository(repo_path_opt.as_deref(), ctx);
+                    if me.repository.is_none() {
+                        me.state = InternalDiffState::NotInRepository;
+                    }
                 });
             }
         }
@@ -479,8 +490,8 @@ impl LocalDiffStateModel {
 
     pub fn get(&self) -> DiffState {
         match &self.state {
+            InternalDiffState::Detecting | InternalDiffState::Loading => DiffState::Loading,
             InternalDiffState::NotInRepository => DiffState::NotInRepository,
-            InternalDiffState::Loading => DiffState::Loading,
             InternalDiffState::Loaded(diffs) => match &diffs.changes {
                 Ok(_) => DiffState::Loaded,
                 Err(err) => DiffState::Error(err.clone()),
