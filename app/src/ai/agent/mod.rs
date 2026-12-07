@@ -815,7 +815,6 @@ impl<'a> std::fmt::Display for MarkdownActionResult<'a> {
                 ai::agent::action_result::RequestCommandOutputResult::Completed {
                     command,
                     output,
-                    exit_code: _,
                     ..
                 } => {
                     write!(

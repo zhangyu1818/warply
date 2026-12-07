@@ -491,11 +491,7 @@ fn detect_nvm_installed() -> bool {
         }
     }
 
-    if in_path("nvm") {
-        return true;
-    }
-
-    false
+    in_path("nvm")
 }
 
 fn list_nvm_versions() -> Vec<String> {

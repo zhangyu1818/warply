@@ -130,7 +130,7 @@ impl AgentConversationsModel {
             .values()
             .map(|conversation| entry::entry_for_conversation(conversation, history_model))
             .collect();
-        entries.sort_by(|a, b| b.display.last_updated.cmp(&a.display.last_updated));
+        entries.sort_by_key(|entry| std::cmp::Reverse(entry.display.last_updated));
         entries
     }
 

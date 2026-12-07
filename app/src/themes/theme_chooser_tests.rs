@@ -1,4 +1,3 @@
-use settings::Setting as _;
 use warpui::{App, ViewHandle, platform::WindowStyle};
 
 use {

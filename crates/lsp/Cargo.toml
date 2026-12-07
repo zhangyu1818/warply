@@ -19,7 +19,6 @@ async-fs = { workspace = true }
 async-process = { workspace = true }
 chrono = { workspace = true }
 command.workspace = true
-env_logger = { workspace = true }
 futures = { workspace = true }
 globset = { workspace = true }
 http_client = { workspace = true }
@@ -28,7 +27,6 @@ itertools.workspace = true
 jsonrpc.workspace = true
 log = { workspace = true }
 lsp-types = "0.97.0"
-nix = { workspace = true }
 node_runtime = { workspace = true }
 repo_metadata.workspace = true
 serde = { workspace = true, features = ["derive"] }
@@ -43,3 +41,9 @@ url = "2"
 warp_core = { workspace = true }
 warp_util.workspace = true
 warpui.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+nix = { workspace = true }
+
+[dev-dependencies]
+env_logger = { workspace = true }

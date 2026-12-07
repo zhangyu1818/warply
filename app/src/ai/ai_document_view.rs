@@ -180,11 +180,11 @@ impl AIDocumentView {
                                 me.document_version = *version;
                                 me.refresh(ctx);
                             }
-                            AIDocumentUpdateSource::Restoration => {
-                                if *version == me.document_version {
-                                    me.document_version = *version;
-                                    me.refresh(ctx);
-                                }
+                            AIDocumentUpdateSource::Restoration
+                                if *version == me.document_version =>
+                            {
+                                me.document_version = *version;
+                                me.refresh(ctx);
                             }
                             _ => {}
                         }

@@ -1683,16 +1683,14 @@ impl AIBlock {
                             base_branch,
                         },
                     ..
-                } => {
-                    if self.model.is_restored() {
-                        self.handle_insert_code_review_comments(
-                            id.clone(),
-                            repo_path,
-                            comments,
-                            base_branch.as_deref(),
-                            ctx,
-                        );
-                    }
+                } if self.model.is_restored() => {
+                    self.handle_insert_code_review_comments(
+                        id.clone(),
+                        repo_path,
+                        comments,
+                        base_branch.as_deref(),
+                        ctx,
+                    );
                 }
                 _ => (),
             }
@@ -2187,10 +2185,10 @@ impl AIBlock {
                         entrypoint: *entrypoint,
                     });
                 }
-                CodeDiffViewEvent::LoadedDiffs => {
-                    if me.model.request_type(ctx).is_passive_code_diff() {
-                        ctx.emit(AIBlockEvent::PassiveCodeDiffLoaded);
-                    }
+                CodeDiffViewEvent::LoadedDiffs
+                    if me.model.request_type(ctx).is_passive_code_diff() =>
+                {
+                    ctx.emit(AIBlockEvent::PassiveCodeDiffLoaded);
                 }
                 _ => (),
             }

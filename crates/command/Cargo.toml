@@ -10,6 +10,8 @@ test-util = []
 
 [dependencies]
 async-process = { workspace = true }
-futures-lite.workspace = true
 libc.workspace = true
 log.workspace = true
+
+[dev-dependencies]
+futures-lite.workspace = true

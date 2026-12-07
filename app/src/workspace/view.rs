@@ -10010,13 +10010,7 @@ impl Workspace {
             .map(|(terminal_view_id, _)| terminal_view_id);
 
         // An empty prompt should not be provided as a query for the new forked conversation.
-        let initial_prompt = initial_prompt.and_then(|prompt| {
-            if prompt.trim().is_empty() {
-                None
-            } else {
-                Some(prompt)
-            }
-        });
+        let initial_prompt = initial_prompt.filter(|prompt| !prompt.trim().is_empty());
 
         let has_initial_query = initial_prompt.is_some();
 

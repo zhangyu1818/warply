@@ -179,13 +179,7 @@ impl NotebookEmbed {
         local_object_model
             .get_by_uid(&id.to_server_id().uid())
             .and_then(|object| object.as_any().downcast_ref::<SavedWorkflow>())
-            .and_then(|workflow| {
-                if workflow.is_trashed(local_object_model) {
-                    None
-                } else {
-                    Some(workflow)
-                }
-            })
+            .filter(|&workflow| !workflow.is_trashed(local_object_model))
     }
 
     pub fn start_offset(&self, ctx: &impl ModelAsRef) -> Option<CharOffset> {

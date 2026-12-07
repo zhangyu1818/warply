@@ -11,7 +11,6 @@ use ai_types::AIAgentActionId;
 use ai_types::TaskId;
 use chrono::Local;
 use futures::channel::oneshot;
-use settings::Setting as _;
 use std::cell::RefCell;
 use std::collections::HashSet;
 use std::pin::pin;

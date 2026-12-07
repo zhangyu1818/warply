@@ -2881,10 +2881,10 @@ impl TerminalView {
                     );
                     ctx.notify();
                 }
-                TerminalSettingsChangedEvent::AltScreenPadding { .. } => {
-                    if me.model.lock().is_alt_screen_active() {
-                        me.refresh_size(ctx);
-                    }
+                TerminalSettingsChangedEvent::AltScreenPadding { .. }
+                    if me.model.lock().is_alt_screen_active() =>
+                {
+                    me.refresh_size(ctx);
                 }
                 _ => {}
             },
@@ -10586,7 +10586,7 @@ impl TerminalView {
         correct_command(
             command,
             &session_metadata,
-            DEFAULT_IGNORED_RULES_FOR_COMMAND_CORRECTIONS.into_iter(),
+            *DEFAULT_IGNORED_RULES_FOR_COMMAND_CORRECTIONS,
         )
     }
 
@@ -15402,7 +15402,7 @@ impl TerminalView {
                 base_branch,
             } => {
                 let arg = CodeReviewPanelArg {
-                    repo_path: Some(repo_path.clone().into()),
+                    repo_path: Some(repo_path.clone()),
                     terminal_view: self.view_handle.clone(),
                     entrypoint: CodeReviewPaneEntrypoint::AgentModeRunning,
                     focus_new_pane: true,

@@ -284,10 +284,7 @@ impl BlocklistAIController {
                     conversation_id,
                     action_id,
                     reason,
-                } = event
-                else {
-                    return;
-                };
+                } = event;
                 let message = format!(
                     "The run was ended because an agent hook asked for confirmation on action \
                      {action_id}, and this run is set to fail when nobody can answer. {reason}"
