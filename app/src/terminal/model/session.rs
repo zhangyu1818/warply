@@ -3,6 +3,7 @@ pub mod command_executor;
 
 use async_channel::Sender;
 pub use command_executor::*;
+use warp_util::host_id::HostId;
 
 use anyhow::Result;
 use futures::FutureExt;
@@ -25,22 +26,22 @@ use warp_completer::completer::{
 };
 use warpui::{Entity, ModelContext, SingletonEntity, platform::OperatingSystem};
 
-#[cfg(feature = "local_tty")]
-use crate::remote_server::manager::{RemoteServerManager, RemoteServerManagerEvent};
 use crate::terminal::ShellHost;
-use crate::terminal::ShellLaunchData;
 use crate::terminal::event::ExecutedExecutorCommandEvent;
+#[cfg(feature = "local_tty")]
+use ::remote_server::manager::{RemoteServerManager, RemoteServerManagerEvent};
 #[cfg(feature = "local_tty")]
 use command_executor::remote_server_executor::RemoteServerCommandExecutor;
 use parking_lot::{Mutex, RwLock};
+use warp_terminal::shell::ShellLaunchData;
 
 use crate::terminal::History;
-use crate::terminal::shell::{Shell, ShellType};
 use crate::terminal::warpify::SubshellSource;
+use warp_terminal::shell::{Shell, ShellType};
 
 use super::ansi::{BootstrappedValue, InitShellValue, SSHValue};
 use super::terminal_model::{HistoryEntry, SubshellInitializationInfo};
-use crate::terminal::event::RemoteServerSetupState;
+use remote_server::setup::RemoteServerSetupState;
 
 #[derive(thiserror::Error, Debug)]
 pub enum ReadHistoryContentsError {
@@ -49,7 +50,6 @@ pub enum ReadHistoryContentsError {
 }
 
 use warp_core::SessionId;
-
 /// Information about the sessions within a given terminal pane/top-level
 /// shell.
 ///
@@ -783,7 +783,7 @@ pub enum SessionType {
     /// `host_id` is `Some` after `RemoteServerManager` has completed the
     /// connection handshake. It is `None` before that handshake finishes or
     /// when no remote-server connection is available.
-    WarpifiedRemote { host_id: Option<warp_core::HostId> },
+    WarpifiedRemote { host_id: Option<HostId> },
 }
 
 impl From<BootstrapSessionType> for SessionType {
@@ -863,7 +863,7 @@ impl Session {
 
     /// Updates the `host_id` on a `WarpifiedRemote` session type after the
     /// remote server handshake completes (or clears it on disconnect).
-    pub fn set_remote_host_id(&self, host_id: Option<warp_core::HostId>) {
+    pub fn set_remote_host_id(&self, host_id: Option<HostId>) {
         let mut st = self.session_type.lock();
         if let SessionType::WarpifiedRemote { host_id: ref mut h } = *st {
             *h = host_id;

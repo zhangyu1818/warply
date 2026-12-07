@@ -3,33 +3,35 @@ use std::collections::HashMap;
 use crate::Builder;
 use regex::Regex;
 use settings::Setting as _;
-use warp::{
-    integration_testing::{
-        step::new_step_with_default_assertions,
-        subshell::{
-            accept_tmux_install, assert_subshell_banner_is_showing,
-            assert_subshell_is_bootstrapped, enter_ssh_command, enter_ssh_password,
-            run_exit_command, setup_gcloud_sdk, trigger_subshell_bootstrap,
-            wait_for_password_prompt,
-        },
-        terminal::{
-            assert_active_block_output_for_single_terminal_in_tab,
-            assert_long_running_block_executing_for_single_terminal_in_tab,
-            execute_command_for_single_terminal_in_tab,
-            util::{ExactLine, ExpectedExitStatus, current_shell_starter_and_version, nonce},
-            validate_block_output, wait_until_bootstrapped_single_pane_for_tab,
-        },
-        view_getters::{single_terminal_view, single_terminal_view_for_tab},
-    },
-    terminal::{
-        model::bootstrap::BootstrapStage,
-        session_settings::{StartupShell, StartupShellOverride},
-        shell::ShellType,
-    },
-};
 use warpui::{
     async_assert, async_assert_eq,
     integration::{AssertionCallback, AssertionOutcome, TestStep},
+};
+use {
+    warp::integration_testing::step::new_step_with_default_assertions,
+    warp::integration_testing::subshell::accept_tmux_install,
+    warp::integration_testing::subshell::assert_subshell_banner_is_showing,
+    warp::integration_testing::subshell::assert_subshell_is_bootstrapped,
+    warp::integration_testing::subshell::enter_ssh_command,
+    warp::integration_testing::subshell::enter_ssh_password,
+    warp::integration_testing::subshell::run_exit_command,
+    warp::integration_testing::subshell::setup_gcloud_sdk,
+    warp::integration_testing::subshell::trigger_subshell_bootstrap,
+    warp::integration_testing::subshell::wait_for_password_prompt,
+    warp::integration_testing::terminal::assert_active_block_output_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::assert_long_running_block_executing_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::execute_command_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::util::ExactLine,
+    warp::integration_testing::terminal::util::ExpectedExitStatus,
+    warp::integration_testing::terminal::util::current_shell_starter_and_version,
+    warp::integration_testing::terminal::util::nonce,
+    warp::integration_testing::terminal::validate_block_output,
+    warp::integration_testing::terminal::wait_until_bootstrapped_single_pane_for_tab,
+    warp::integration_testing::view_getters::single_terminal_view,
+    warp::integration_testing::view_getters::single_terminal_view_for_tab,
+    warp::terminal::model::bootstrap::BootstrapStage,
+    warp::terminal::session_settings::StartupShell,
+    warp::terminal::session_settings::StartupShellOverride, warp_terminal::shell::ShellType,
 };
 
 use super::new_builder;

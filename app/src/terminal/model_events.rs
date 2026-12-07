@@ -12,14 +12,13 @@ use async_channel::Receiver;
 use instant::Instant;
 use std::sync::Arc;
 
-use crate::remote_server::manager::RemoteServerManager;
+use ::remote_server::manager::RemoteServerManager;
 use warpui::SingletonEntity;
 use warpui::{Entity, ModelContext, ModelHandle};
 
 use super::event::SshLoginStatus;
 use super::model::ansi::ExternalShellWidgetSelectionValue;
 use super::model::ansi::WarpificationUnavailableReason;
-use super::model::block::BlockId;
 use super::model::completions::ShellCompletion;
 use super::model::terminal_model::{ExitReason, TmuxControlModeContext, TmuxInstallationState};
 use super::model::tmux::commands::TmuxCommand;
@@ -31,8 +30,9 @@ use super::{
         terminal_model::{CommandType, HandlerEvent},
     },
 };
-use crate::terminal::shell::ShellType;
 use warp_core::SessionId;
+use warp_terminal::model::BlockId;
+use warp_terminal::shell::ShellType;
 
 /// Model that dispatches events that have been emitted by the [`crate::terminal::TerminalModel`],
 /// allowing other models/views to subscribe to `TerminalModel` events like it would any other

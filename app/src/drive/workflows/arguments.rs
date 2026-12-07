@@ -5,7 +5,6 @@ use std::{
 
 use crate::workflows::workflow::Argument;
 use handlebars::parser::{ParsedArgumentResult, ParsedArgumentsIterator};
-
 /// Represents arguments for workflow to be viewed and edited in ArgumentsEditorView.
 ///
 /// ArgumentsState contains the current state of arguments, and a constructor `::from_string`

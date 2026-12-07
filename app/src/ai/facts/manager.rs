@@ -1,4 +1,4 @@
-use crate::ai::facts::AIFactView;
+use crate::ai::facts::view::AIFactView;
 use crate::{
     PaneViewLocator,
     pane_group::{AIFactPane, PaneContent},

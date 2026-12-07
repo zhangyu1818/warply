@@ -1,10 +1,10 @@
-use crate::appearance::Appearance;
 use crate::drive::DriveObjectType;
 use crate::drive::cloud_object_styling::local_object_icon_color;
 use crate::search::FilterChipRenderer as CommonFilterChipRenderer;
-use crate::search::QueryFilter;
-use crate::util::color::{ContrastingColor, MinimumAllowedContrast};
+use crate::search::data_source::QueryFilter;
 use pathfinder_color::ColorU;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::color::{ContrastingColor, contrast::MinimumAllowedContrast};
 use warpui::elements::{
     ConstrainedBox, Container, CornerRadius, CrossAxisAlignment, Flex, Hoverable, Icon,
     MouseStateHandle, ParentElement, Radius, Text,
@@ -133,9 +133,8 @@ impl FilterChipRenderer for QueryFilter {
 }
 
 mod styles {
-    use crate::themes::theme::{Blend, Fill, WarpTheme};
+    use warp_core::ui::{color::blend::Blend, theme::Fill, theme::WarpTheme};
     use warpui::elements::{Border, MouseState};
-
     /// Size of the border when the query filter is hovered.
     const HOVERED_BORDER_SIZE: f32 = 2.;
     /// Size of the border when the query filter is _not_ hovered.

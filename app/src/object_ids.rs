@@ -2,7 +2,6 @@ pub use local_object_model::ids::{
     ClientId, HashableId, HashedSqliteId, ObjectUid, ServerId, SyncId, ToServerId,
     parse_sqlite_id_to_uid,
 };
-
 /// server_id_traits generates implementations for legacy server-style local object ID newtypes.
 /// It implements different To/From, Display, and HashableId traits.
 /// Takes type and desired prefix for HashableId.

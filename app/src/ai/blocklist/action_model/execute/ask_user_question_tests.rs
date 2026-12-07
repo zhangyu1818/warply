@@ -1,8 +1,5 @@
 use super::*;
 use crate::LaunchMode;
-use crate::ai::agent::conversation::AIConversationId;
-use crate::ai::agent::task::TaskId;
-use crate::ai::agent::{AIAgentAction, AIAgentActionId, AIAgentActionResultType};
 use crate::ai::blocklist::{BlocklistAIHistoryModel, BlocklistAIPermissions};
 use crate::ai::execution_profiles::{
     AskUserQuestionPermission, profiles::AIExecutionProfilesModel,
@@ -13,7 +10,13 @@ use crate::identity::LocalIdentityProvider;
 use crate::test_util::settings::initialize_settings_for_tests;
 use ai::agent::action::AskUserQuestionItem;
 use ai::agent::action_result::{AskUserQuestionAnswerItem, AskUserQuestionResult};
+use ai_types::AIConversationId;
+use ai_types::TaskId;
 use warpui::{App, EntityId, ModelHandle};
+use {
+    crate::ai::agent::AIAgentAction, ai::agent::action_result::AIAgentActionResultType,
+    ai_types::AIAgentActionId,
+};
 
 fn build_action(action_id: &str) -> AIAgentAction {
     AIAgentAction {

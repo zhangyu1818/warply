@@ -19,9 +19,7 @@ use crate::editor::{
     EditorOptions, EditorView, Event as EditorEvent, InteractionState,
     PropagateAndNoOpNavigationKeys, PropagateHorizontalNavigationKeys, TextOptions,
 };
-use crate::search::ItemHighlightState as SearchHighlightState;
-use crate::ui_components::blended_colors;
-use crate::ui_components::icons::Icon as UiIcon;
+use crate::search::result_renderer::ItemHighlightState as SearchHighlightState;
 use crate::ui_components::item_highlight::{ImageOrIcon, ItemHighlightState};
 use crate::ui_components::render_file_search_row::{FileSearchRowOptions, render_file_search_row};
 use crate::view_components::action_button::{ActionButton, ButtonSize, NakedTheme};
@@ -29,6 +27,7 @@ use crate::workspace::view::global_search::SearchConfig;
 use crate::workspace::view::global_search::model::GlobalSearch;
 use warp_core::ui::Icon;
 use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons::Icon as UiIcon;
 use warp_core::ui::theme::color::internal_colors;
 use warp_core::ui::theme::{AnsiColorIdentifier, Fill as ThemeFill};
 use warpui::elements::{
@@ -1111,10 +1110,10 @@ impl GlobalSearchView {
 
             let header_text_fill = match list_highlight_state {
                 ItemHighlightState::None => {
-                    ThemeFill::Solid(blended_colors::text_sub(theme, theme.background()))
+                    ThemeFill::Solid(internal_colors::text_sub(theme, theme.background()))
                 }
                 ItemHighlightState::Hovered => {
-                    ThemeFill::Solid(blended_colors::text_main(theme, theme.background()))
+                    ThemeFill::Solid(internal_colors::text_main(theme, theme.background()))
                 }
                 ItemHighlightState::Selected => ThemeFill::Solid(theme.foreground().into()),
             };
@@ -1263,8 +1262,10 @@ impl GlobalSearchView {
             let list_highlight_state = ItemHighlightState::new(is_selected, mouse_state);
 
             let text_color = match list_highlight_state {
-                ItemHighlightState::None => blended_colors::text_sub(theme, theme.background()),
-                ItemHighlightState::Hovered => blended_colors::text_main(theme, theme.background()),
+                ItemHighlightState::None => internal_colors::text_sub(theme, theme.background()),
+                ItemHighlightState::Hovered => {
+                    internal_colors::text_main(theme, theme.background())
+                }
                 ItemHighlightState::Selected => theme.foreground().into(),
             };
 
@@ -2003,7 +2004,7 @@ impl View for GlobalSearchView {
         let theme = appearance.theme();
 
         let search_label = Text::new_inline("Search", appearance.ui_font_family(), 14.)
-            .with_color(blended_colors::text_sub(theme, theme.background()))
+            .with_color(internal_colors::text_sub(theme, theme.background()))
             .finish();
 
         let editor_line_height = self
@@ -2072,7 +2073,7 @@ impl View for GlobalSearchView {
         let match_text_styles = UiComponentStyles {
             font_family_id: Some(appearance.ui_font_family()),
             font_size: Some(12.),
-            font_color: Some(blended_colors::text_disabled(theme, theme.background())),
+            font_color: Some(internal_colors::text_disabled(theme, theme.background())),
             ..Default::default()
         };
 
@@ -2084,7 +2085,7 @@ impl View for GlobalSearchView {
         let capped_text_styles = UiComponentStyles {
             font_family_id: Some(appearance.ui_font_family()),
             font_size: Some(12.),
-            font_color: Some(blended_colors::text_sub(theme, theme.background())),
+            font_color: Some(internal_colors::text_sub(theme, theme.background())),
             ..Default::default()
         };
         let capped_message = "The result set only contains a subset of all matches. Be more specific in your search to narrow down results.".to_string();

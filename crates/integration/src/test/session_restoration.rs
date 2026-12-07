@@ -1,24 +1,18 @@
-use warp::{
-    features::FeatureFlag,
-    integration_testing::{
-        self,
-        step::{new_step_with_default_assertions, new_step_with_default_assertions_for_pane},
-        tab::assert_pane_title,
-        terminal::wait_until_bootstrapped_single_pane_for_tab,
-        view_getters::single_terminal_view_for_tab,
-    },
-    settings_view::{SettingsSection, SettingsView},
-    sqlite_testing::set_user_and_hostname_for_blocks,
-    terminal::{
-        History, ShellHost, TerminalView,
-        model::{session::get_local_hostname, terminal_model::BlockIndex},
-        shell::ShellType,
-    },
-    workspace::Workspace,
-};
 use warpui::{
     SingletonEntity, ViewHandle, async_assert_eq,
     integration::{AssertionOutcome, TestStep},
+};
+use {
+    warp::integration_testing, warp::integration_testing::step::new_step_with_default_assertions,
+    warp::integration_testing::step::new_step_with_default_assertions_for_pane,
+    warp::integration_testing::tab::assert_pane_title,
+    warp::integration_testing::terminal::wait_until_bootstrapped_single_pane_for_tab,
+    warp::integration_testing::view_getters::single_terminal_view_for_tab,
+    warp::settings_view::SettingsSection, warp::settings_view::SettingsView,
+    warp::sqlite_testing::set_user_and_hostname_for_blocks, warp::terminal::History,
+    warp::terminal::ShellHost, warp::terminal::TerminalView,
+    warp::terminal::model::session::get_local_hostname, warp::workspace::Workspace,
+    warp_features::FeatureFlag, warp_terminal::model::BlockIndex, warp_terminal::shell::ShellType,
 };
 
 use crate::util::{get_local_user, tab_title_in_home_dir};

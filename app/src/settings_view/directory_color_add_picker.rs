@@ -12,16 +12,18 @@ use warpui::{
     platform::Cursor,
 };
 
-use crate::{
-    ai::persisted_workspace::{PersistedWorkspace, PersistedWorkspaceEvent},
-    appearance::Appearance,
-    ui_components::icons,
-    view_components::action_button::{ActionButton, SecondaryTheme},
-    view_components::{DropdownItem, FilterableDropdown},
-    workspace::tab_settings::{
-        DirectoryTabColor, DirectoryTabColors, TabSettings, TabSettingsChangedEvent,
-        canonical_directory_key,
-    },
+use {
+    crate::ai::persisted_workspace::PersistedWorkspace,
+    crate::ai::persisted_workspace::PersistedWorkspaceEvent, crate::view_components::DropdownItem,
+    crate::view_components::FilterableDropdown,
+    crate::view_components::action_button::ActionButton,
+    crate::view_components::action_button::SecondaryTheme,
+    crate::workspace::tab_settings::DirectoryTabColor,
+    crate::workspace::tab_settings::DirectoryTabColors,
+    crate::workspace::tab_settings::TabSettings,
+    crate::workspace::tab_settings::TabSettingsChangedEvent,
+    crate::workspace::tab_settings::canonical_directory_key, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons,
 };
 
 const ADD_DIRECTORY_LABEL: &str = "+ Add directory…";

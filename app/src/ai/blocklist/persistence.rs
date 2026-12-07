@@ -5,18 +5,14 @@ use chrono::{DateTime, Local};
 use serde::{Deserialize, Serialize};
 use std::{collections::HashMap, sync::Arc};
 
-use crate::{
-    ai::{
-        agent::{
-            AIAgentAttachment, AIAgentContext, AIAgentExchangeId, AIAgentInput, UserQueryMode,
-            conversation::AIConversationId,
-        },
-        llms::LLMId,
-    },
-    terminal::model::block::SerializedBlock,
+use {
+    crate::ai::agent::AIAgentAttachment, crate::ai::agent::AIAgentContext,
+    crate::ai::agent::AIAgentExchangeId, crate::ai::agent::AIAgentInput,
+    crate::ai::agent::UserQueryMode, crate::terminal::model::block::SerializedBlock,
+    ai::llm_id::LLMId, ai_types::AIConversationId,
 };
 
-use super::AIQueryHistoryOutputStatus;
+use super::history_model::AIQueryHistoryOutputStatus;
 /// Data we persist for each [`AIAgentExchange`] for use in history. Does not contain output data.
 #[derive(Debug, Deserialize, Clone)]
 pub struct PersistedAIInput {
@@ -118,8 +114,8 @@ impl SerializedBlockListItem {
     }
 }
 
-impl From<crate::persistence::model::Block> for SerializedBlockListItem {
-    fn from(value: crate::persistence::model::Block) -> Self {
+impl From<persistence::model::Block> for SerializedBlockListItem {
+    fn from(value: persistence::model::Block) -> Self {
         Self::Command {
             block: Box::new(SerializedBlock::from(value)),
         }

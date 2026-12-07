@@ -1,11 +1,11 @@
 use crate::ai::agent::conversation::AIConversation;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::history_model::AIConversationMetadata;
 use crate::ai::blocklist::history_model::BlocklistAIHistoryModel;
 use crate::terminal::view::blocklist_filter;
 use crate::undo_close::UndoCloseStack;
 use crate::workspace::PaneViewLocator;
 use crate::workspace::WorkspaceRegistry;
+use ai_types::AIConversationId;
 use chrono::TimeZone;
 use std::cmp::Ordering;
 use std::collections::HashSet;

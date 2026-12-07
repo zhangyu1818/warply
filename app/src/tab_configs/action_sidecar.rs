@@ -12,9 +12,10 @@ use warpui::{
     },
 };
 
-use crate::{
-    appearance::Appearance, settings::ai::DefaultSessionMode, tab_configs::TabConfig,
-    terminal::available_shells::AvailableShell, workspace::WorkspaceAction,
+use {
+    crate::settings::ai::DefaultSessionMode, crate::tab_configs::TabConfig,
+    crate::terminal::available_shells::AvailableShell, crate::workspace::WorkspaceAction,
+    warp_core::ui::appearance::Appearance,
 };
 
 pub(crate) const SIDECAR_WIDTH: f32 = 260.;

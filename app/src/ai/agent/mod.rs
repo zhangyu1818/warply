@@ -9,9 +9,9 @@ pub(crate) mod task;
 mod task_store;
 pub(crate) mod util;
 
-// Re-export types that were moved to the ai and ai_types crates.
-pub use ai::agent::{AIAgentCitation, FileLocations, action::*, action_result::*};
-pub use ai_types::AIAgentActionId;
+use ai::agent::AIAgentCitation;
+pub use ai::agent::{action::*, action_result::*};
+use ai_types::AIAgentActionId;
 
 use crate::ai::block_context::BlockContext;
 use crate::ai::blocklist::block::view_impl::output::are_all_text_sections_empty;
@@ -20,10 +20,10 @@ use crate::code_review::comments::{
     AttachedReviewComment as CodeReviewComment, ReviewCommentBatch,
 };
 use crate::search::slash_command_menu::static_commands::commands;
+use ai_types::TaskId;
 use chrono::{DateTime, Local, TimeDelta};
 use comment::ReviewComment;
 pub use identifiers::AIIdentifiers;
-use task::TaskId;
 
 use warp_editor::render::model::LineCount;
 
@@ -37,13 +37,13 @@ use uuid::Uuid;
 
 use crate::ai::acp::{AcpPermissionRequest, AcpPlan, AcpToolCall};
 use crate::ai::execution_context::AiExecutionContext;
-use crate::terminal::model::block::BlockId;
-use crate::terminal::shell::ShellType;
 use derivative::Derivative;
 use markdown_parser::{FormattedTable, FormattedText, FormattedTextInline, parse_markdown};
 use serde::{Deserialize, Serialize};
+use warp_terminal::model::BlockId;
+use warp_terminal::shell::ShellType;
 
-use super::llms::LLMId;
+use ai::llm_id::LLMId;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CancellationReason {
@@ -707,13 +707,16 @@ impl Display for AIAgentAction {
 
 impl AIAgentAction {
     pub fn is_request_file_edit(&self) -> bool {
-        matches!(self.action, AIAgentActionType::RequestFileEdits { .. })
+        matches!(
+            self.action,
+            ai::agent::action::AIAgentActionType::RequestFileEdits { .. }
+        )
     }
 
     pub fn is_agent_monitored_request_command_output(&self) -> bool {
         matches!(
             self.action,
-            AIAgentActionType::RequestCommandOutput {
+            ai::agent::action::AIAgentActionType::RequestCommandOutput {
                 wait_until_completion: false,
                 ..
             }
@@ -738,7 +741,9 @@ impl AIAgentAction {
 
     pub fn executable_command(&self) -> Option<String> {
         match &self.action {
-            AIAgentActionType::RequestCommandOutput { command, .. } => Some(command.clone()),
+            ai::agent::action::AIAgentActionType::RequestCommandOutput { command, .. } => {
+                Some(command.clone())
+            }
             _ => None,
         }
     }
@@ -806,8 +811,8 @@ pub struct MarkdownActionResult<'a>(pub &'a AIAgentActionResultType);
 impl<'a> std::fmt::Display for MarkdownActionResult<'a> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self.0 {
-            AIAgentActionResultType::RequestCommandOutput(result) => match result {
-                RequestCommandOutputResult::Completed {
+            ai::agent::action_result::AIAgentActionResultType::RequestCommandOutput(result) => match result {
+                ai::agent::action_result::RequestCommandOutputResult::Completed {
                     command,
                     output,
                     exit_code: _,
@@ -818,7 +823,7 @@ impl<'a> std::fmt::Display for MarkdownActionResult<'a> {
                         "\n**Command Executed:**\n```bash\n{command}\n```\n\n**Output:**\n```\n{output}\n```"
                     )
                 }
-                RequestCommandOutputResult::LongRunningCommandSnapshot {
+                ai::agent::action_result::RequestCommandOutputResult::LongRunningCommandSnapshot {
                     command,
                     grid_contents,
                     ..
@@ -828,52 +833,52 @@ impl<'a> std::fmt::Display for MarkdownActionResult<'a> {
                         "\n```bash\n{command}\n```\n\n**Current Output:**\n```\n{grid_contents}\n```"
                     )
                 }
-                RequestCommandOutputResult::CancelledBeforeExecution => {
+                ai::agent::action_result::RequestCommandOutputResult::CancelledBeforeExecution => {
                     write!(f, "\n_Command cancelled_")
                 }
-                RequestCommandOutputResult::TerminalBusy { .. } => {
+                ai::agent::action_result::RequestCommandOutputResult::TerminalBusy { .. } => {
                     write!(f, "\n{result}")
                 }
-                RequestCommandOutputResult::Denylisted { command } => {
+                ai::agent::action_result::RequestCommandOutputResult::Denylisted { command } => {
                     write!(
                         f,
                         "\nCommand ({command}) was on denylist and so was not allowed to run"
                     )
                 }
             },
-            AIAgentActionResultType::DeniedByHook { reason } => {
+            ai::agent::action_result::AIAgentActionResultType::DeniedByHook { reason } => {
                 write!(f, "\n_Denied by an agent hook: {reason}_")
             }
-            AIAgentActionResultType::WriteToLongRunningShellCommand(result) => match result {
-                WriteToLongRunningShellCommandResult::CommandFinished { output, .. } => {
+            ai::agent::action_result::AIAgentActionResultType::WriteToLongRunningShellCommand(result) => match result {
+                ai::agent::action_result::WriteToLongRunningShellCommandResult::CommandFinished { output, .. } => {
                     write!(f, "\n```\n{output}\n```")
                 }
-                WriteToLongRunningShellCommandResult::Snapshot { grid_contents, .. } => {
+                ai::agent::action_result::WriteToLongRunningShellCommandResult::Snapshot { grid_contents, .. } => {
                     write!(f, "\n```\n{grid_contents}\n```")
                 }
-                WriteToLongRunningShellCommandResult::Cancelled => {
+                ai::agent::action_result::WriteToLongRunningShellCommandResult::Cancelled => {
                     write!(f, "\n_Command cancelled_")
                 }
-                WriteToLongRunningShellCommandResult::Error(e) => {
+                ai::agent::action_result::WriteToLongRunningShellCommandResult::Error(e) => {
                     write!(f, "\n_Write to command failed: {e:?}")
                 }
             },
-            AIAgentActionResultType::RequestFileEdits(result) => match result {
-                RequestFileEditsResult::Success { diff, .. } => {
+            ai::agent::action_result::AIAgentActionResultType::RequestFileEdits(result) => match result {
+                ai::agent::action_result::RequestFileEditsResult::Success { diff, .. } => {
                     write!(f, "\n\n**Diff:**\n```diff\n{diff}\n```\n\n")
                 }
-                RequestFileEditsResult::Cancelled => write!(f, "\n_File edits cancelled_"),
-                RequestFileEditsResult::DiffApplicationFailed { error } => {
+                ai::agent::action_result::RequestFileEditsResult::Cancelled => write!(f, "\n_File edits cancelled_"),
+                ai::agent::action_result::RequestFileEditsResult::DiffApplicationFailed { error } => {
                     write!(f, "\n_File edits failed: {error} _")
                 }
             },
-            AIAgentActionResultType::ReadFiles(result) => match result {
-                ReadFilesResult::Success { files } => {
+            ai::agent::action_result::AIAgentActionResultType::ReadFiles(result) => match result {
+                ai::agent::action_result::ReadFilesResult::Success { files } => {
                     write!(f, "\n\n**Files Read:**\n\n")?;
                     for file in files {
                         writeln!(f, "**{}**", file.file_name)?;
                         let content = &file.content;
-                        if let AnyFileContent::StringContent(text) = content {
+                        if let ai::agent::action_result::AnyFileContent::StringContent(text) = content {
                             if !text.trim().is_empty() {
                                 writeln!(f, "```\n{text}\n```\n")?;
                             }
@@ -881,16 +886,16 @@ impl<'a> std::fmt::Display for MarkdownActionResult<'a> {
                     }
                     Ok(())
                 }
-                ReadFilesResult::Error(error) => write!(f, "\n_Read files error: {error} _"),
-                ReadFilesResult::Cancelled => write!(f, "\n_Read files cancelled_"),
+                ai::agent::action_result::ReadFilesResult::Error(error) => write!(f, "\n_Read files error: {error} _"),
+                ai::agent::action_result::ReadFilesResult::Cancelled => write!(f, "\n_Read files cancelled_"),
             },
-            AIAgentActionResultType::SearchCodebase(result) => match result {
-                SearchCodebaseResult::Success { files } => {
+            ai::agent::action_result::AIAgentActionResultType::SearchCodebase(result) => match result {
+                ai::agent::action_result::SearchCodebaseResult::Success { files } => {
                     write!(f, "\n\n**Codebase Search Results:**\n\n")?;
                     for file in files {
                         writeln!(f, "- **{}**", file.file_name)?;
                         let content = &file.content;
-                        if let AnyFileContent::StringContent(text) = content {
+                        if let ai::agent::action_result::AnyFileContent::StringContent(text) = content {
                             if !text.trim().is_empty() {
                                 writeln!(f, "```\n{text}\n```\n")?;
                             }
@@ -898,39 +903,39 @@ impl<'a> std::fmt::Display for MarkdownActionResult<'a> {
                     }
                     Ok(())
                 }
-                SearchCodebaseResult::Failed { message, .. } => {
+                ai::agent::action_result::SearchCodebaseResult::Failed { message, .. } => {
                     write!(f, "\n_Codebase search failed: {message} _")
                 }
-                SearchCodebaseResult::Cancelled => write!(f, "\n_Codebase search cancelled_"),
+                ai::agent::action_result::SearchCodebaseResult::Cancelled => write!(f, "\n_Codebase search cancelled_"),
             },
-            AIAgentActionResultType::FileGlobV2(result) => match result {
-                FileGlobV2Result::Success { matched_files, .. } => {
+            ai::agent::action_result::AIAgentActionResultType::FileGlobV2(result) => match result {
+                ai::agent::action_result::FileGlobV2Result::Success { matched_files, .. } => {
                     write!(f, "\n\n**File Glob Results:**\n\n")?;
                     for file in matched_files {
                         writeln!(f, "- **{}**", file.file_path)?;
                     }
                     Ok(())
                 }
-                FileGlobV2Result::Error(message) => {
+                ai::agent::action_result::FileGlobV2Result::Error(message) => {
                     write!(f, "\n_File glob error: {message} _")
                 }
-                FileGlobV2Result::Cancelled => write!(f, "\n_File glob cancelled_"),
+                ai::agent::action_result::FileGlobV2Result::Cancelled => write!(f, "\n_File glob cancelled_"),
             },
-            AIAgentActionResultType::Grep(result) => match result {
-                GrepResult::Success { matched_files } => {
+            ai::agent::action_result::AIAgentActionResultType::Grep(result) => match result {
+                ai::agent::action_result::GrepResult::Success { matched_files } => {
                     write!(f, "\n\n**Grep Results:**\n\n")?;
                     for file in matched_files {
                         writeln!(f, "- **{}**", file.file_path)?;
                     }
                     Ok(())
                 }
-                GrepResult::Error(message) => {
+                ai::agent::action_result::GrepResult::Error(message) => {
                     write!(f, "\n_Grep error: {message} _")
                 }
-                GrepResult::Cancelled => write!(f, "\n_Grep cancelled_"),
+                ai::agent::action_result::GrepResult::Cancelled => write!(f, "\n_Grep cancelled_"),
             },
-            AIAgentActionResultType::ReadDocuments(result) => match result {
-                ReadDocumentsResult::Success { documents } => {
+            ai::agent::action_result::AIAgentActionResultType::ReadDocuments(result) => match result {
+                ai::agent::action_result::ReadDocumentsResult::Success { documents } => {
                     write!(f, "\n\n**Documents Read:**\n\n")?;
                     for document in documents {
                         writeln!(f, "**Document {}**", document.document_id)?;
@@ -940,13 +945,13 @@ impl<'a> std::fmt::Display for MarkdownActionResult<'a> {
                     }
                     Ok(())
                 }
-                ReadDocumentsResult::Error(error) => {
+                ai::agent::action_result::ReadDocumentsResult::Error(error) => {
                     write!(f, "\n_Read documents error: {error} _")
                 }
-                ReadDocumentsResult::Cancelled => write!(f, "\n_Read documents cancelled_"),
+                ai::agent::action_result::ReadDocumentsResult::Cancelled => write!(f, "\n_Read documents cancelled_"),
             },
-            AIAgentActionResultType::EditDocuments(result) => match result {
-                EditDocumentsResult::Success { updated_documents } => {
+            ai::agent::action_result::AIAgentActionResultType::EditDocuments(result) => match result {
+                ai::agent::action_result::EditDocumentsResult::Success { updated_documents } => {
                     write!(f, "\n\n**Documents Edited:**\n\n")?;
                     for document in updated_documents {
                         writeln!(f, "**Document {}**", document.document_id)?;
@@ -956,13 +961,13 @@ impl<'a> std::fmt::Display for MarkdownActionResult<'a> {
                     }
                     Ok(())
                 }
-                EditDocumentsResult::Error(error) => {
+                ai::agent::action_result::EditDocumentsResult::Error(error) => {
                     write!(f, "\n_Edit documents error: {error} _")
                 }
-                EditDocumentsResult::Cancelled => write!(f, "\n_Edit documents cancelled_"),
+                ai::agent::action_result::EditDocumentsResult::Cancelled => write!(f, "\n_Edit documents cancelled_"),
             },
-            AIAgentActionResultType::CreateDocuments(result) => match result {
-                CreateDocumentsResult::Success { created_documents } => {
+            ai::agent::action_result::AIAgentActionResultType::CreateDocuments(result) => match result {
+                ai::agent::action_result::CreateDocumentsResult::Success { created_documents } => {
                     write!(f, "\n\n**Documents Created:**\n\n")?;
                     for document in created_documents {
                         writeln!(f, "**Document {}**", document.document_id)?;
@@ -972,16 +977,16 @@ impl<'a> std::fmt::Display for MarkdownActionResult<'a> {
                     }
                     Ok(())
                 }
-                CreateDocumentsResult::Error(error) => {
+                ai::agent::action_result::CreateDocumentsResult::Error(error) => {
                     write!(f, "\n_Create documents error: {error} _")
                 }
-                CreateDocumentsResult::Cancelled => write!(f, "\n_Create documents cancelled_"),
+                ai::agent::action_result::CreateDocumentsResult::Cancelled => write!(f, "\n_Create documents cancelled_"),
             },
-            AIAgentActionResultType::ReadShellCommandOutput(result) => match result {
-                ReadShellCommandOutputResult::CommandFinished { output, .. } => {
+            ai::agent::action_result::AIAgentActionResultType::ReadShellCommandOutput(result) => match result {
+                ai::agent::action_result::ReadShellCommandOutputResult::CommandFinished { output, .. } => {
                     write!(f, "\n```\n{output}\n```")
                 }
-                ReadShellCommandOutputResult::LongRunningCommandSnapshot {
+                ai::agent::action_result::ReadShellCommandOutputResult::LongRunningCommandSnapshot {
                     command,
                     grid_contents,
                     ..
@@ -991,10 +996,10 @@ impl<'a> std::fmt::Display for MarkdownActionResult<'a> {
                         "\n```bash\n{command}\n```\n\n**Current Output:**\n```\n{grid_contents}\n```"
                     )
                 }
-                ReadShellCommandOutputResult::Cancelled => {
+                ai::agent::action_result::ReadShellCommandOutputResult::Cancelled => {
                     write!(f, "\n_Command cancelled_")
                 }
-                ReadShellCommandOutputResult::Error(e) => {
+                ai::agent::action_result::ReadShellCommandOutputResult::Error(e) => {
                     write!(f, "\n_Read shell command output failed: {e:?}_")
                 }
             },
@@ -1023,14 +1028,19 @@ impl AIAgentActionResult {
     pub fn is_rejected(&self) -> bool {
         matches!(
             self.result,
-            AIAgentActionResultType::RequestFileEdits(RequestFileEditsResult::Cancelled)
-                | AIAgentActionResultType::RequestCommandOutput(
-                    RequestCommandOutputResult::CancelledBeforeExecution
-                )
-                | AIAgentActionResultType::ReadFiles(ReadFilesResult::Cancelled)
-                | AIAgentActionResultType::SearchCodebase(SearchCodebaseResult::Cancelled)
-                | AIAgentActionResultType::Grep(GrepResult::Cancelled)
-                | AIAgentActionResultType::FileGlobV2(FileGlobV2Result::Cancelled),
+            ai::agent::action_result::AIAgentActionResultType::RequestFileEdits(
+                ai::agent::action_result::RequestFileEditsResult::Cancelled
+            ) | ai::agent::action_result::AIAgentActionResultType::RequestCommandOutput(
+                ai::agent::action_result::RequestCommandOutputResult::CancelledBeforeExecution
+            ) | ai::agent::action_result::AIAgentActionResultType::ReadFiles(
+                ai::agent::action_result::ReadFilesResult::Cancelled
+            ) | ai::agent::action_result::AIAgentActionResultType::SearchCodebase(
+                ai::agent::action_result::SearchCodebaseResult::Cancelled
+            ) | ai::agent::action_result::AIAgentActionResultType::Grep(
+                ai::agent::action_result::GrepResult::Cancelled
+            ) | ai::agent::action_result::AIAgentActionResultType::FileGlobV2(
+                ai::agent::action_result::FileGlobV2Result::Cancelled
+            ),
         )
     }
 }
@@ -2447,8 +2457,8 @@ impl AIAgentExchange {
             matches!(
                 input.action_result(),
                 Some(AIAgentActionResult {
-                    result: AIAgentActionResultType::RequestFileEdits(
-                        RequestFileEditsResult::Success { .. }
+                    result: ai::agent::action_result::AIAgentActionResultType::RequestFileEdits(
+                        ai::agent::action_result::RequestFileEditsResult::Success { .. }
                     ),
                     ..
                 })

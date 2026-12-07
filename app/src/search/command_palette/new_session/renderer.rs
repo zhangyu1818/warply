@@ -7,8 +7,8 @@ use warpui::{
     fonts::{Properties, Weight},
 };
 
-use crate::appearance::Appearance;
 use crate::search::result_renderer::ItemHighlightState;
+use warp_core::ui::appearance::Appearance;
 
 impl NewSessionOption {
     pub(super) fn render(

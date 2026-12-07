@@ -1,10 +1,10 @@
-use crate::features::FeatureFlag;
 use async_channel::TryRecvError;
 use string_offset::CharOffset;
 use warp_editor::render::{
     element::RichTextAction,
     model::{HitTestBlockType, Location, RenderEvent},
 };
+use warp_features::FeatureFlag;
 use warp_util::user_input::UserInput;
 
 use warpui::r#async::block_on;
@@ -14,13 +14,13 @@ use warpui::{App, Element, Entity, View, ViewHandle, platform::WindowStyle, pres
 use warpui::{SingletonEntity, TypedActionView, WindowId};
 
 use super::{EditorViewAction, RichTextEditorConfig, RichTextEditorView};
-use crate::appearance::Appearance;
 use crate::editor::InteractionState;
 use crate::notebooks::editor::keys::NotebookKeybindings;
 use crate::notebooks::editor::link_editor::LinkEditorAction;
 use crate::notebooks::editor::model::NotebooksEditorModel;
 use crate::notebooks::editor::rich_text_styles;
 use crate::notebooks::link::{NotebookLinks, SessionSource};
+use warp_core::ui::appearance::Appearance;
 
 use crate::settings::FontSettings;
 use crate::settings_view::keybindings::KeybindingChangedNotifier;

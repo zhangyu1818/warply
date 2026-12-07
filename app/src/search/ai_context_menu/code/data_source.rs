@@ -3,9 +3,6 @@ use super::search_item::CodeSearchItem;
 use crate::search::ai_context_menu::mixer::AIContextMenuSearchableAction;
 use crate::search::data_source::{Query, QueryResult};
 use crate::search::files::model::FileSearchModel;
-use crate::search::mixer::{
-    AsyncDataSource, BoxFuture, DataSourceRunError, DataSourceRunErrorWrapper,
-};
 use ai::index::Symbol;
 use fuzzy_match::FuzzyMatchResult;
 use instant::Instant;
@@ -17,6 +14,10 @@ use std::path::PathBuf;
 use std::time::Duration;
 use warpui::AppContext;
 use warpui::ModelSpawner;
+use {
+    crate::search::mixer::AsyncDataSource, crate::search::mixer::DataSourceRunError,
+    crate::search::mixer::DataSourceRunErrorWrapper, warpui::r#async::BoxFuture,
+};
 
 use crate::ai::outline::{OutlineStatus, RepoOutlines, RepoOutlinesEvent};
 use crate::workspace::ActiveSession;

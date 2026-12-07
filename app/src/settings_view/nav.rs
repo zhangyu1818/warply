@@ -1,6 +1,6 @@
-use crate::appearance::Appearance;
-use crate::ui_components::icons::Icon;
 use pathfinder_geometry::vector::vec2f;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons::Icon;
 use warpui::{
     elements::{Hoverable, MainAxisAlignment, MainAxisSize, MouseStateHandle},
     ui_components::{

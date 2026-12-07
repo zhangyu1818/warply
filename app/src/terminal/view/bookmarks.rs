@@ -5,8 +5,8 @@ use warpui::{
     ui_components::components::{UiComponent, UiComponentStyles},
 };
 
-use crate::appearance::Appearance;
 use crate::terminal::{model::block::Block, view::WARP_PROMPT_HEIGHT_LINES};
+use warp_core::ui::appearance::Appearance;
 
 pub(super) fn render_floating_block_snapshot(
     block: &Block,

@@ -1,4 +1,3 @@
-use crate::code::buffer_location::LocalOrRemotePath;
 use crate::code::editor::comment_editor::DEFAULT_COMMENT_MAX_WIDTH;
 use crate::code::editor::view::{CodeEditorEvent, CodeEditorView};
 use crate::code_review::comment_rendering::CommentViewCard;
@@ -12,10 +11,6 @@ use crate::settings::AISettings;
 use crate::view_components::action_button::{
     ActionButton, ActionButtonTheme, ButtonSize, NakedTheme, SecondaryTheme,
 };
-use crate::{
-    appearance::Appearance, code_review::code_review_view::CodeReviewView,
-    ui_components::icons::Icon, workspace::view::right_panel::ReviewDestination,
-};
 use indexmap::IndexMap;
 use pathfinder_color::ColorU;
 use pathfinder_geometry::vector::vec2f;
@@ -24,6 +19,12 @@ use string_offset::CharOffset;
 use vec1::vec1;
 use warp_core::ui::color::blend::Blend;
 use warp_editor::model::CoreEditorModel;
+use warp_util::local_or_remote_path::LocalOrRemotePath;
+use {
+    crate::code_review::code_review_view::CodeReviewView,
+    crate::workspace::view::right_panel::ReviewDestination, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons::Icon,
+};
 
 use warp_core::ui::theme::Fill;
 use warp_core::ui::theme::color::internal_colors::{

@@ -15,7 +15,7 @@ use crate::ai::blocklist::hooks::test_utils::{HookTestApp, hook_test_app};
 use crate::ai::blocklist::{
     BlocklistAIHistoryModel, QueuedQuery, QueuedQueryModel, QueuedQueryOrigin, ResponseStreamId,
 };
-use crate::ai::llms::LLMId;
+use ai::llm_id::LLMId;
 
 fn stop_binding(loop_limit: Option<u32>) -> DeclaredBinding {
     let mut binding = test_binding(test_source_id("stop"), HookBoundary::TurnStop, 0, None);

@@ -1,7 +1,6 @@
 use crate::workflows::workflow::Workflow;
 use fuzzy_match::FuzzyMatchResult;
 use ordered_float::OrderedFloat;
-
 #[derive(Clone, Debug)]
 /// Result of fuzzy matching a [`Workflow`].
 pub struct FuzzyMatchWorkflowResult {

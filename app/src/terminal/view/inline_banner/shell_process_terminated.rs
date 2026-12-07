@@ -1,6 +1,6 @@
 use warpui::{Element, elements::Text};
 
-use crate::appearance::Appearance;
+use warp_core::ui::appearance::Appearance;
 
 use super::{
     InlineBannerContent, InlineBannerIcon, InlineBannerStyle, render_inline_block_list_banner,

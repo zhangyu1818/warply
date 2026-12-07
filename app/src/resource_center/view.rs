@@ -20,10 +20,9 @@ use super::{
     section_views::{HEADER_FONT_SIZE, ICON_PADDING, KEYBOARD_ICON_SIZE},
 };
 use crate::ui_components::{buttons::icon_button, window_focus_dimming::WindowFocusDimming};
-use crate::{
-    appearance::Appearance,
-    ui_components::icons,
-    workspace::{PANEL_HEADER_HEIGHT, WorkspaceAction},
+use {
+    crate::workspace::PANEL_HEADER_HEIGHT, crate::workspace::WorkspaceAction,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons,
 };
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -204,7 +203,7 @@ impl ResourceCenterView {
     fn render_back_button(&self, appearance: &Appearance) -> Box<dyn Element> {
         icon_button(
             appearance,
-            crate::ui_components::icons::Icon::ChevronLeft,
+            warp_core::ui::icons::Icon::ChevronLeft,
             false,
             self.button_mouse_states.navigate_back.clone(),
         )
@@ -248,7 +247,7 @@ impl ResourceCenterView {
         SavePosition::new(
             icon_button(
                 appearance,
-                crate::ui_components::icons::Icon::X,
+                warp_core::ui::icons::Icon::X,
                 false,
                 self.button_mouse_states.close.clone(),
             )

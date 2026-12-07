@@ -25,7 +25,7 @@ use warpui::{
     ui_components::components::{Coords, UiComponent, UiComponentStyles},
 };
 
-use crate::{appearance::Appearance, themes::theme::Fill};
+use warp_core::ui::{appearance::Appearance, theme::Fill};
 
 use super::action_button::ActionButton;
 

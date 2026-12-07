@@ -1,8 +1,3 @@
-use crate::{
-    appearance::Appearance,
-    settings_view::keybindings::{KeybindingChangedEvent, KeybindingChangedNotifier},
-    themes::theme::Fill,
-};
 use warpui::{
     Action, AppContext, Entity, EntityId, ModelHandle, SingletonEntity, TypedActionView, View,
     ViewContext, WindowId,
@@ -13,6 +8,11 @@ use warpui::{
     fonts::Weight,
     platform::Cursor,
     ui_components::components::{UiComponent, UiComponentStyles},
+};
+use {
+    crate::settings_view::keybindings::KeybindingChangedEvent,
+    crate::settings_view::keybindings::KeybindingChangedNotifier,
+    warp_core::ui::appearance::Appearance, warp_core::ui::theme::Fill,
 };
 
 use crate::resource_center::{

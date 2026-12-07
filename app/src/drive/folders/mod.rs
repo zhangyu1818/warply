@@ -1,11 +1,11 @@
 use super::CloudObjectTypeAndId;
 use super::items::LocalObjectItem;
 use super::items::folder::LocalObjectFolder;
-use crate::{
-    appearance::Appearance,
-    cloud_object::{CloudModelType, GenericCloudObject, ObjectType, SerializedModel, Space},
-    object_ids::SyncId,
-    persistence::ModelEvent,
+use {
+    crate::cloud_object::CloudModelType, crate::cloud_object::GenericCloudObject,
+    crate::cloud_object::ObjectType, crate::cloud_object::SerializedModel,
+    crate::cloud_object::Space, crate::object_ids::SyncId, crate::persistence::ModelEvent,
+    warp_core::ui::appearance::Appearance,
 };
 
 pub use local_object_model::ids::FolderId;

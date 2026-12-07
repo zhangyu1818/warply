@@ -3,6 +3,8 @@
 //! Some of the code in this module is adapted from GitHub Desktop, which is licensed under the MIT license,
 //! Copyright (c) GitHub, Inc.  See GITHUB-DESKTOP-LICENSE in this directory.
 
+#[cfg(feature = "local_fs")]
+use crate::throttle::throttle;
 use anyhow::{Result, anyhow};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -12,6 +14,7 @@ use std::{
     path::{Path, PathBuf},
     sync::Arc,
 };
+use warpui::SingletonEntity;
 
 cfg_if::cfg_if! {
     if #[cfg(feature = "local_fs")] {
@@ -42,7 +45,6 @@ use warp_core::safe_warn;
 cfg_if::cfg_if! {
     if #[cfg(feature = "local_fs")] {
         use repo_metadata::repositories::{DetectedRepositories, RepoDetectionSource};
-        use warpui::SingletonEntity;
         use repo_metadata::{
             repository::{RepositorySubscriber, SubscriberId},
             RepoMetadataError, Repository, RepositoryUpdate,
@@ -1253,7 +1255,6 @@ impl LocalDiffStateModel {
 
         use std::time::Duration;
 
-        use crate::throttle::throttle;
         if let Some(old_repository) = &self.repository {
             if let Some(subscriber_id) = self.subscriber_id {
                 old_repository.update(ctx, |old_repository, ctx| {

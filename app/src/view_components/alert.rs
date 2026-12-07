@@ -9,8 +9,7 @@ use warpui::{
     ui_components::components::{UiComponent, UiComponentStyles},
 };
 
-use crate::{appearance::Appearance, themes::theme::Fill};
-
+use warp_core::ui::{appearance::Appearance, theme::Fill};
 const ALERT_CORNER_RADIUS: f32 = 4.;
 const ALERT_VERTICAL_PADDING: f32 = 8.;
 const ALERT_HORIZONTAL_PADDING: f32 = 12.;

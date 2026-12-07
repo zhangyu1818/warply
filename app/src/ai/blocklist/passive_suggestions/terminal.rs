@@ -9,7 +9,6 @@ use crate::ai::terminal_suggestions::provider::{SuggestionProvider, TerminalSugg
 use crate::http_api::AIApiError;
 use crate::settings::AISettings;
 use crate::terminal::event::{BlockType, UserBlockCompleted};
-use crate::terminal::model::block::BlockId;
 use crate::terminal::model::session::active_session::ActiveSession;
 use crate::terminal::model::terminal_model::TerminalModel;
 use crate::terminal::model_events::{ModelEvent, ModelEventDispatcher};
@@ -17,6 +16,7 @@ use crate::terminal::view::{AgentModePromptSuggestion, PromptSuggestion};
 use chrono::Utc;
 use parking_lot::FairMutex;
 use serde_json::json;
+use warp_terminal::model::BlockId;
 use warpui::r#async::SpawnedFutureHandle;
 use warpui::{Entity, ModelContext, ModelHandle, SingletonEntity};
 

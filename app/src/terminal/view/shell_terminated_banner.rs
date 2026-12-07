@@ -13,8 +13,6 @@ use warpui::{
     ui_components::{button::ButtonVariant, components::UiComponent as _},
 };
 
-use crate::ui_components;
-
 const MORE_INFO_TEXT: &str = "More info";
 
 /// A banner to display when the shell process terminates.
@@ -138,9 +136,9 @@ impl TerminationType {
         const ICON_SIZE: f32 = 16.;
 
         let icon_type = match self {
-            TerminationType::Normal => ui_components::icons::Icon::Info,
+            TerminationType::Normal => warp_core::ui::icons::Icon::Info,
             TerminationType::Premature { .. } | TerminationType::PtySpawnFailure { .. } => {
-                ui_components::icons::Icon::Warning
+                warp_core::ui::icons::Icon::Warning
             }
         };
 

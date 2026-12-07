@@ -7,20 +7,16 @@ use settings::Setting as _;
 use string_offset::{ByteOffset, CharOffset};
 use warpui::{AppContext, SingletonEntity, ViewContext};
 
-use crate::{
-    appearance::Appearance,
-    completer::{EmptyCompletionContext, SessionContext},
-    editor::TextStyleOperation,
-    settings::InputSettings,
-    themes::theme::{AnsiColorIdentifier, AnsiColors},
+use {
+    crate::completer::EmptyCompletionContext, crate::completer::SessionContext,
+    crate::editor::TextStyleOperation, crate::settings::InputSettings,
+    warp_core::ui::appearance::Appearance, warp_core::ui::theme::AnsiColorIdentifier,
+    warp_core::ui::theme::AnsiColors,
 };
 
 use super::Input;
 
-pub use warp_completer::{
-    ParsedTokenData, ParsedTokensSnapshot, completer::SuggestionTypeName,
-    util::parse_current_commands_and_tokens,
-};
+use warp_completer::{completer::SuggestionTypeName, util::parse_current_commands_and_tokens};
 
 /// Options to enable/disable command decoration and/or AI input background tasks spawned on input
 /// edits.

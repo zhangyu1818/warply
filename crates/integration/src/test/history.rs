@@ -2,20 +2,20 @@ use std::collections::HashMap;
 
 use crate::Builder;
 use settings::Setting as _;
-use warp::{
-    integration_testing::{
-        self,
-        command_search::{assert_command_search_is_open, assert_history_filter_is_active},
-        input::assert_workflow_info_box_is_open,
-        step::new_step_with_default_assertions,
-        terminal::{assert_input_editor_contents, wait_until_bootstrapped_single_pane_for_tab},
-        view_getters::single_input_view,
-    },
-    search::command_search::settings::ShowGlobalWorkflowsInUniversalSearch,
-    sqlite_testing::set_user_and_hostname_for_commands,
-    terminal::{input::Input, model::session::get_local_hostname, shell::ShellType},
-};
 use warpui::{ViewHandle, async_assert};
+use {
+    warp::integration_testing,
+    warp::integration_testing::command_search::assert_command_search_is_open,
+    warp::integration_testing::command_search::assert_history_filter_is_active,
+    warp::integration_testing::input::assert_workflow_info_box_is_open,
+    warp::integration_testing::step::new_step_with_default_assertions,
+    warp::integration_testing::terminal::assert_input_editor_contents,
+    warp::integration_testing::terminal::wait_until_bootstrapped_single_pane_for_tab,
+    warp::integration_testing::view_getters::single_input_view,
+    warp::search::command_search::settings::ShowGlobalWorkflowsInUniversalSearch,
+    warp::sqlite_testing::set_user_and_hostname_for_commands, warp::terminal::input::Input,
+    warp::terminal::model::session::get_local_hostname, warp_terminal::shell::ShellType,
+};
 
 use crate::util::{get_local_user, write_histfiles_for_test};
 

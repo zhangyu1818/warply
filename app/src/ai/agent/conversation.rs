@@ -3,9 +3,8 @@ use crate::ai::agent::comment::CodeReview;
 use crate::ai::agent::util::parse_markdown_into_text_and_code_sections;
 use crate::ai::artifacts::Artifact;
 use crate::ai::blocklist::{RequestInput, ResponseStreamId};
-use crate::ai::llms::LLMId;
 use crate::terminal::general_settings::GeneralSettings;
-use crate::terminal::model::block::BlockId;
+use ai::llm_id::LLMId;
 use chrono::{DateTime, Local};
 use indexmap::IndexMap;
 use itertools::Itertools as _;
@@ -13,6 +12,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::collections::HashSet;
 use std::sync::Arc;
+use warp_terminal::model::BlockId;
 
 use super::task_store::TaskStore;
 use agent_client_protocol::schema::ToolCallUpdate;
@@ -25,36 +25,28 @@ use warpui::color::ColorU;
 use warpui::{EntityId, ModelContext, SingletonEntity};
 
 use crate::ai::agent::CancellationReason;
-use crate::{
-    BlocklistAIHistoryModel, GlobalResourceHandlesProvider,
-    ai::{
-        agent::{
-            AIAgentOutputMessage, AIAgentOutputMessageType, AIAgentText, MarkdownTextSection,
-            icons::{
-                failed_icon, gray_stop_icon, in_progress_icon, succeeded_icon, yellow_stop_icon,
-            },
-            todos::AIAgentTodoList,
-        },
-        blocklist::{BlocklistAIHistoryEvent, ConversationStatusUpdate},
-    },
-    persistence::{
-        ModelEvent,
-        model::{AgentConversationData, PersistedAutoexecuteMode},
-    },
-    ui_components::icons::Icon,
+use {
+    crate::BlocklistAIHistoryModel, crate::GlobalResourceHandlesProvider,
+    crate::ai::agent::AIAgentOutputMessage, crate::ai::agent::AIAgentOutputMessageType,
+    crate::ai::agent::AIAgentText, crate::ai::agent::MarkdownTextSection,
+    crate::ai::agent::icons::failed_icon, crate::ai::agent::icons::gray_stop_icon,
+    crate::ai::agent::icons::in_progress_icon, crate::ai::agent::icons::succeeded_icon,
+    crate::ai::agent::icons::yellow_stop_icon, crate::ai::agent::todos::AIAgentTodoList,
+    crate::ai::blocklist::BlocklistAIHistoryEvent, crate::ai::blocklist::ConversationStatusUpdate,
+    crate::persistence::ModelEvent, persistence::model::AgentConversationData,
+    persistence::model::PersistedAutoexecuteMode, warp_core::ui::icons::Icon,
 };
 
 use super::task::UpdateTaskError;
-use super::{
-    AIAgentAction, AIAgentActionId, AIAgentContext, AIAgentExchange, AIAgentExchangeId,
-    AIAgentInput, AIAgentOutputStatus, AIAgentTodo, AIAgentTodoId, FinishedAIAgentOutput,
-    MessageId, RenderableAIError, SummarizationType, UserQueryMode,
-    task::{
-        Task, TaskId,
-        transaction::{SavedTask, Transaction},
-    },
-};
 use super::{AIAgentOutput, OutputModelInfo, Shared};
+use {
+    super::AIAgentAction, super::AIAgentContext, super::AIAgentExchange, super::AIAgentExchangeId,
+    super::AIAgentInput, super::AIAgentOutputStatus, super::AIAgentTodo, super::AIAgentTodoId,
+    super::FinishedAIAgentOutput, super::MessageId, super::RenderableAIError,
+    super::SummarizationType, super::UserQueryMode, super::task::Task,
+    super::task::transaction::SavedTask, super::task::transaction::Transaction,
+    ai_types::AIAgentActionId, ai_types::TaskId,
+};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TodoStatus {
@@ -681,8 +673,8 @@ impl AIConversation {
                 } = message
                 {
                     if &action.id == action_id {
-                        if let super::AIAgentActionType::CreateDocuments(
-                            super::CreateDocumentsRequest { documents },
+                        if let ai::agent::action::AIAgentActionType::CreateDocuments(
+                            ai::agent::action::CreateDocumentsRequest { documents },
                         ) = &action.action
                         {
                             let titles = documents
@@ -998,7 +990,12 @@ impl AIConversation {
                     output
                         .get()
                         .actions()
-                        .filter(|a| matches!(a.action, super::AIAgentActionType::UseComputer(_)))
+                        .filter(|a| {
+                            matches!(
+                                a.action,
+                                ai::agent::action::AIAgentActionType::UseComputer(_)
+                            )
+                        })
                         .map(|a| a.id.clone())
                         .collect::<Vec<_>>()
                 })
@@ -2432,8 +2429,7 @@ pub enum UpdateConversationError {
 }
 
 /// A globally unique ID for a conversation with an AI agent.
-pub use ai_types::AIConversationId;
-
+use ai_types::AIConversationId;
 /// Returns an iterator over `AIAgentContext`s attached to inputs in the given `exchanges`, in the
 /// same order in which they appeared.
 pub(super) fn context_in_exchanges<'a>(

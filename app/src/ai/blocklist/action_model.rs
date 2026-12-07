@@ -16,13 +16,14 @@ mod execute;
 
 use crate::ai::agent::AIAgentInput;
 use crate::ai::agent::conversation::ConversationStatus;
-use crate::ai::agent::{
-    AIAgentActionResultType, AIAgentActionType, AIAgentExchange, CancellationReason,
-    RequestCommandOutputResult,
-};
 pub use execute::{
     ReadFileContextResult, RequestFileEditsExecutor, ShellCommandExecutor,
     ShellCommandExecutorEvent, read_local_file_context,
+};
+use {
+    crate::ai::agent::AIAgentExchange, crate::ai::agent::CancellationReason,
+    ai::agent::action::AIAgentActionType, ai::agent::action_result::AIAgentActionResultType,
+    ai::agent::action_result::RequestCommandOutputResult,
 };
 
 use std::{
@@ -31,27 +32,24 @@ use std::{
     sync::Arc,
 };
 
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::hooks::{pre_tool, tool_result};
+use ai_types::AIConversationId;
 use itertools::Itertools;
 use parking_lot::FairMutex;
 use warpui::{AppContext, Entity, EntityId, ModelContext, ModelHandle, SingletonEntity};
 
-use crate::{
-    ai::{
-        agent::{AIAgentAction, AIAgentActionId, AIAgentActionResult},
-        get_relevant_files::controller::GetRelevantFilesController,
-    },
-    terminal::{
-        TerminalModel, model::session::active_session::ActiveSession,
-        model_events::ModelEventDispatcher,
-    },
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::agent::AIAgentActionResult,
+    crate::ai::get_relevant_files::controller::GetRelevantFilesController,
+    crate::terminal::TerminalModel, crate::terminal::model::session::active_session::ActiveSession,
+    crate::terminal::model_events::ModelEventDispatcher, ai_types::AIAgentActionId,
 };
 
-use self::execute::{
-    BlocklistAIActionExecutor, BlocklistAIActionExecutorEvent, NotExecutedReason,
-    RunningActionPhase, TryExecuteResult, ask_user_question::AskUserQuestionExecutor,
-    search_codebase::SearchCodebaseExecutor,
+use {
+    self::execute::BlocklistAIActionExecutor, self::execute::BlocklistAIActionExecutorEvent,
+    self::execute::NotExecutedReason, self::execute::RunningActionPhase,
+    self::execute::TryExecuteResult, self::execute::search_codebase::SearchCodebaseExecutor,
+    execute::AskUserQuestionExecutor,
 };
 
 use super::BlocklistAIHistoryModel;

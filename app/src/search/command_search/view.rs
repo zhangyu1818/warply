@@ -22,24 +22,21 @@ use warpui::{
     ui_components::components::{UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    ai::execution_context::AiExecutionContext,
-    appearance::Appearance,
-    completer::SessionContext,
-    search::{
-        QueryFilter,
-        command_search::searcher::{CommandSearchItemAction, CommandSearchMixer},
-        result_renderer::{QueryResultRenderer, QueryResultRendererStyles},
-        search_bar::{SearchBar, SearchBarEvent, SearchBarState, SearchResultOrdering},
-    },
-    settings::AISettings,
-    terminal::{
-        History, HistoryEvent,
-        input::MenuPositioning,
-        resizable_data::{DEFAULT_UNIVERSAL_SEARCH_WIDTH, ModalType, ResizableData},
-    },
-};
 use warp_core::SessionId;
+use {
+    crate::ai::execution_context::AiExecutionContext, crate::completer::SessionContext,
+    crate::search::command_search::searcher::CommandSearchItemAction,
+    crate::search::command_search::searcher::CommandSearchMixer,
+    crate::search::data_source::QueryFilter, crate::search::result_renderer::QueryResultRenderer,
+    crate::search::result_renderer::QueryResultRendererStyles,
+    crate::search::search_bar::SearchBar, crate::search::search_bar::SearchBarEvent,
+    crate::search::search_bar::SearchBarState, crate::search::search_bar::SearchResultOrdering,
+    crate::settings::AISettings, crate::terminal::History, crate::terminal::HistoryEvent,
+    crate::terminal::input::MenuPositioning,
+    crate::terminal::resizable_data::DEFAULT_UNIVERSAL_SEARCH_WIDTH,
+    crate::terminal::resizable_data::ModalType, crate::terminal::resizable_data::ResizableData,
+    warp_core::ui::appearance::Appearance,
+};
 
 use super::{
     ai_queries::AIQueriesDataSource,
@@ -830,8 +827,7 @@ pub mod styles {
     use pathfinder_color::ColorU;
     use warpui::elements::{Border, DropShadow, ScrollbarWidth};
 
-    use crate::{appearance::Appearance, themes::theme::Fill};
-
+    use warp_core::ui::{appearance::Appearance, theme::Fill};
     pub const CORNER_RADIUS: f32 = 8.;
     pub const VIEW_WIDTH: f32 = 700.;
     pub const VIEW_HEIGHT: f32 = 450.;

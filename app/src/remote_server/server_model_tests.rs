@@ -3,9 +3,9 @@ use std::collections::HashMap;
 use warpui::{App, ModelHandle};
 
 use super::super::diff_state_tracker::RemoteDiffStateManager;
-use super::super::protocol::RequestId;
 use super::super::server_buffer_tracker::ServerBufferTracker;
 use super::{PendingFileOps, ServerModel};
+use ::remote_server::protocol::RequestId;
 
 fn test_model_with_diff_states(diff_states: ModelHandle<RemoteDiffStateManager>) -> ServerModel {
     ServerModel {

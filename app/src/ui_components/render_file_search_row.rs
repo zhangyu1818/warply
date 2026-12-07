@@ -22,9 +22,9 @@ use warpui::fonts::{Properties, Weight};
 use warpui::text_layout::{ClipConfig, ClipDirection, ClipStyle};
 use warpui::{AppContext, Element};
 
-use crate::appearance::Appearance;
-use crate::search::ItemHighlightState;
 use crate::search::ai_context_menu::safe_truncate;
+use crate::search::result_renderer::ItemHighlightState;
+use warp_core::ui::appearance::Appearance;
 use warpui::SingletonEntity;
 
 pub const MAX_COMBINED_LENGTH: usize = 55;

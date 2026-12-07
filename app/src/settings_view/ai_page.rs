@@ -1,6 +1,5 @@
 use crate::ai::acp::config_options::{AcpConfigOption, probe_config_options};
 use crate::ai::acp::registry::AcpRegistryModel;
-use crate::appearance::{Appearance, AppearanceEvent};
 use crate::editor::{
     EditorOptions, EditorView, Event as EditorEvent, InteractionState, SingleLineEditorOptions,
     TextColors,
@@ -25,6 +24,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use strum::IntoEnumIterator;
 use warp_core::channel::{Channel, ChannelState};
+use warp_core::ui::appearance::{Appearance, AppearanceEvent};
 use warp_core::ui::theme::color::internal_colors;
 use warpui::elements::{
     Align, ChildView, Container, CrossAxisAlignment, Fill, Flex, MouseStateHandle, ParentElement,

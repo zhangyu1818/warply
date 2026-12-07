@@ -1,14 +1,5 @@
 use std::sync::Arc;
 
-use crate::{
-    appearance::Appearance,
-    settings::{AISettings, InputSettings},
-    terminal::{
-        input::{Input, InputAction, InputSuggestionsMode, MenuPositioning},
-        model::TerminalModel,
-        view::{PADDING_LEFT, TerminalAction},
-    },
-};
 use warp_completer::completer::Description;
 use warpui::{
     AppContext, SingletonEntity, ViewHandle,
@@ -21,6 +12,13 @@ use warpui::{
     fonts::Weight,
     presenter::ChildView,
     ui_components::components::{UiComponent, UiComponentStyles},
+};
+use {
+    crate::settings::AISettings, crate::settings::InputSettings, crate::terminal::input::Input,
+    crate::terminal::input::InputAction, crate::terminal::input::InputSuggestionsMode,
+    crate::terminal::input::MenuPositioning, crate::terminal::model::TerminalModel,
+    crate::terminal::view::PADDING_LEFT, crate::terminal::view::TerminalAction,
+    warp_core::ui::appearance::Appearance,
 };
 
 /// Whether the terminal input message bar should be shown.

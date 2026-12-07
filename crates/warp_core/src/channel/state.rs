@@ -3,7 +3,7 @@ use parking_lot::Mutex;
 use std::{borrow::Cow, collections::HashSet};
 
 use crate::AppId;
-use crate::{channel::config::ChannelConfig, features::FeatureFlag};
+use {crate::channel::config::ChannelConfig, warp_features::FeatureFlag};
 
 use super::Channel;
 

@@ -10,19 +10,17 @@ use warpui::units::{IntoLines as _, Lines};
 
 use crate::terminal::event::Event;
 
-use super::{
-    ObfuscateSecrets, RespectObfuscatedSecrets,
-    ansi::{self, Attr, Handler, PrecmdValue, PreexecValue, Processor},
-    block::{BlockGridPoint, BlockSize},
-    blockgrid::BlockGrid,
-    bootstrap::BootstrapStage,
-    find::RegexDFAs,
-    grid::grid_handler::RegexIter,
-    grid::{Cursor, RespectDisplayedOutput},
-    index::{Point, VisibleRow},
-};
 use crate::terminal::{SizeInfo, event_listener::ChannelEventListener};
 use warp_terminal::model::{KeyboardModes, KeyboardModesApplyBehavior};
+use {
+    super::ansi, super::ansi::Attr, super::ansi::Handler, super::ansi::PrecmdValue,
+    super::ansi::PreexecValue, super::ansi::Processor, super::block::BlockGridPoint,
+    super::block::BlockSize, super::blockgrid::BlockGrid, super::bootstrap::BootstrapStage,
+    super::grid::Cursor, super::grid::RespectDisplayedOutput, super::grid::grid_handler::RegexIter,
+    super::index::Point, super::index::VisibleRow,
+    crate::terminal::model::secrets::ObfuscateSecrets,
+    crate::terminal::model::secrets::RespectObfuscatedSecrets, regex_dfas::RegexDFAs,
+};
 
 macro_rules! delegate {
     ($self:ident.$method:ident( $( $arg:expr ),* )) => {
@@ -808,7 +806,7 @@ impl HeaderGrid {
 // Utilities used in tests for HeaderGrid.
 #[cfg(test)]
 impl HeaderGrid {
-    pub fn command_cursor_flags(&self) -> &super::cell::Flags {
+    pub fn command_cursor_flags(&self) -> &warp_terminal::model::grid::cell::Flags {
         self.prompt_and_command_grid
             .grid_storage()
             .cursor()

@@ -12,8 +12,6 @@ pub mod import;
 mod init;
 mod input;
 mod input_mode;
-pub mod macros;
-pub mod manager;
 mod pane;
 pub(crate) mod schema_generation;
 mod scroll;
@@ -103,21 +101,20 @@ impl SettingsFileError {
     }
 }
 
-use crate::{
-    root_view::QuakeModePinPosition,
-    terminal::{BlockListSettings, BlockPadding},
-    themes::theme::{ThemeKind, WarpTheme},
-    user_config::WarpConfig,
-};
 use lazy_static::lazy_static;
 use pathfinder_geometry::{rect::RectF, vector::Vector2F};
 use serde::{Deserialize, Serialize};
 use settings::Setting as _;
 use std::{collections::HashMap, ops::Mul, path::PathBuf};
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::{
     AppContext, DisplayIdx, SingletonEntity, elements::DEFAULT_UI_LINE_HEIGHT_RATIO,
     keymap::Keystroke,
+};
+use {
+    crate::root_view::QuakeModePinPosition, crate::terminal::BlockListSettings,
+    crate::terminal::BlockPadding, crate::themes::theme::ThemeKind, crate::user_config::WarpConfig,
+    warp_core::ui::theme::WarpTheme,
 };
 
 // The following are user preferences keys.

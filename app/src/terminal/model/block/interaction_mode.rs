@@ -1,14 +1,12 @@
 use warp_terminal::model::{Point, grid::Dimensions};
 
-use crate::{
-    ai::{
-        agent::{AIAgentActionId, conversation::AIConversationId, task::TaskId},
-        blocklist::block::cli_controller::{LongRunningCommandControlState, UserTakeOverReason},
-    },
-    terminal::model::{
-        RespectObfuscatedSecrets,
-        grid::{RespectDisplayedOutput, grid_handler::GridHandler},
-    },
+use {
+    crate::ai::blocklist::block::cli_controller::LongRunningCommandControlState,
+    crate::ai::blocklist::block::cli_controller::UserTakeOverReason,
+    crate::terminal::model::grid::RespectDisplayedOutput,
+    crate::terminal::model::grid::grid_handler::GridHandler,
+    crate::terminal::model::secrets::RespectObfuscatedSecrets, ai_types::AIAgentActionId,
+    ai_types::AIConversationId, ai_types::TaskId,
 };
 
 use super::{Block, SerializedAIMetadata};

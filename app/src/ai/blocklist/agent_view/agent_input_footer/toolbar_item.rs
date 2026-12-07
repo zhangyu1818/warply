@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::context_chips::{ContextChipKind, agent_footer_available_chips, available_chips};
 use crate::settings::CodeSettings;
-use crate::ui_components::icons::Icon;
+use warp_core::ui::icons::Icon;
 use warpui::SingletonEntity as _;
 
 use super::editor::AgentToolbarEditorMode;

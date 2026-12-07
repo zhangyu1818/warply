@@ -29,13 +29,14 @@ use super::buffer::{
     ActionWithSelectionDelta, EditOrigin, EditResult, StyledBufferBlocks, StyledBufferRun,
 };
 use super::core::{CoreEditorAction, CoreEditorActionType};
-use super::text::{
-    BlockHeaderSize, BlockType, BufferBlockItem, BufferBlockStyle, FormattedTable,
-    TABLE_BLOCK_MARKDOWN_LANG,
-};
 use super::{
     buffer::{Buffer, StyledBufferBlock},
     text::TextStylesWithMetadata,
+};
+use {
+    super::text::BlockHeaderSize, super::text::BlockType, super::text::BufferBlockItem,
+    super::text::BufferBlockStyle, markdown_parser::FormattedTable,
+    markdown_parser::markdown_parser::TABLE_BLOCK_MARKDOWN_LANG,
 };
 
 /// A Markdown format to serialize a [`Buffer`] into.

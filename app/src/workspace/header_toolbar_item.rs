@@ -1,8 +1,8 @@
 use serde::{Deserialize, Serialize};
 
-use crate::features::FeatureFlag;
-use crate::ui_components::icons::Icon;
 use crate::workspace::tab_settings::TabSettings;
+use warp_core::ui::icons::Icon;
+use warp_features::FeatureFlag;
 
 use settings::Setting as _;
 use warpui::{AppContext, SingletonEntity};

@@ -1,10 +1,4 @@
 use super::dropdown::DropdownAction;
-use crate::{
-    appearance::Appearance,
-    menu::{Event as MenuEvent, Menu, MenuItem, MenuItemFields, MenuVariant},
-    themes::theme::Fill,
-    ui_components::icons::Icon,
-};
 use pathfinder_geometry::vector::vec2f;
 use warpui::{
     Action, AppContext, BlurContext, Element, Entity, SingletonEntity, TypedActionView, View,
@@ -19,6 +13,11 @@ use warpui::{
         button::ButtonVariant,
         components::{Coords, UiComponent, UiComponentStyles},
     },
+};
+use {
+    crate::menu::Event as MenuEvent, crate::menu::Menu, crate::menu::MenuItem,
+    crate::menu::MenuItemFields, crate::menu::MenuVariant, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons::Icon, warp_core::ui::theme::Fill,
 };
 
 #[cfg(test)]

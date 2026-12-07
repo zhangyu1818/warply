@@ -1,6 +1,6 @@
 use warpui::{Element, elements::MouseStateHandle};
 
-use crate::{appearance::Appearance, terminal::view::TerminalAction};
+use {crate::terminal::view::TerminalAction, warp_core::ui::appearance::Appearance};
 
 use super::{
     InlineBannerButtonState, InlineBannerCloseButton, InlineBannerContent, InlineBannerStyle,

@@ -1,6 +1,6 @@
-use crate::ai::agent::{AIAgentActionResultType, AIAgentActionType};
 use crate::ai::blocklist::BlocklistAIPermissions;
 use ai::agent::action_result::{AskUserQuestionAnswerItem, AskUserQuestionResult};
+use ai::agent::{action::AIAgentActionType, action_result::AIAgentActionResultType};
 use warpui::{Entity, EntityId, ModelContext, SingletonEntity};
 
 use super::{ActionExecution, AnyActionExecution, ExecuteActionInput};

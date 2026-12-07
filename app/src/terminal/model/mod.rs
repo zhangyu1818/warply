@@ -1,6 +1,4 @@
-pub use grid::GridStorage;
 pub use terminal_model::TerminalModel;
-
 #[cfg(test)]
 #[macro_export]
 macro_rules! assert_lines_approx_eq {
@@ -39,8 +37,7 @@ pub mod terminal_model;
 #[cfg(test)]
 pub mod test_utils;
 
-pub use secrets::{
-    ObfuscateSecrets, RespectObfuscatedSecrets, Secret, SecretHandle,
-    set_user_and_enterprise_secret_regexes,
+pub use {
+    secret_redaction::set_user_and_enterprise_secret_regexes, secrets::ObfuscateSecrets,
+    secrets::RespectObfuscatedSecrets, secrets::Secret, secrets::SecretHandle,
 };
-pub use warp_terminal::model::{BlockId, char_or_str, escape_sequences, grid::cell, mouse};

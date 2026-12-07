@@ -16,10 +16,6 @@ use markdown_parser::{FormattedText, FormattedTextInline, TableAlignment};
 use pathfinder_color::ColorU;
 use pathfinder_geometry::vector::vec2f;
 use std::sync::Arc;
-use warp_core::{
-    features::FeatureFlag,
-    ui::{appearance::Appearance, color::blend::Blend, theme::color::internal_colors},
-};
 use warpui::{
     Action, AppContext, Element, EventContext, SingletonEntity, View, ViewHandle,
     assets::asset_cache::{AssetCache, AssetSource, AssetState},
@@ -42,57 +38,14 @@ use warpui::{
         components::{Coords, UiComponent, UiComponentStyles},
     },
 };
+use {
+    warp_core::ui::appearance::Appearance, warp_core::ui::color::blend::Blend,
+    warp_core::ui::theme::color::internal_colors, warp_features::FeatureFlag,
+};
 
 use super::{add_highlights_to_rich_text, add_highlights_to_text, output::LinkActionConstructors};
 use crate::ai::agent::MessageId;
 use crate::terminal::grid_renderer::{FOCUSED_MATCH_COLOR, MATCH_COLOR};
-use crate::{
-    ai::{
-        acp::acp_raw_image_id_from_source,
-        agent::{
-            AIAgentAction, AIAgentActionType, AIAgentInput, AIAgentOutputMessageType,
-            AIAgentTextSection, AgentOutputImage, AgentOutputImageLayout,
-            AgentOutputMermaidDiagram, AgentOutputTable, ProgrammingLanguage, RenderableAIError,
-            SummarizationType, UserQueryMode, icons::red_stop_icon,
-        },
-        blocklist::{
-            TextLocation,
-            block::{
-                AIBlockAction, CollapsibleElementState, CollapsibleExpansionState,
-                EmbeddedCodeEditorView, TableSectionHandles, find::FindState,
-                view_impl::CONTENT_HORIZONTAL_PADDING,
-            },
-            code_block::{
-                CodeBlockOptions, CodeSnippetButtonHandles, render_code_block_plain,
-                render_code_block_with_warp_text,
-            },
-            inline_action::inline_action_icons::icon_size,
-            model::{AIBlockModel, AIBlockModelHelper},
-            secret_redaction::{SecretRedactionState, redact_secrets_in_element},
-            view_util::error_color,
-        },
-    },
-    code::{editor::view::CodeEditorView, editor_management::CodeSource},
-    notebooks::editor::{markdown_table_appearance, rich_text_styles},
-    terminal::{
-        ShellLaunchData, find::TerminalFindModel, safe_mode_settings::get_secret_obfuscation_mode,
-    },
-    ui_components::{blended_colors, icons::Icon},
-    workspace::WorkspaceAction,
-};
-use crate::{
-    ai::{
-        agent::{ShellCommandDelay, icons},
-        blocklist::{
-            BlocklistAIActionModel, ShellCommandExecutor,
-            block::status_bar::BlocklistAIStatusBarAction,
-        },
-        loading::shimmering_warp_loading_text,
-    },
-    terminal::{self, TerminalModel, view::TerminalAction},
-    util::link_detection::{DetectedLinksState, add_link_detection_mouse_interactions},
-    util::time_format::format_elapsed_seconds,
-};
 use crate::{search::slash_command_menu::static_commands::commands, settings::FontSettings};
 use warp_editor::content::{
     edit::resolve_asset_source_relative_to_directory, mermaid_diagram::mermaid_asset_source,
@@ -100,6 +53,46 @@ use warp_editor::content::{
 use warp_util::path::to_relative_path;
 use warpui::elements::shimmering_text::ShimmeringTextStateHandle;
 use warpui::elements::{Highlight, HighlightedRange};
+use {
+    crate::ai::acp::acp_raw_image_id_from_source, crate::ai::agent::AIAgentAction,
+    crate::ai::agent::AIAgentInput, crate::ai::agent::AIAgentOutputMessageType,
+    crate::ai::agent::AIAgentTextSection, crate::ai::agent::AgentOutputImage,
+    crate::ai::agent::AgentOutputImageLayout, crate::ai::agent::AgentOutputMermaidDiagram,
+    crate::ai::agent::AgentOutputTable, crate::ai::agent::ProgrammingLanguage,
+    crate::ai::agent::RenderableAIError, crate::ai::agent::SummarizationType,
+    crate::ai::agent::UserQueryMode, crate::ai::agent::icons::red_stop_icon,
+    crate::ai::blocklist::TextLocation, crate::ai::blocklist::block::AIBlockAction,
+    crate::ai::blocklist::block::CollapsibleElementState,
+    crate::ai::blocklist::block::CollapsibleExpansionState,
+    crate::ai::blocklist::block::EmbeddedCodeEditorView,
+    crate::ai::blocklist::block::TableSectionHandles, crate::ai::blocklist::block::find::FindState,
+    crate::ai::blocklist::block::view_impl::CONTENT_HORIZONTAL_PADDING,
+    crate::ai::blocklist::code_block::CodeBlockOptions,
+    crate::ai::blocklist::code_block::CodeSnippetButtonHandles,
+    crate::ai::blocklist::code_block::render_code_block_plain,
+    crate::ai::blocklist::code_block::render_code_block_with_warp_text,
+    crate::ai::blocklist::inline_action::inline_action_icons::icon_size,
+    crate::ai::blocklist::model::AIBlockModel, crate::ai::blocklist::model::AIBlockModelHelper,
+    crate::ai::blocklist::secret_redaction::SecretRedactionState,
+    crate::ai::blocklist::secret_redaction::redact_secrets_in_element,
+    crate::ai::blocklist::view_util::error_color, crate::code::editor::view::CodeEditorView,
+    crate::code::editor_management::CodeSource,
+    crate::notebooks::editor::markdown_table_appearance,
+    crate::notebooks::editor::rich_text_styles, crate::terminal::find::TerminalFindModel,
+    crate::terminal::safe_mode_settings::get_secret_obfuscation_mode,
+    crate::workspace::WorkspaceAction, ai::agent::action::AIAgentActionType,
+    warp_core::ui::icons::Icon, warp_terminal::shell::ShellLaunchData,
+};
+use {
+    crate::ai::agent::icons, crate::ai::blocklist::BlocklistAIActionModel,
+    crate::ai::blocklist::ShellCommandExecutor,
+    crate::ai::blocklist::block::status_bar::BlocklistAIStatusBarAction,
+    crate::ai::loading::shimmering_warp_loading_text, crate::terminal,
+    crate::terminal::TerminalModel, crate::terminal::view::TerminalAction,
+    crate::util::link_detection::DetectedLinksState,
+    crate::util::link_detection::add_link_detection_mouse_interactions,
+    crate::util::time_format::format_elapsed_seconds, ai::agent::action::ShellCommandDelay,
+};
 
 pub const STATUS_ICON_SIZE_DELTA: f32 = 4.;
 pub const STATUS_FOOTER_VERTICAL_PADDING: f32 = 4.;
@@ -624,7 +617,7 @@ pub fn render_output_status_text(
     let internal_element = match label {
         MaybeShimmeringText::Static(text) => {
             let sub_text_color =
-                blended_colors::text_sub(appearance.theme(), appearance.theme().surface_1());
+                internal_colors::text_sub(appearance.theme(), appearance.theme().surface_1());
             Text::new(
                 text,
                 appearance.ui_font_family(),
@@ -667,7 +660,7 @@ fn render_image_source_link(props: ImageSourceLinkProps<'_>, app: &AppContext) -
     render_text_section_with_options(
         TextSectionProps {
             text: props.source,
-            text_color: blended_colors::text_sub(
+            text_color: internal_colors::text_sub(
                 Appearance::as_ref(app).theme(),
                 Appearance::as_ref(app).theme().surface_1(),
             ),
@@ -1939,7 +1932,7 @@ fn render_visual_markdown_block<A: Action>(
         appearance.monospace_font_family(),
         appearance.monospace_font_size(),
     )
-    .with_color(blended_colors::text_sub(theme, theme.surface_2()))
+    .with_color(internal_colors::text_sub(theme, theme.surface_2()))
     .finish();
 
     let image = WarpImage::new(asset_source, CacheOption::BySize)
@@ -2040,7 +2033,7 @@ fn render_visual_card(
     let appearance = Appearance::as_ref(app);
     let theme = appearance.theme();
     let header_background = theme.surface_2();
-    let header_text_color = blended_colors::text_main(theme, header_background);
+    let header_text_color = internal_colors::text_main(theme, header_background);
     let header_icon = ConstrainedBox::new(icon.to_warpui_icon(header_text_color.into()).finish())
         .with_width(16.)
         .with_height(16.)
@@ -2483,7 +2476,7 @@ pub fn render_code_output_section<A: Action>(
             appearance.monospace_font_family(),
             appearance.monospace_font_size(),
         )
-        .with_color(blended_colors::text_sub(theme, theme.surface_3()))
+        .with_color(internal_colors::text_sub(theme, theme.surface_3()))
         .with_selection_color(if props.is_ai_input_enabled {
             theme.text_selection_as_context_color().into_solid()
         } else {
@@ -2730,7 +2723,7 @@ pub fn render_failed_output(props: FailedOutputProps, app: &AppContext) -> Box<d
                     appearance.monospace_font_family(),
                     appearance.monospace_font_size(),
                 )
-                .with_color(blended_colors::text_sub(
+                .with_color(internal_colors::text_sub(
                     appearance.theme(),
                     appearance.theme().surface_1(),
                 ))
@@ -2821,7 +2814,7 @@ pub fn render_query_text(props: UserQueryProps<'_>, app: &AppContext) -> Text {
         appearance.monospace_font_size(),
     )
     .with_style(*props.font_properties)
-    .with_color(blended_colors::text_main(theme, theme.surface_1()))
+    .with_color(internal_colors::text_main(theme, theme.surface_1()))
     .with_selection_color(if props.is_ai_input_enabled {
         theme.text_selection_as_context_color().into_solid()
     } else {

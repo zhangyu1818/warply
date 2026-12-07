@@ -4,10 +4,8 @@ use std::ops::Range;
 use std::sync::{Arc, Mutex};
 
 use crate::ai::active_agent_views_model::ActiveAgentViewsModel;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::agent_conversations_model::AgentConversationsModel;
 use crate::ai::blocklist::history_model::BlocklistAIHistoryModel;
-use crate::appearance::Appearance;
 use crate::editor::{
     EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys,
     PropagateHorizontalNavigationKeys, SingleLineEditorOptions, TextOptions,
@@ -24,7 +22,9 @@ use crate::workspace::view::conversation_list::item::{
     ItemProps, ItemState, OverflowMenuDisplay, STATIC_ITEM_MIN_HEIGHT, StaticItemProps,
     render_item, render_static_item,
 };
+use ai_types::AIConversationId;
 use warp_core::ui::Icon;
+use warp_core::ui::appearance::Appearance;
 
 use super::view_model::{ConversationEntry, ConversationListViewModel};
 use warp_editor::editor::NavigationKey;

@@ -5,7 +5,6 @@ use crate::search::command_palette::mixer::CommandPaletteItemAction;
 use crate::search::data_source::{Query, QueryResult};
 use crate::search::files::model::FileSearchModel;
 use crate::search::files::search_item::FileSearchResult;
-use crate::search::mixer::{AsyncDataSource, BoxFuture, DataSourceRunErrorWrapper};
 use futures_lite::FutureExt;
 use fuzzy_match::FuzzyMatchResult;
 use instant::Instant;
@@ -17,6 +16,10 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use warp_util::path::CleanPathResult;
 use warpui::{AppContext, Entity, SingletonEntity};
+use {
+    crate::search::mixer::AsyncDataSource, crate::search::mixer::DataSourceRunErrorWrapper,
+    warpui::r#async::BoxFuture,
+};
 
 const MAX_RESULTS: usize = 100;
 

@@ -1,12 +1,12 @@
 use super::SlashCommandEntryState;
 use crate::ai::acp::model::{AcpAgentModel, AcpAgentState};
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::{
     BlocklistAIHistoryModel, QueuedQuery, QueuedQueryModel, QueuedQueryOrigin,
 };
 use crate::search::slash_command_menu::static_commands::commands;
 use crate::terminal::input::slash_commands::SlashCommandsEvent;
 use crate::terminal::input::tests::{add_window_with_bootstrapped_terminal, initialize_app};
+use ai_types::AIConversationId;
 use warpui::{App, SingletonEntity as _};
 
 #[test]

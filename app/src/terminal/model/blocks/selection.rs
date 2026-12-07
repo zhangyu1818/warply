@@ -10,20 +10,16 @@ use warpui::{
     units::{IntoLines as _, Lines},
 };
 
-use crate::{
-    ai::blocklist::{AIBlock, block::PendingUserQueryBlock},
-    env_vars::env_var_collection_block::EnvVarCollectionBlock,
-    terminal::{
-        GridType,
-        event::Event as TerminalEvent,
-        model::{
-            block::BlockSection,
-            index::{Direction, Point, Side},
-            selection::{ExpandedSelectionRange, Selection, SelectionDirection},
-            terminal_model::{BlockIndex, WithinBlock},
-        },
-        warpify::success_block::WarpifySuccessBlock,
-    },
+use {
+    crate::ai::blocklist::AIBlock, crate::ai::blocklist::block::PendingUserQueryBlock,
+    crate::env_vars::env_var_collection_block::EnvVarCollectionBlock, crate::terminal::GridType,
+    crate::terminal::event::Event as TerminalEvent, crate::terminal::model::block::BlockSection,
+    crate::terminal::model::index::Direction, crate::terminal::model::index::Point,
+    crate::terminal::model::index::Side, crate::terminal::model::selection::ExpandedSelectionRange,
+    crate::terminal::model::selection::Selection,
+    crate::terminal::model::selection::SelectionDirection,
+    crate::terminal::model::terminal_model::WithinBlock,
+    crate::terminal::warpify::success_block::WarpifySuccessBlock, warp_terminal::model::BlockIndex,
 };
 
 use super::{

@@ -3,7 +3,7 @@ use warp_core::ui::theme::Fill;
 use warpui::fonts::FamilyId;
 use warpui::{Action, AppContext, Element};
 
-use crate::appearance::Appearance;
+use warp_core::ui::appearance::Appearance;
 
 use super::result_renderer::ItemHighlightState;
 

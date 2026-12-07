@@ -5,10 +5,10 @@ use warpui::SingletonEntity;
 
 use crate::env_vars::EnvVarCollection;
 use crate::env_vars::EnvVarValue;
-use crate::terminal::shell::ShellType;
-use crate::{
-    ai::agent::AIAgentCitation, cloud_object::model::persistence::CloudModel,
-    workflows::command_parser::command_matches_workflow,
+use warp_terminal::shell::ShellType;
+use {
+    crate::cloud_object::model::persistence::CloudModel,
+    crate::workflows::command_parser::command_matches_workflow, ai::agent::AIAgentCitation,
 };
 
 /// Returns true iff the `command` is directly copied from the `document`.

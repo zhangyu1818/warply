@@ -4,14 +4,14 @@ use ai::hooks::{DeclaredBinding, HookBoundary, HookPayload};
 use warpui::{App, ModelHandle, SingletonEntity};
 
 use super::*;
-use crate::ai::agent::task::TaskId;
-use crate::ai::agent::{AIAgentActionId, AIAgentPtyWriteMode};
 use crate::ai::blocklist::BlocklistAIActionModel;
 use crate::ai::blocklist::hooks::test_utils::{
     HookTestApp, action_model, hook_test_app, init_project_action, read_nothing_action, settle,
     shell_action,
 };
-use crate::terminal::model::block::BlockId;
+use ai_types::TaskId;
+use warp_terminal::model::BlockId;
+use {ai::agent::action::AIAgentPtyWriteMode, ai_types::AIAgentActionId};
 
 fn observe(
     app: &mut App,

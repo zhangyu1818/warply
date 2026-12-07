@@ -1,10 +1,9 @@
 use warpui::Element;
 
-use crate::{
-    appearance::Appearance,
-    cloud_object::{CloudObjectMetadata, Space},
-    drive::DriveObjectType,
-    themes::theme::Fill,
+use {
+    crate::cloud_object::CloudObjectMetadata, crate::cloud_object::Space,
+    crate::drive::DriveObjectType, warp_core::ui::appearance::Appearance,
+    warp_core::ui::theme::Fill,
 };
 
 use super::{LocalObjectItem, LocalObjectItemId};

@@ -14,7 +14,7 @@ use warp::integration_testing::{
     },
     view_getters::{single_input_view_for_tab, single_terminal_view_for_tab},
 };
-use warp::terminal::shell::ShellType;
+use warp_terminal::shell::ShellType;
 use warpui::{Event, async_assert_eq, integration::TestStep};
 
 use crate::Builder;

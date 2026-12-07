@@ -14,18 +14,20 @@ use crate::terminal::model::block::SerializedBlock;
 use crate::terminal::model::blocks::BlockList;
 use crate::terminal::model::completions::ShellCompletion;
 use crate::terminal::model::terminal_model::HandlerEvent;
-use crate::terminal::shell::ShellType;
 use crate::ui_events::ImageProtocol;
 use crate::util::AsciiDebug;
+use warp_terminal::shell::ShellType;
 
 use super::history::HistoryEntry;
 use super::model::ansi::{ExternalShellWidgetSelectionValue, WarpificationUnavailableReason};
-use super::model::block::BlockId;
 use super::model::session::SessionInfo;
-use super::model::terminal_model::{BlockIndex, ExitReason, TmuxInstallationState};
 use warp_core::SessionId;
+use warp_terminal::model::BlockId;
+use {
+    super::model::terminal_model::ExitReason, super::model::terminal_model::TmuxInstallationState,
+    warp_terminal::model::BlockIndex,
+};
 
-pub use remote_server::setup::RemoteServerSetupState;
 use warp_util::lazy::Lazy;
 
 #[derive(Clone)]

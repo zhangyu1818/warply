@@ -1,6 +1,6 @@
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::history_model::{AIConversationMetadata, BlocklistAIHistoryModel};
 use crate::ai::conversation_navigation::ConversationNavigationData;
+use ai_types::AIConversationId;
 use chrono::{DateTime, Utc};
 
 use super::AgentRunDisplayStatus;

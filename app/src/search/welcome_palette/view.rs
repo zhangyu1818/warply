@@ -7,7 +7,7 @@ use chrono::Utc;
 use itertools::Itertools as _;
 use pathfinder_geometry::vector::vec2f;
 use warp_core::context_flag::ContextFlag;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::elements::{
     Border, ChildView, Clipped, ClippedScrollStateHandle, ClippedScrollable, ConstrainedBox,
     Container, CornerRadius, Fill, Flex, MainAxisAlignment, MainAxisSize, MouseStateHandle,
@@ -23,12 +23,10 @@ use warpui::{
 };
 
 use super::super::palette_styles as styles;
-use crate::appearance::Appearance;
 use crate::cloud_object::model::persistence::CloudModel;
 use crate::object_ids::SyncId;
 use crate::palette::PaletteMode;
 use crate::pane_group::pane::welcome_view::WelcomeViewAction;
-use crate::search::QueryFilter;
 use crate::search::action::search_item::MatchedBinding;
 use crate::search::action::{CommandBindingDataSource, Event as CommandBindingDataSourceEvent};
 use crate::search::binding_source::BindingSource;
@@ -38,6 +36,7 @@ use crate::search::command_palette::new_session::{AllowedSessionKinds, NewSessio
 use crate::search::command_palette::{CommandPaletteMixer, launch_config};
 use crate::search::command_search::projects::project_data_source::ProjectDataSource;
 use crate::search::command_search::projects::{ProjectSearchItem, SuggestedProjectsDataSource};
+use crate::search::data_source::QueryFilter;
 use crate::search::data_source::QueryResult;
 use crate::search::mixer::{DedupeStrategy, dedupe_score};
 use crate::search::result_renderer::QueryResultRenderer;
@@ -46,10 +45,11 @@ use crate::search::search_bar::{
 };
 use crate::settings::AISettings;
 use crate::terminal::History;
-use crate::themes::theme::WarpTheme;
-use crate::ui_components::icons::Icon;
 use crate::workflows::{WorkflowSelectionSource, WorkflowSource, WorkflowType};
 use crate::workspace::WorkspaceAction;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons::Icon;
+use warp_core::ui::theme::WarpTheme;
 
 /// Position ID for the command palette list.
 const PALETTE_LIST_SAVE_POSITION_ID: &str = "welcome_palette:list";

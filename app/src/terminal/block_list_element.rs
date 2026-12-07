@@ -1,7 +1,5 @@
 use crate::ai::blocklist::agent_view::{AgentViewState, agent_view_bg_fill};
 use crate::ai::blocklist::{ATTACH_AS_AGENT_MODE_CONTEXT_TEXT, ai_brand_color};
-use crate::appearance::Appearance;
-use crate::features::FeatureFlag;
 use crate::pane_group::SplitPaneState;
 use crate::settings::{AISettings, DebugSettings, EnforceMinimumContrast, TerminalSpacing};
 use crate::terminal::alt_screen::{should_intercept_mouse, should_intercept_scroll};
@@ -16,16 +14,18 @@ use crate::terminal::model::selection::{SelectAction, SelectionPoint};
 use crate::terminal::safe_mode_settings::get_secret_obfuscation_mode;
 use crate::terminal::view::TerminalAction;
 use crate::terminal::{SizeInfo, grid_renderer, should_right_click_paste};
-use crate::themes::theme::WarpTheme;
-use crate::ui_components::icons as UIIcon;
-use crate::util::color::Opacity;
 use enum_iterator::Sequence;
 use parking_lot::FairMutex;
 use vec1::Vec1;
 use warp_core::SessionId;
 use warp_core::semantic_selection::SemanticSelection;
+use warp_core::ui::appearance::Appearance;
 use warp_core::ui::builder::UiBuilder;
+use warp_core::ui::color::Opacity;
+use warp_core::ui::icons as UIIcon;
 use warp_core::ui::theme::AnsiColorIdentifier;
+use warp_core::ui::theme::WarpTheme;
+use warp_features::FeatureFlag;
 use warp_util::user_input::UserInput;
 use warpui::platform::Cursor;
 use warpui::text::SelectionType;
@@ -64,13 +64,10 @@ use super::grid_renderer::CellGlyphCache;
 
 use super::TerminalModel;
 use super::meta_shortcuts::handle_keystroke_despite_composing;
-use super::model::SecretHandle;
 use super::model::ansi::CursorShape;
-use super::model::block::BlockId;
 use super::model::blocks::{RichContentItem, SelectionRange};
 use super::model::grid::grid_handler::Link;
 use super::model::image_map::StoredImageMetadata;
-use super::model::mouse::{MouseAction, MouseButton, MouseState};
 use super::model::terminal_model::{SelectedBlocks, WithinBlock, WithinModel};
 use super::view::{
     BLOCK_BANNER_HEIGHT, BlocklistAIRenderContext, InlineBannerId, RichContentMetadata,
@@ -79,10 +76,13 @@ use super::view::{
 use super::warpify::render::{draw_flag_pole, render_subshell_flag};
 use super::{HEIGHT_FUDGE_FACTOR_LINES, heights_approx_eq};
 use crate::terminal::blockgrid_renderer::BlockGridParams;
-use crate::terminal::model::terminal_model::BlockIndex;
+use crate::terminal::model::secrets::SecretHandle;
 use crate::terminal::warpify::SubshellSource;
+use warp_terminal::model::BlockId;
+use warp_terminal::model::BlockIndex;
+use warp_terminal::model::mouse::{MouseAction, MouseButton, MouseState};
 
-use crate::terminal::model::escape_sequences::{
+use warp_terminal::model::escape_sequences::{
     KeystrokeWithDetails, ToEscapeSequence, maybe_kitty_keyboard_escape_sequence,
 };
 

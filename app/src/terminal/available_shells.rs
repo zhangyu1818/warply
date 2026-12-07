@@ -15,10 +15,9 @@ use warpui::{Entity, SingletonEntity};
 #[cfg(feature = "local_tty")]
 use crate::util::path::file_exists_and_is_executable;
 
-use super::{
-    ShellLaunchData,
-    session_settings::{NewSessionShell, StartupShell},
-    shell::ShellType,
+use {
+    super::session_settings::NewSessionShell, super::session_settings::StartupShell,
+    warp_terminal::shell::ShellLaunchData, warp_terminal::shell::ShellType,
 };
 
 #[derive(Debug, PartialEq, Eq, Hash)]
@@ -470,7 +469,7 @@ impl AvailableShells {
         ctx: &mut ModelContext<Self>,
     ) -> anyhow::Result<()> {
         use super::session_settings::SessionSettings;
-        use warp_core::features::FeatureFlag;
+        use warp_features::FeatureFlag;
         SessionSettings::handle(ctx).update(ctx, |settings, ctx| {
             if FeatureFlag::ShellSelector.is_enabled() {
                 settings
@@ -488,7 +487,7 @@ impl AvailableShells {
         paths_to_search: &[PathBuf],
         fallback_path: Option<&Path>,
     ) -> Vec<AvailableShell> {
-        use warp_core::features::FeatureFlag;
+        use warp_features::FeatureFlag;
 
         if !FeatureFlag::ShellSelector.is_enabled() {
             return vec![

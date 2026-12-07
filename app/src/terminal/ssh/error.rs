@@ -1,8 +1,8 @@
-use crate::appearance::Appearance;
 use crate::terminal::model::ansi::WarpificationUnavailableReason;
 use crate::terminal::warpify;
 use crate::terminal::warpify::settings::WarpifySettings;
-use crate::ui_components::icons::Icon as UiIcon;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons::Icon as UiIcon;
 use warp_core::ui::theme::WarpTheme;
 use warpui::AppContext;
 use warpui::BlurContext;

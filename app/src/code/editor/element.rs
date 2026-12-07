@@ -57,7 +57,7 @@ use crate::{
     settings::CodeEditorLineNumberMode,
     view_components::action_button::{ActionButtonTheme, SecondaryTheme},
 };
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::elements::{Hoverable, MouseStateHandle};
 
 pub const GUTTER_WIDTH: f32 = 94.;

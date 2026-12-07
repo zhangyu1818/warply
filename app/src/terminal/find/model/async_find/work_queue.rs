@@ -14,7 +14,7 @@ use warpui::EntityId;
 
 use crate::terminal::block_list_element::GridType;
 use crate::terminal::model::blocks::TotalIndex;
-use crate::terminal::model::terminal_model::BlockIndex;
+use warp_terminal::model::BlockIndex;
 
 use super::BlockInfo;
 

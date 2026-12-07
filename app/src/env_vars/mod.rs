@@ -8,20 +8,18 @@ pub mod env_var_collection_block;
 pub mod manager;
 pub mod view;
 
-use crate::{
-    Appearance, CloudObjectTypeAndId,
-    cloud_object::{
-        GenericCloudObject, GenericStringObjectFormat, GenericStringObjectUniqueKey,
-        JsonObjectType,
-        model::{
-            generic_string_model::{GenericStringModel, GenericStringObjectId, StringModel},
-            json_model::{JsonModel, JsonSerializer},
-        },
-    },
-    drive::items::{LocalObjectItem, env_var_collection::LocalObjectEnvVarCollection},
-    external_secrets::ExternalSecret,
-    object_ids::SyncId,
-    terminal::shell::ShellType,
+use {
+    crate::Appearance, crate::CloudObjectTypeAndId, crate::cloud_object::GenericCloudObject,
+    crate::cloud_object::GenericStringObjectFormat,
+    crate::cloud_object::GenericStringObjectUniqueKey, crate::cloud_object::JsonObjectType,
+    crate::cloud_object::model::generic_string_model::GenericStringModel,
+    crate::cloud_object::model::generic_string_model::GenericStringObjectId,
+    crate::cloud_object::model::generic_string_model::StringModel,
+    crate::cloud_object::model::json_model::JsonModel,
+    crate::cloud_object::model::json_model::JsonSerializer, crate::drive::items::LocalObjectItem,
+    crate::drive::items::env_var_collection::LocalObjectEnvVarCollection,
+    crate::external_secrets::ExternalSecret, crate::object_ids::SyncId,
+    warp_terminal::shell::ShellType,
 };
 
 #[derive(Clone, Debug, PartialEq)]

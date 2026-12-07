@@ -28,9 +28,7 @@ pub mod facts;
 pub(crate) mod loading;
 pub mod outline;
 
-pub(crate) use ai::paths;
 pub(crate) use ask::AskAIType;
-
 pub fn init(app: &mut AppContext) {
     blocklist::keyboard_navigable_buttons::init(app);
     blocklist::block::number_shortcut_buttons::init(app);

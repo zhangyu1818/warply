@@ -12,15 +12,15 @@ use async_trait::async_trait;
 use thiserror::Error;
 use warpui::{DisplayIdx, fonts::FontInfo, keymap::Keystroke};
 
-use crate::{
-    interval_timer::IntervalTimer,
-    root_view::QuakeModePinPosition,
-    settings::ExtraMetaKeys,
-    terminal::session_settings::{StartupShell, WorkingDirectoryConfig},
-    themes::theme_creator::pick_accent_color_from_options,
-};
 #[cfg(feature = "local_fs")]
 use crate::{themes::theme_creator_body::ThemeCreatorBody, user_config};
+use {
+    crate::root_view::QuakeModePinPosition, crate::settings::ExtraMetaKeys,
+    crate::terminal::session_settings::StartupShell,
+    crate::terminal::session_settings::WorkingDirectoryConfig,
+    crate::themes::theme_creator::pick_accent_color_from_options,
+    warp_core::interval_timer::IntervalTimer,
+};
 
 use super::{alacritty_parser::AlacrittyConfig, model::TerminalType};
 

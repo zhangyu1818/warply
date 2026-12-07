@@ -1,7 +1,7 @@
 use crate::terminal::model::ansi::color_index;
-use crate::themes::theme::{AnsiColors, WarpTheme};
 use std::fmt;
 use std::ops::{Index, IndexMut};
+use warp_core::ui::theme::{AnsiColors, WarpTheme};
 use warpui::color::ColorU;
 
 pub const COUNT: usize = 269;

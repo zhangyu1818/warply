@@ -22,11 +22,11 @@ use warpui::{
 use warpui::{Gradient, elements::MainAxisAlignment};
 use warpui::{elements::MainAxisSize, text_layout::ClipConfig};
 
-use crate::{
-    settings_view::keybindings::{KeybindingChangedEvent, KeybindingChangedNotifier},
-    terminal::input::{MenuPositioning, MenuPositioningProvider},
-    ui_components::icons::Icon,
-    util::bindings::keybinding_name_to_keystroke,
+use {
+    crate::settings_view::keybindings::KeybindingChangedEvent,
+    crate::settings_view::keybindings::KeybindingChangedNotifier,
+    crate::terminal::input::MenuPositioning, crate::terminal::input::MenuPositioningProvider,
+    crate::util::bindings::keybinding_name_to_keystroke, warp_core::ui::icons::Icon,
 };
 
 /// Maximum width of a tooltip before it soft-wraps.

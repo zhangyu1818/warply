@@ -6,7 +6,6 @@ use crate::search::async_snapshot_data_source::AsyncSnapshotDataSource;
 use crate::search::data_source::{Query, QueryResult};
 use crate::search::files::model::FileSearchModel;
 use crate::search::files::search_item::FileSearchResult;
-use crate::search::mixer::{BoxFuture, DataSourceRunErrorWrapper};
 use crate::workspace::ActiveSession;
 use futures_lite::future::yield_now;
 use fuzzy_match::FuzzyMatchResult;
@@ -17,6 +16,7 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use warpui::{AppContext, SingletonEntity};
+use {crate::search::mixer::DataSourceRunErrorWrapper, warpui::r#async::BoxFuture};
 
 const MAX_RESULTS: usize = 200;
 

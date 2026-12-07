@@ -9,10 +9,6 @@ cfg_if::cfg_if! {
     }
 }
 
-pub use persistence::model;
-#[cfg_attr(not(feature = "local_fs"), expect(unused_imports))]
-pub use persistence::schema;
-
 #[cfg(feature = "integration_tests")]
 pub mod testing;
 
@@ -46,7 +42,7 @@ use warp_core::SessionId;
 
 use ai::workspace::WorkspaceMetadata as CodeWorkspaceMetadata;
 
-use self::model::{AgentConversation, AgentConversationData, Project};
+use persistence::model::{AgentConversation, AgentConversationData, Project};
 
 #[cfg(any(feature = "local_fs", feature = "integration_tests"))]
 pub use sqlite::database_file_path;

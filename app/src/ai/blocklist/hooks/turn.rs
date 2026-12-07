@@ -46,11 +46,11 @@ use warpui::{AppContext, ModelHandle, SingletonEntity};
 
 use super::envelope::{EnvelopeSite, envelope_for_turn_stop};
 use super::{HookRuntime, longest_matching_timeout, owns_turn_lifecycle};
-use crate::ai::agent::conversation::{AIConversationId, ConversationStatus};
 use crate::ai::blocklist::{
     BlocklistAIHistoryModel, QueuedQuery, QueuedQueryModel, QueuedQueryOrigin,
 };
 use crate::terminal::model::session::active_session::ActiveSession;
+use {crate::ai::agent::conversation::ConversationStatus, ai_types::AIConversationId};
 
 /// A turn whose success is waiting on its stop hooks.
 struct HeldTurn {

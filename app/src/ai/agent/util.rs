@@ -3,9 +3,9 @@ use super::{
     AgentOutputTable, ProgrammingLanguage,
 };
 use crate::code::editor_management::CodeSource;
+use ::lazy_static::lazy_static;
 use ai::gfm_table::maybe_collect_gfm_table_lines;
 use itertools::Itertools;
-use lazy_static::lazy_static;
 use markdown_parser::{
     FormattedImage, FormattedTextLine, parse_image_run_line, parse_markdown_with_gfm_tables,
 };

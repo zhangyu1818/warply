@@ -1,8 +1,8 @@
 use std::{collections::HashMap, fmt::Display};
 
-use crate::terminal::shell::ShellType;
 use regex::Regex;
 use url::Url;
+use warp_terminal::shell::ShellType;
 use warp_util::path::{ShellFamily, is_posix_portable_pathname};
 use warpui::AppContext;
 

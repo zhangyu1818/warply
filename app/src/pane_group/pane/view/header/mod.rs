@@ -1,18 +1,16 @@
 use std::fmt::Debug;
 
-use crate::{
-    appearance::Appearance,
-    menu::{Menu, MenuItem},
-    pane_group::{
-        BackingView, Direction, PaneDragDropLocation, PaneId, TabBarAxis, TabBarHoverIndex,
-        focus_state::{PaneFocusHandle, PaneGroupFocusEvent},
-        pane::{
-            ActionOrigin, PaneConfiguration, PaneConfigurationEvent, PaneStack, PaneStackEvent,
-            ToolbeltButton, view::StandardHeader,
-        },
-    },
-    tab::tab_position_id,
-    workspace::{TabBarLocation, VerticalTabsPaneDropTargetData},
+use {
+    crate::menu::Menu, crate::menu::MenuItem, crate::pane_group::BackingView,
+    crate::pane_group::Direction, crate::pane_group::PaneDragDropLocation,
+    crate::pane_group::PaneId, crate::pane_group::TabBarAxis, crate::pane_group::TabBarHoverIndex,
+    crate::pane_group::focus_state::PaneFocusHandle,
+    crate::pane_group::focus_state::PaneGroupFocusEvent, crate::pane_group::pane::ActionOrigin,
+    crate::pane_group::pane::PaneConfiguration, crate::pane_group::pane::PaneConfigurationEvent,
+    crate::pane_group::pane::PaneStack, crate::pane_group::pane::PaneStackEvent,
+    crate::pane_group::pane::ToolbeltButton, crate::pane_group::pane::view::StandardHeader,
+    crate::tab::tab_position_id, crate::workspace::TabBarLocation,
+    crate::workspace::VerticalTabsPaneDropTargetData, warp_core::ui::appearance::Appearance,
 };
 
 use crate::workspace::TabBarDropTargetData;

@@ -17,7 +17,6 @@ pub use {
 };
 
 use self::model::{LocalSelections, Selection, UpdateBufferOption};
-use super::Point;
 use super::soft_wrap::{ClampDirection, DisplayPointAndClampDirection};
 use base64::{Engine as _, engine::general_purpose};
 use element::CommandXRayMouseStateHandle;
@@ -37,14 +36,12 @@ use vec1::{Vec1, vec1};
 use warp_core::safe_error;
 use warp_util::{path::ShellFamily, user_input::UserInput};
 use warpui::ViewHandle;
+use warpui::text::point::Point;
 use warpui::ui_components::components::UiComponentStyles;
 
 use crate::ai::agent::ImageContext;
-use crate::ai::blocklist::InputType;
 use crate::ai::blocklist::{BlocklistAIContextModel, PendingAttachment, PendingFile};
 use crate::ai::predict::next_command_model::{NextCommandModel, NextCommandSuggestionState};
-use crate::appearance::Appearance;
-use crate::channel::{Channel, ChannelState};
 use crate::editor::accept_autosuggestion_keybinding_view::AcceptAutosuggestionKeybinding;
 use crate::editor::autosuggestion_ignore_view::{AutosuggestionIgnore, AutosuggestionIgnoreEvent};
 use crate::search::ai_context_menu::mixer::AIContextMenuSearchableAction;
@@ -56,20 +53,19 @@ use crate::suggestions::ignored_suggestions_model::{IgnoredSuggestionsModel, Sug
 use crate::view_components::DismissibleToast;
 use crate::vim_registers::{RegisterContent, VimRegisters};
 use crate::workspace::ToastStack;
+use input_classifier::InputType;
+use warp_core::channel::{Channel, ChannelState};
+use warp_core::ui::appearance::Appearance;
 
 use crate::editor::RangeExt;
-use crate::features::FeatureFlag;
 use crate::settings::{AppEditorSettings, CursorBlink};
 use crate::settings::{
     AppEditorSettingsChangedEvent, CursorDisplayType, InputSettings, SelectionSettings,
 };
 use crate::terminal::grid_size_util::grid_cell_dimensions;
-use crate::terminal::model::block::BlockId;
-use crate::themes::theme::Fill;
 use crate::ui_components::avatar::{Avatar, AvatarContent};
 use crate::util::bindings::{CustomAction, cmd_or_ctrl_shift, keybinding_name_to_keystroke};
 use crate::util::clipboard::clipboard_content_with_escaped_paths;
-use crate::util::color::{ContrastingColor, MinimumAllowedContrast};
 use crate::util::image::{MAX_IMAGE_COUNT_FOR_QUERY, MAX_IMAGE_SIZE_BYTES, resize_image};
 use crate::util::merge_ranges;
 use crate::{BlocklistAIHistoryModel, workspace::Workspace};
@@ -88,6 +84,10 @@ use vim::{
     vim_word_iterator_from_offset,
 };
 use warp_core::semantic_selection::SemanticSelection;
+use warp_core::ui::color::{ContrastingColor, contrast::MinimumAllowedContrast};
+use warp_core::ui::theme::Fill;
+use warp_features::FeatureFlag;
+use warp_terminal::model::BlockId;
 
 use num_traits::SaturatingSub;
 use parking_lot::Mutex;

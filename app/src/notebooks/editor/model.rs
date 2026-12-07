@@ -21,12 +21,7 @@ use crate::{
     editor::InteractionState,
     notebooks::events::BlockInfo,
 };
-use crate::{
-    notebooks::editor::interaction_state_model::InteractionStateModelEvent,
-    terminal::ShellLaunchData,
-};
 use string_offset::CharOffset;
-use warp_core::features::FeatureFlag;
 use warp_core::semantic_selection::SemanticSelection;
 use warp_editor::{
     content::{buffer::ShouldAutoscroll, selection_model::BufferSelectionModel},
@@ -49,7 +44,12 @@ use warp_editor::{
     search::Searcher,
     selection::{SelectionMode, SelectionModel, TextDirection, TextUnit},
 };
+use warp_features::FeatureFlag;
 use warpui::elements::ListIndentLevel;
+use {
+    crate::notebooks::editor::interaction_state_model::InteractionStateModelEvent,
+    warp_terminal::shell::ShellLaunchData,
+};
 
 use super::{
     super::events::SelectionMode as NotebookSelectionMode, NotebookWorkflow,

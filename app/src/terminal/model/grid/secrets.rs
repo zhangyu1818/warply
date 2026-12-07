@@ -4,16 +4,16 @@ use std::{collections::HashSet, ops::RangeInclusive};
 use itertools::Itertools as _;
 
 use crate::terminal::model::grid::{Dimensions as _, grapheme_cursor};
-use crate::terminal::model::secrets::SecretsRegex;
-use crate::terminal::model::secrets::find_secrets_in_text_with_levels_using_regex;
 use crate::terminal::model::terminal_model::RangeInModel;
-use crate::terminal::model::{
-    grid::RespectDisplayedOutput,
-    index::{Direction, Point},
-    secrets::{
-        IsObfuscated, ObfuscateSecrets, SECRETS_REGEX, Secret, SecretAndHandle, SecretHandle,
-        SecretLevel,
-    },
+use secret_redaction::SecretsRegex;
+use secret_redaction::find_secrets_in_text_with_levels_using_regex;
+use {
+    crate::terminal::model::grid::RespectDisplayedOutput, crate::terminal::model::index::Direction,
+    crate::terminal::model::index::Point, crate::terminal::model::secrets::IsObfuscated,
+    crate::terminal::model::secrets::ObfuscateSecrets, crate::terminal::model::secrets::Secret,
+    crate::terminal::model::secrets::SecretAndHandle,
+    crate::terminal::model::secrets::SecretHandle, secret_redaction::SECRETS_REGEX,
+    secret_redaction::SecretLevel,
 };
 
 use super::GridHandler;

@@ -11,7 +11,7 @@ use warpui::{
     ui_components::components::{UiComponent, UiComponentStyles},
 };
 
-use crate::appearance::Appearance;
+use warp_core::ui::appearance::Appearance;
 
 use super::{
     FeatureSection, FeatureSectionData, FeatureSectionView, TipsCompleted,

@@ -1,7 +1,7 @@
 use warp_core::ui::appearance::Appearance;
 use warpui::{App, View, platform::WindowStyle};
 
-use crate::{menu::MenuVariant, ui_components::icons::Icon};
+use {crate::menu::MenuVariant, warp_core::ui::icons::Icon};
 
 use super::{CompactDropdown, CompactDropdownItem};
 

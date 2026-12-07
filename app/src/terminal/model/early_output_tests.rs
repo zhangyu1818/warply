@@ -1,13 +1,9 @@
 use crate::ai::blocklist::agent_view::AgentViewState;
-use crate::terminal::{
-    event_listener::ChannelEventListener,
-    model::{
-        ansi::{self, Handler},
-        blocks::BlockList,
-        session::SessionInfo,
-        test_utils::TestBlockListBuilder,
-    },
-    shell::ShellType,
+use {
+    crate::terminal::event_listener::ChannelEventListener, crate::terminal::model::ansi,
+    crate::terminal::model::ansi::Handler, crate::terminal::model::blocks::BlockList,
+    crate::terminal::model::session::SessionInfo,
+    crate::terminal::model::test_utils::TestBlockListBuilder, warp_terminal::shell::ShellType,
 };
 
 use super::TypeaheadMode;

@@ -2,7 +2,6 @@ use std::collections::HashMap;
 use std::io;
 use std::ops::{Range, RangeInclusive};
 
-use super::find::RegexDFAs;
 use super::grid::RespectDisplayedOutput;
 use super::image_map::StoredImageMetadata;
 use super::index::Direction;
@@ -30,6 +29,7 @@ use itertools::Itertools;
 use num_traits::Float as _;
 use parking_lot::Mutex;
 use pathfinder_color::ColorU;
+use regex_dfas::RegexDFAs;
 use std::sync::Arc;
 use vec1::Vec1;
 use warp_core::semantic_selection::SemanticSelection;

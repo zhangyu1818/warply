@@ -9,6 +9,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use warp_core::ui::Icon;
 use warp_core::ui::appearance::Appearance;
+use warp_core::ui::theme::color::internal_colors;
 use warp_editor::render::element::VerticalExpansionBehavior;
 use warpui::elements::{ConstrainedBox, ScrollbarWidth};
 use warpui::ui_components::components::UiComponent as _;
@@ -25,8 +26,6 @@ use warpui::{
 
 use warpui::{EntityId, EventContext};
 
-use crate::ai::agent::RequestCommandOutputResult;
-use crate::ai::agent::{AIAgentActionResultType, icons};
 use crate::ai::blocklist::block::cli_controller::{
     LongRunningCommandControlState, UserTakeOverReason,
 };
@@ -35,24 +34,6 @@ use crate::ai::blocklist::inline_action::inline_action_header::RightClickConfig;
 use crate::ai::blocklist::model::{AIBlockModel, AIBlockModelHelper};
 use crate::ai::blocklist::{
     AIBlock, BlocklistAIActionEvent, BlocklistAIHistoryModel, ClientIdentifiers,
-};
-use crate::ai::{
-    agent::{AIAgentActionId, AIAgentCitation, AIAgentOutputMessageType},
-    blocklist::{
-        BlocklistAIActionModel,
-        action_model::AIActionStatus,
-        block::{
-            AIBlockAction, AutonomySettingSpeedbump,
-            view_impl::{
-                CONTENT_HORIZONTAL_PADDING, CONTENT_ITEM_VERTICAL_MARGIN, render_citation,
-                render_citation_chips,
-            },
-        },
-        inline_action::{
-            inline_action_header::INLINE_ACTION_HORIZONTAL_PADDING,
-            inline_action_header::{ExpandedConfig, HeaderConfig, InteractionMode},
-        },
-    },
 };
 use crate::code::editor::view::{CodeEditorEvent, CodeEditorRenderOptions, CodeEditorView};
 use crate::editor::InteractionState;
@@ -67,7 +48,23 @@ use crate::view_components::compactible_action_button::{
     RenderCompactibleActionButton,
 };
 use crate::view_components::compactible_split_action_button::CompactibleSplitActionButton;
-use crate::{cmd_or_ctrl_shift, settings::InputModeSettings, ui_components::blended_colors};
+use crate::{cmd_or_ctrl_shift, settings::InputModeSettings};
+use ai::agent::action_result::RequestCommandOutputResult;
+use {
+    crate::ai::agent::AIAgentOutputMessageType, crate::ai::blocklist::BlocklistAIActionModel,
+    crate::ai::blocklist::action_model::AIActionStatus, crate::ai::blocklist::block::AIBlockAction,
+    crate::ai::blocklist::block::AutonomySettingSpeedbump,
+    crate::ai::blocklist::block::view_impl::CONTENT_HORIZONTAL_PADDING,
+    crate::ai::blocklist::block::view_impl::CONTENT_ITEM_VERTICAL_MARGIN,
+    crate::ai::blocklist::block::view_impl::render_citation,
+    crate::ai::blocklist::block::view_impl::render_citation_chips,
+    crate::ai::blocklist::inline_action::inline_action_header::ExpandedConfig,
+    crate::ai::blocklist::inline_action::inline_action_header::HeaderConfig,
+    crate::ai::blocklist::inline_action::inline_action_header::INLINE_ACTION_HORIZONTAL_PADDING,
+    crate::ai::blocklist::inline_action::inline_action_header::InteractionMode,
+    ai::agent::AIAgentCitation, ai_types::AIAgentActionId,
+};
+use {crate::ai::agent::icons, ai::agent::action_result::AIAgentActionResultType};
 
 use super::inline_action_icons::{self, icon_size};
 
@@ -619,7 +616,7 @@ impl RequestedCommandView {
                         appearance.ui_font_family(),
                         appearance.ui_font_size(),
                     )
-                    .with_color(blended_colors::text_sub(theme, theme.surface_1()))
+                    .with_color(internal_colors::text_sub(theme, theme.surface_1()))
                     .finish(),
                 )
                 .with_horizontal_padding(INLINE_ACTION_HORIZONTAL_PADDING)
@@ -679,7 +676,7 @@ impl RequestedCommandView {
                             appearance.ui_font_family(),
                             appearance.monospace_font_size() - 1.,
                         )
-                        .with_color(blended_colors::text_sub(theme, theme.surface_1()))
+                        .with_color(internal_colors::text_sub(theme, theme.surface_1()))
                         .with_selectable(false)
                         .finish(),
                     )
@@ -731,7 +728,7 @@ impl RequestedCommandView {
                         ConstrainedBox::new(
                             Icon::Info
                                 .to_warpui_icon(
-                                    blended_colors::text_sub(theme, theme.surface_1()).into(),
+                                    internal_colors::text_sub(theme, theme.surface_1()).into(),
                                 )
                                 .finish(),
                         )
@@ -748,7 +745,7 @@ impl RequestedCommandView {
                         appearance.ui_font_family(),
                         font_size,
                     )
-                    .with_color(blended_colors::text_sub(theme, theme.surface_1()))
+                    .with_color(internal_colors::text_sub(theme, theme.surface_1()))
                     .with_selectable(false)
                     .finish(),
                 )
@@ -953,7 +950,7 @@ impl RequestedCommandView {
             Some(AIActionStatus::Queued) => {
                 title = self.get_header_title_text().into();
                 font_override = Some(appearance.monospace_font_family());
-                font_color_override = Some(blended_colors::text_disabled(
+                font_color_override = Some(internal_colors::text_disabled(
                     appearance.theme(),
                     appearance.theme().surface_2(),
                 ));
@@ -1000,7 +997,7 @@ impl RequestedCommandView {
                         .block_model
                         .is_first_action_in_output(&self.action_id, app)
                     {
-                        font_color_override = Some(blended_colors::text_disabled(
+                        font_color_override = Some(internal_colors::text_disabled(
                             appearance.theme(),
                             appearance.theme().surface_2(),
                         ));
@@ -1017,7 +1014,7 @@ impl RequestedCommandView {
                     if self.action_type.is_requested_command() {
                         font_override = Some(appearance.monospace_font_family());
                     }
-                    font_color_override = Some(blended_colors::text_disabled(
+                    font_color_override = Some(internal_colors::text_disabled(
                         appearance.theme(),
                         appearance.theme().surface_2(),
                     ));
@@ -1030,7 +1027,7 @@ impl RequestedCommandView {
                 // and then restored with an empty title as a result.
                 if title.is_empty() {
                     title = LOADING_MESSAGE.into();
-                    font_color_override = Some(blended_colors::text_disabled(
+                    font_color_override = Some(internal_colors::text_disabled(
                         appearance.theme(),
                         appearance.theme().surface_2(),
                     ));

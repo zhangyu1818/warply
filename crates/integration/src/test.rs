@@ -72,7 +72,7 @@ use parking_lot::Mutex;
 use pathfinder_geometry::{rect::RectF, vector::Vector2F};
 use rust_embed::RustEmbed;
 use settings::Setting as _;
-use shell::ShellType;
+use warp_terminal::shell::ShellType;
 use warpui::{
     AssetProvider, Event, SingletonEntity, UpdateView, ViewHandle, async_assert, async_assert_eq,
     integration::{AssertionOutcome, StepData, TestStep},
@@ -100,85 +100,81 @@ use warp::integration_testing::{
 };
 use warp::settings::{CtrlTabBehavior, NativeShellCompletionsEnabled};
 use warp::terminal::keys_settings::KeysSettings;
-use warp::terminal::{
-    model::{blocks::BlockHeightSummary, terminal_model::BlockIndex},
-    view::TerminalViewState,
-};
 use warp::workflows::categories::CategoriesView;
-use warp::{
-    appearance::Appearance,
-    cmd_or_ctrl_shift,
-    integration_testing::{
-        assertions::assert_binding_display_string,
-        block::{
-            BlockPosition, LinePosition, assert_block_visible, assert_bottom_of_block_approx_at,
-            assert_num_blocks_in_model,
-        },
-        clipboard::assert_clipboard_contains_string,
-        context_chips::assert_working_dir_is_present,
-        input::open_input_context_menu,
-        navigation_palette::{
-            RecentSession, check_recency, navigate_to_other_session_step,
-            open_navigation_palette_step,
-        },
-        settings::toggle_setting,
-        step::{
-            assert_no_pending_model_events, new_step_with_default_assertions,
-            new_step_with_default_assertions_for_pane,
-        },
-        tab::tab_title_step,
-        terminal::{
-            assert_active_block_output_for_single_terminal_in_tab,
-            assert_active_block_received_precmd,
-            assert_command_executed_for_single_terminal_in_tab, assert_context_menu_is_open,
-            assert_gap_exists, assert_input_at_bottom_of_terminal, assert_input_at_top_of_terminal,
-            assert_input_mode, assert_input_not_at_either_edge_of_terminal,
-            assert_long_running_block_executing_for_single_terminal_in_tab, assert_model_term_mode,
-            assert_pane_group_has_state, assert_scroll_position,
-            assert_selected_block_index_is_first_renderable,
-            assert_selected_block_index_is_last_renderable,
-            assert_single_terminal_in_tab_bootstrapped, assert_snackbar_is_not_visible,
-            assert_snackbar_is_visible, assert_view_has_text_selection,
-            assert_waterfall_gap_empty_background_rendered,
-            execute_command_for_single_terminal_in_tab, execute_echo, execute_long_running_command,
-            execute_python_interpreter_in_tab, performance_test, run_alt_grid_program,
-            run_completer, util::ExpectedExitStatus, util::current_shell_starter_and_version,
-            validate_git_branch, wait_until_bootstrapped_pane,
-            wait_until_bootstrapped_single_pane_for_tab,
-        },
-        view_getters::{
-            single_input_suggestions_view_for_tab, single_input_view_for_tab,
-            single_terminal_view_for_tab,
-        },
-        view_of_type,
-        window::{add_window, add_window_and_check_bounds, close_window, save_active_window_id},
-    },
-    settings::{INPUT_MODE, TabBehavior},
-    settings_view::FeaturesPageAction,
-    terminal::{
-        alt_screen_reporting::MouseReportingEnabled,
-        block_list_viewport::{InputMode, ScrollPosition},
-        model::grid::grid_handler::TermMode,
-        session_settings::SessionSettings,
-        session_settings::{HonorPS1, StartupShellOverride},
-        view::BlockVisibilityMode,
-    },
+use {
+    warp::cmd_or_ctrl_shift, warp::integration_testing::assertions::assert_binding_display_string,
+    warp::integration_testing::block::BlockPosition,
+    warp::integration_testing::block::LinePosition,
+    warp::integration_testing::block::assert_block_visible,
+    warp::integration_testing::block::assert_bottom_of_block_approx_at,
+    warp::integration_testing::block::assert_num_blocks_in_model,
+    warp::integration_testing::clipboard::assert_clipboard_contains_string,
+    warp::integration_testing::context_chips::assert_working_dir_is_present,
+    warp::integration_testing::input::open_input_context_menu,
+    warp::integration_testing::navigation_palette::RecentSession,
+    warp::integration_testing::navigation_palette::check_recency,
+    warp::integration_testing::navigation_palette::navigate_to_other_session_step,
+    warp::integration_testing::navigation_palette::open_navigation_palette_step,
+    warp::integration_testing::settings::toggle_setting,
+    warp::integration_testing::step::assert_no_pending_model_events,
+    warp::integration_testing::step::new_step_with_default_assertions,
+    warp::integration_testing::step::new_step_with_default_assertions_for_pane,
+    warp::integration_testing::tab::tab_title_step,
+    warp::integration_testing::terminal::assert_active_block_output_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::assert_active_block_received_precmd,
+    warp::integration_testing::terminal::assert_command_executed_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::assert_context_menu_is_open,
+    warp::integration_testing::terminal::assert_gap_exists,
+    warp::integration_testing::terminal::assert_input_at_bottom_of_terminal,
+    warp::integration_testing::terminal::assert_input_at_top_of_terminal,
+    warp::integration_testing::terminal::assert_input_mode,
+    warp::integration_testing::terminal::assert_input_not_at_either_edge_of_terminal,
+    warp::integration_testing::terminal::assert_long_running_block_executing_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::assert_model_term_mode,
+    warp::integration_testing::terminal::assert_pane_group_has_state,
+    warp::integration_testing::terminal::assert_scroll_position,
+    warp::integration_testing::terminal::assert_selected_block_index_is_first_renderable,
+    warp::integration_testing::terminal::assert_selected_block_index_is_last_renderable,
+    warp::integration_testing::terminal::assert_single_terminal_in_tab_bootstrapped,
+    warp::integration_testing::terminal::assert_snackbar_is_not_visible,
+    warp::integration_testing::terminal::assert_snackbar_is_visible,
+    warp::integration_testing::terminal::assert_view_has_text_selection,
+    warp::integration_testing::terminal::assert_waterfall_gap_empty_background_rendered,
+    warp::integration_testing::terminal::execute_command_for_single_terminal_in_tab,
+    warp::integration_testing::terminal::execute_echo,
+    warp::integration_testing::terminal::execute_long_running_command,
+    warp::integration_testing::terminal::execute_python_interpreter_in_tab,
+    warp::integration_testing::terminal::performance_test,
+    warp::integration_testing::terminal::run_alt_grid_program,
+    warp::integration_testing::terminal::run_completer,
+    warp::integration_testing::terminal::util::ExpectedExitStatus,
+    warp::integration_testing::terminal::util::current_shell_starter_and_version,
+    warp::integration_testing::terminal::validate_git_branch,
+    warp::integration_testing::terminal::wait_until_bootstrapped_pane,
+    warp::integration_testing::terminal::wait_until_bootstrapped_single_pane_for_tab,
+    warp::integration_testing::view_getters::single_input_suggestions_view_for_tab,
+    warp::integration_testing::view_getters::single_input_view_for_tab,
+    warp::integration_testing::view_getters::single_terminal_view_for_tab,
+    warp::integration_testing::view_of_type, warp::integration_testing::window::add_window,
+    warp::integration_testing::window::add_window_and_check_bounds,
+    warp::integration_testing::window::close_window,
+    warp::integration_testing::window::save_active_window_id, warp::settings::INPUT_MODE,
+    warp::settings::TabBehavior, warp::settings_view::FeaturesPageAction,
+    warp::terminal::alt_screen_reporting::MouseReportingEnabled,
+    warp::terminal::block_list_viewport::InputMode,
+    warp::terminal::block_list_viewport::ScrollPosition,
+    warp::terminal::model::grid::grid_handler::TermMode,
+    warp::terminal::session_settings::HonorPS1, warp::terminal::session_settings::SessionSettings,
+    warp::terminal::session_settings::StartupShellOverride,
+    warp::terminal::view::BlockVisibilityMode, warp_core::ui::appearance::Appearance,
+};
+use {
+    warp::terminal::model::blocks::BlockHeightSummary, warp::terminal::view::TerminalViewState,
+    warp_terminal::model::BlockIndex,
 };
 
 use warp::settings::CompletionsOpenWhileTyping;
 use warp::terminal::view::ALIAS_EXPANSION_BANNER_SEEN_KEY;
-use warp::{
-    features::FeatureFlag,
-    integration_testing::{
-        find::{Find, FindWithinBlockState},
-        pane_group::assert_focused_pane_index,
-        settings::set_window_custom_size,
-        terminal::assert_terminal_bootstrapping,
-        view_getters::pane_group_view,
-        window::add_and_save_window,
-        workspace::assert_is_left_panel_open,
-    },
-};
 use warp::{
     integration_testing::view_getters::single_terminal_view, terminal::view::TerminalAction,
 };
@@ -218,23 +214,28 @@ use warp::{
     workspace::WorkspaceAction,
 };
 use warp::{settings_view::SettingsAction, terminal::block_list_viewport::ScrollLines};
-use warp::{
-    settings_view::{SettingsSection, SettingsView, keybindings::KeybindingsView},
-    terminal::{
-        TerminalView,
-        input::{Input, InputSuggestionsMode},
-        model::{
-            ansi::{Handler, InitShellValue},
-            blocks::{BlockHeightItem, TotalIndex},
-            grid::Dimensions,
-        },
-        shell,
-    },
-    workspace::{NEW_SESSION_MENU_BUTTON_POSITION_ID, NEW_TAB_BUTTON_POSITION_ID, Workspace},
-};
 use warpui::event::KeyState;
 use warpui::keymap::PerPlatformKeystroke;
 use warpui::platform::keyboard::KeyCode;
+use {
+    warp::integration_testing::find::Find, warp::integration_testing::find::FindWithinBlockState,
+    warp::integration_testing::pane_group::assert_focused_pane_index,
+    warp::integration_testing::settings::set_window_custom_size,
+    warp::integration_testing::terminal::assert_terminal_bootstrapping,
+    warp::integration_testing::view_getters::pane_group_view,
+    warp::integration_testing::window::add_and_save_window,
+    warp::integration_testing::workspace::assert_is_left_panel_open, warp_features::FeatureFlag,
+};
+use {
+    warp::settings_view::SettingsSection, warp::settings_view::SettingsView,
+    warp::settings_view::keybindings::KeybindingsView, warp::terminal::TerminalView,
+    warp::terminal::input::Input, warp::terminal::input::InputSuggestionsMode,
+    warp::terminal::model::ansi::Handler, warp::terminal::model::ansi::InitShellValue,
+    warp::terminal::model::blocks::BlockHeightItem, warp::terminal::model::blocks::TotalIndex,
+    warp::workspace::NEW_SESSION_MENU_BUTTON_POSITION_ID,
+    warp::workspace::NEW_TAB_BUTTON_POSITION_ID, warp::workspace::Workspace,
+    warp_terminal::model::grid::Dimensions, warp_terminal::shell,
+};
 
 const ADD_NEXT_OCCURRENCE_KEYBINDING: &str = "ctrl-g";
 

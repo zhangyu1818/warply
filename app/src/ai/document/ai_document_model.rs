@@ -5,8 +5,7 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
 
-// TODO(vorporeal): Remove this re-export at some point.
-pub use ai::document::{AIDocumentId, AIDocumentVersion};
+use ai::document::{AIDocumentId, AIDocumentVersion};
 use anyhow;
 use chrono::{DateTime, Local, Utc};
 use itertools::Itertools;
@@ -16,27 +15,20 @@ use warpui::{AppContext, Entity, EntityId, ModelContext, ModelHandle, SingletonE
 use crate::ai::ai_document_view::DEFAULT_PLANNING_DOCUMENT_TITLE;
 use crate::global_resource_handles::GlobalResourceHandlesProvider;
 use crate::persistence::ModelEvent;
-use crate::{
-    ai::{
-        agent::{AIAgentActionId, conversation::AIConversationId},
-        blocklist::{BlocklistAIHistoryEvent, BlocklistAIHistoryModel},
-        execution_profiles::profiles::AIExecutionProfilesModel,
-    },
-    appearance::Appearance,
-    notebooks::editor::{
-        model::{FileLinkResolutionContext, NotebooksEditorModel, RichTextEditorModelEvent},
-        rich_text_styles,
-    },
-    settings::FontSettings,
-    terminal::{
-        TerminalView,
-        model::session::{Session, active_session::ActiveSession},
-    },
-    throttle::throttle,
-};
 use ai::diff_validation::DiffDelta;
 use warp_editor::{model::RichTextEditorModel, render::model::RichTextStyles};
 use warpui::color::ColorU;
+use {
+    crate::ai::blocklist::BlocklistAIHistoryEvent, crate::ai::blocklist::BlocklistAIHistoryModel,
+    crate::ai::execution_profiles::profiles::AIExecutionProfilesModel,
+    crate::notebooks::editor::model::FileLinkResolutionContext,
+    crate::notebooks::editor::model::NotebooksEditorModel,
+    crate::notebooks::editor::model::RichTextEditorModelEvent,
+    crate::notebooks::editor::rich_text_styles, crate::settings::FontSettings,
+    crate::terminal::TerminalView, crate::terminal::model::session::Session,
+    crate::terminal::model::session::active_session::ActiveSession, crate::throttle::throttle,
+    ai_types::AIAgentActionId, ai_types::AIConversationId, warp_core::ui::appearance::Appearance,
+};
 
 /// The frequency at which we check for modifications and persist the AI document.
 /// Uses the same 2-second period as notebooks for consistency.

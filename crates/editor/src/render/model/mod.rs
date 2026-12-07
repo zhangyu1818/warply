@@ -57,19 +57,18 @@ use self::{
     positioned::PositionedCursor,
     viewport::{ViewportItem, ViewportIterator, ViewportState},
 };
-use crate::{
-    content::{
-        edit::{EditDelta, LaidOutRenderDelta, ParsedUrl, TemporaryBlock, layout_temporary_blocks},
-        hidden_lines_model::HiddenLinesModel,
-        markdown::MarkdownStyle,
-        text::{BlockHeaderSize, BufferBlockStyle, CodeBlockType, FormattedTable},
-        version::BufferVersion,
-    },
-    editor::EmbeddedItemModel,
-    render::model::debug::Describe,
-};
 use string_offset::{CharOffset, impl_offset};
 use warpui::elements::ListIndentLevel;
+use {
+    crate::content::edit::EditDelta, crate::content::edit::LaidOutRenderDelta,
+    crate::content::edit::ParsedUrl, crate::content::edit::TemporaryBlock,
+    crate::content::edit::layout_temporary_blocks,
+    crate::content::hidden_lines_model::HiddenLinesModel, crate::content::markdown::MarkdownStyle,
+    crate::content::text::BlockHeaderSize, crate::content::text::BufferBlockStyle,
+    crate::content::text::CodeBlockType, crate::content::version::BufferVersion,
+    crate::editor::EmbeddedItemModel, crate::render::model::debug::Describe,
+    markdown_parser::FormattedTable,
+};
 
 use super::{
     BLOCK_FOOTER_HEIGHT,

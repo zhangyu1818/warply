@@ -12,15 +12,11 @@ use warpui::{
 
 use super::{GridHighlightedLink, TerminalAction, TerminalView};
 use crate::util::tooltips::{TooltipLink, TooltipRedaction};
-use crate::{
-    appearance::Appearance,
-    terminal::{
-        TerminalModel,
-        links::directly_open_link_keybinding_string,
-        model::{ObfuscateSecrets, Secret},
-        safe_mode_settings::get_secret_obfuscation_mode,
-        view::SecretTooltip,
-    },
+use {
+    crate::terminal::TerminalModel, crate::terminal::links::directly_open_link_keybinding_string,
+    crate::terminal::model::secrets::ObfuscateSecrets, crate::terminal::model::secrets::Secret,
+    crate::terminal::safe_mode_settings::get_secret_obfuscation_mode,
+    crate::terminal::view::SecretTooltip, warp_core::ui::appearance::Appearance,
 };
 
 cfg_if::cfg_if! {

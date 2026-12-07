@@ -29,8 +29,8 @@ pub struct ContextMessageInput {
 
 #[derive(Clone)]
 pub struct HistoryContext {
-    pub previous_commands: Vec<crate::persistence::model::Command>,
-    pub next_command: crate::persistence::model::Command,
+    pub previous_commands: Vec<persistence::model::Command>,
+    pub next_command: persistence::model::Command,
 }
 
 #[derive(Clone)]
@@ -49,8 +49,8 @@ struct CommandWithContext {
     pub start_ts: Option<NaiveDateTime>,
 }
 
-impl From<&crate::persistence::model::Command> for CommandWithContext {
-    fn from(command: &crate::persistence::model::Command) -> Self {
+impl From<&persistence::model::Command> for CommandWithContext {
+    fn from(command: &persistence::model::Command) -> Self {
         CommandWithContext {
             command: command.command.clone(),
             pwd: command.pwd.clone(),

@@ -14,7 +14,7 @@ use crate::terminal::model::session::Session;
 use crate::terminal::model::session::{
     SessionInfo, command_executor::testing::TestCommandExecutor,
 };
-use crate::test_util::{Stub, VirtualFS};
+use virtual_fs::{Stub, VirtualFS};
 
 fn test_session_context(session: Session, cwd: TypedPathBuf, app: &App) -> SessionContext {
     app.read(|ctx| SessionContext::new(session, CommandRegistry::default().into(), cwd, ctx))

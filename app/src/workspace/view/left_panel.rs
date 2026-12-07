@@ -16,7 +16,6 @@ use warpui::{
     ui_components::components::{Coords, UiComponent, UiComponentStyles},
 };
 
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::agent_conversations_model::AgentConversationsModel;
 use crate::code::buffer_location::FileLocation;
 #[cfg(feature = "local_fs")]
@@ -41,18 +40,16 @@ use crate::workspace::view::{
     LEFT_PANEL_PROJECT_EXPLORER_BINDING_NAME, OPEN_GLOBAL_SEARCH_BINDING_NAME,
     TOGGLE_CONVERSATION_LIST_VIEW_BINDING_NAME, TOGGLE_PROJECT_EXPLORER_BINDING_NAME,
 };
-use crate::{
-    appearance::Appearance,
-    code::file_tree::FileTreeView,
-    pane_group::pane::view::header::{PANE_HEADER_HEIGHT, components::HEADER_EDGE_PADDING},
-    pane_group::{self},
-    terminal::resizable_data::{ModalType, ResizableData},
-    ui_components::{
-        buttons::{icon_button, icon_button_with_color},
-        icons,
-    },
-    util::bindings::keybinding_name_to_display_string,
-    workspace::WorkspaceAction,
+use ai_types::AIConversationId;
+use {
+    crate::code::file_tree::FileTreeView, crate::pane_group,
+    crate::pane_group::pane::view::header::PANE_HEADER_HEIGHT,
+    crate::pane_group::pane::view::header::components::HEADER_EDGE_PADDING,
+    crate::terminal::resizable_data::ModalType, crate::terminal::resizable_data::ResizableData,
+    crate::ui_components::buttons::icon_button,
+    crate::ui_components::buttons::icon_button_with_color,
+    crate::util::bindings::keybinding_name_to_display_string, crate::workspace::WorkspaceAction,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons,
 };
 
 const MIN_LEFT_PANEL_WIDTH: f32 = 250.;

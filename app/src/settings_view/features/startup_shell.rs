@@ -5,16 +5,16 @@ use warpui::{
     ui_components::components::{Coords, UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    appearance::Appearance,
-    editor::{EditorView, Event, SingleLineEditorOptions, TextOptions},
-    settings::log_setting_result,
-    terminal::{
-        available_shells::{AvailableShell, AvailableShells},
-        local_tty::shell::is_valid_path_or_command_for_supported_shell,
-        session_settings::{SessionSettings, SessionSettingsChangedEvent},
-    },
-    view_components::{Dropdown, DropdownItem, dropdown::TOP_MENU_BAR_HEIGHT},
+use {
+    crate::editor::EditorView, crate::editor::Event, crate::editor::SingleLineEditorOptions,
+    crate::editor::TextOptions, crate::settings::log_setting_result,
+    crate::terminal::available_shells::AvailableShell,
+    crate::terminal::available_shells::AvailableShells,
+    crate::terminal::local_tty::shell::is_valid_path_or_command_for_supported_shell,
+    crate::terminal::session_settings::SessionSettings,
+    crate::terminal::session_settings::SessionSettingsChangedEvent,
+    crate::view_components::Dropdown, crate::view_components::DropdownItem,
+    crate::view_components::dropdown::TOP_MENU_BAR_HEIGHT, warp_core::ui::appearance::Appearance,
 };
 
 /// A view for configuring the initial shell for new sessions. This can be the
@@ -198,7 +198,7 @@ impl View for StartupShellView {
             let border_color: Option<Fill> = if self.is_custom_path_valid {
                 None
             } else {
-                Some(crate::themes::theme::Fill::error().into())
+                Some(warp_core::ui::theme::Fill::error().into())
             };
 
             row.add_child(

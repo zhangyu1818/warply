@@ -29,13 +29,13 @@ use warpui::{Entity, EntityId, ModelContext, ModelHandle, SingletonEntity};
 
 use crate::ai::agent::CancellationReason;
 use crate::ai::agent::RenderableAIError;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::hooks as blocklist_hooks;
 use crate::ai::blocklist::{AcpResponseStreamTarget, BlocklistAIHistoryModel, ResponseStreamId};
-use crate::ai::llms::LLMId;
 use crate::settings::AISettings;
 use crate::terminal::local_shell::LocalShellState;
 use crate::terminal::model::session::active_session::ActiveSession;
+use ai::llm_id::LLMId;
+use ai_types::AIConversationId;
 
 use super::backend::{adapter_args, adapter_is_available};
 use super::events::AcpEvent;

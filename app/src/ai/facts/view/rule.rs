@@ -12,7 +12,6 @@ use crate::editor::{
 use crate::object_ids::{ClientId, SyncId};
 use crate::search_bar::SearchBar;
 use crate::settings::{AISettings, AISettingsChangedEvent};
-use crate::ui_components::icons::Icon;
 use crate::view_components::{
     DismissibleToast,
     action_button::{ActionButton, NakedTheme},
@@ -24,6 +23,7 @@ use markdown_parser::{
 };
 use std::fmt::Debug;
 use std::path::PathBuf;
+use warp_core::ui::icons::Icon;
 use warp_core::ui::{
     appearance::{Appearance, AppearanceEvent},
     theme::color::internal_colors,

@@ -1,5 +1,5 @@
 use super::*;
-use crate::util::color::OPAQUE;
+use warp_core::ui::color::OPAQUE;
 
 #[test]
 fn in_memory_theme_generation_test() {

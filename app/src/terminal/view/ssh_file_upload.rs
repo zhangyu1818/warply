@@ -15,9 +15,9 @@ use warpui::{
     ui_components::{button::ButtonVariant, components::UiComponent as _},
 };
 
-use crate::{
-    terminal::ssh::util::InteractiveSshCommand, ui_components::buttons::icon_button,
-    ui_components::icons::Icon,
+use {
+    crate::terminal::ssh::util::InteractiveSshCommand, crate::ui_components::buttons::icon_button,
+    warp_core::ui::icons::Icon,
 };
 
 pub type FileUploadId = usize;

@@ -4,19 +4,7 @@ use markdown_parser::{FormattedText, FormattedTextFragment, FormattedTextLine};
 use pathfinder_geometry::vector::vec2f;
 use rand::{Rng as _, distributions::Alphanumeric, thread_rng};
 use std::{collections::HashMap, path::Path, rc::Rc, sync::Arc, time::Duration};
-use warp_core::{
-    HostId,
-    platform::SessionPlatform,
-    safe_error,
-    settings::ToggleableSetting,
-    ui::{
-        appearance::Appearance,
-        theme::{
-            Fill,
-            color::internal_colors::{neutral_1, neutral_4},
-        },
-    },
-};
+use warp_core::ui::theme::color::internal_colors;
 use warp_editor::{
     content::buffer::InitialBufferState, render::element::VerticalExpansionBehavior,
 };
@@ -39,61 +27,54 @@ use warpui::{
     platform::{Cursor, OperatingSystem},
     ui_components::components::{Coords, UiComponent, UiComponentStyles},
 };
+use {
+    settings::ToggleableSetting, warp_core::HostId, warp_core::platform::SessionPlatform,
+    warp_core::safe_error, warp_core::ui::appearance::Appearance, warp_core::ui::theme::Fill,
+    warp_core::ui::theme::color::internal_colors::neutral_1,
+    warp_core::ui::theme::color::internal_colors::neutral_4,
+};
 
 use crate::view_components::action_button::{ActionButton, NakedTheme};
-use crate::{
-    ai::{
-        agent::{
-            AIAgentActionId, AIIdentifiers, FileEdit, FileLocations,
-            icons::{self, yellow_stop_icon},
-        },
-        blocklist::{
-            action_model::{AIActionStatus, BlocklistAIActionEvent, BlocklistAIActionModel},
-            history_model::BlocklistAIHistoryModel,
-            inline_action::{
-                inline_action_header::INLINE_ACTION_HORIZONTAL_PADDING,
-                inline_action_icons::{cancelled_icon, green_check_icon, icon_size, reverted_icon},
-            },
-            model::{AIBlockModel, AIBlockModelHelper},
-        },
-        paths::host_native_absolute_path,
-        predict::prompt_suggestions::ACCEPT_PROMPT_SUGGESTION_KEYBINDING,
-    },
-    cmd_or_ctrl_shift,
-    code::{
-        DiffResult,
-        diff_viewer::{DiffViewer, DisplayMode},
-        editor::{
-            add_color, remove_color,
-            view::{CodeEditorEvent, CodeEditorRenderOptions, CodeEditorView},
-        },
-        inline_diff::{InlineDiffView, InlineDiffViewEvent},
-    },
-    code_review::events::CodeReviewPaneEntrypoint,
-    menu::{Event as MenuEvent, Menu, MenuItemFields, MenuVariant},
-    pane_group::{
-        BackingView, PaneEvent,
-        focus_state::PaneFocusHandle,
-        pane::{PaneId, view},
-    },
-    settings::AISettings,
-    terminal::{ShellLaunchData, input::SET_INPUT_MODE_AGENT_ACTION_NAME},
-    ui_components::{blended_colors, icons::Icon},
-    util::bindings::keybinding_name_to_keystroke,
-    view_components::{
-        DismissibleToast,
-        action_button::{ButtonSize, KeystrokeSource},
-        compactible_action_button::{
-            CompactibleActionButton, MEDIUM_SIZE_SWITCH_THRESHOLD, RenderCompactibleActionButton,
-            XLARGE_SIZE_SWITCH_THRESHOLD, render_compact_and_regular_button_rows,
-        },
-        compactible_split_action_button::CompactibleSplitActionButton,
-    },
-    workspace::ToastStack,
-};
 use ai::diff_validation::{
     DiffDelta, DiffType, ParsedDiff, SearchAndReplace, V4AHunk, fuzzy_match_diffs,
     fuzzy_match_v4a_preview, parse_line_numbers,
+};
+use {
+    crate::ai::agent::AIIdentifiers, crate::ai::agent::icons,
+    crate::ai::agent::icons::yellow_stop_icon, crate::ai::blocklist::action_model::AIActionStatus,
+    crate::ai::blocklist::action_model::BlocklistAIActionEvent,
+    crate::ai::blocklist::action_model::BlocklistAIActionModel,
+    crate::ai::blocklist::history_model::BlocklistAIHistoryModel,
+    crate::ai::blocklist::inline_action::inline_action_header::INLINE_ACTION_HORIZONTAL_PADDING,
+    crate::ai::blocklist::inline_action::inline_action_icons::cancelled_icon,
+    crate::ai::blocklist::inline_action::inline_action_icons::green_check_icon,
+    crate::ai::blocklist::inline_action::inline_action_icons::icon_size,
+    crate::ai::blocklist::inline_action::inline_action_icons::reverted_icon,
+    crate::ai::blocklist::model::AIBlockModel, crate::ai::blocklist::model::AIBlockModelHelper,
+    crate::ai::predict::prompt_suggestions::ACCEPT_PROMPT_SUGGESTION_KEYBINDING,
+    crate::cmd_or_ctrl_shift, crate::code::DiffResult, crate::code::diff_viewer::DiffViewer,
+    crate::code::diff_viewer::DisplayMode, crate::code::editor::add_color,
+    crate::code::editor::remove_color, crate::code::editor::view::CodeEditorEvent,
+    crate::code::editor::view::CodeEditorRenderOptions, crate::code::editor::view::CodeEditorView,
+    crate::code::inline_diff::InlineDiffView, crate::code::inline_diff::InlineDiffViewEvent,
+    crate::code_review::events::CodeReviewPaneEntrypoint, crate::menu::Event as MenuEvent,
+    crate::menu::Menu, crate::menu::MenuItemFields, crate::menu::MenuVariant,
+    crate::pane_group::BackingView, crate::pane_group::PaneEvent,
+    crate::pane_group::focus_state::PaneFocusHandle, crate::pane_group::pane::PaneId,
+    crate::pane_group::pane::view, crate::settings::AISettings,
+    crate::terminal::input::SET_INPUT_MODE_AGENT_ACTION_NAME,
+    crate::util::bindings::keybinding_name_to_keystroke, crate::view_components::DismissibleToast,
+    crate::view_components::action_button::ButtonSize,
+    crate::view_components::action_button::KeystrokeSource,
+    crate::view_components::compactible_action_button::CompactibleActionButton,
+    crate::view_components::compactible_action_button::MEDIUM_SIZE_SWITCH_THRESHOLD,
+    crate::view_components::compactible_action_button::RenderCompactibleActionButton,
+    crate::view_components::compactible_action_button::XLARGE_SIZE_SWITCH_THRESHOLD,
+    crate::view_components::compactible_action_button::render_compact_and_regular_button_rows,
+    crate::view_components::compactible_split_action_button::CompactibleSplitActionButton,
+    crate::workspace::ToastStack, ai::agent::FileLocations, ai::agent::action::FileEdit,
+    ai::paths::host_native_absolute_path, ai_types::AIAgentActionId, warp_core::ui::icons::Icon,
+    warp_terminal::shell::ShellLaunchData,
 };
 
 const REQUESTED_EDIT_CANCEL_LABEL: &str = "Cancel";
@@ -1204,9 +1185,9 @@ impl CodeDiffView {
             self.button_mouse_states.scroll_icon_button.clone(),
             move |mouse_state| {
                 let background = if mouse_state.is_clicked() {
-                    blended_colors::fg_overlay_3(appearance.theme())
+                    internal_colors::fg_overlay_3(appearance.theme())
                 } else if mouse_state.is_mouse_over_element() {
-                    blended_colors::fg_overlay_2(appearance.theme())
+                    internal_colors::fg_overlay_2(appearance.theme())
                 } else {
                     background
                 };
@@ -1750,7 +1731,7 @@ impl CodeDiffView {
                                     appearance.ui_font_family(),
                                     FILE_TAB_FONT_SIZE,
                                 )
-                                .with_color(blended_colors::text_sub(theme, background))
+                                .with_color(internal_colors::text_sub(theme, background))
                                 .with_selectable(false)
                                 .finish(),
                             )
@@ -1823,7 +1804,7 @@ impl CodeDiffView {
                 .with_border(
                     Border::new(1.)
                         .with_sides(true, true, false, true)
-                        .with_border_fill(blended_colors::neutral_4(theme)),
+                        .with_border_fill(internal_colors::neutral_4(theme)),
                 )
                 .finish()
         } else {
@@ -1859,7 +1840,7 @@ impl CodeDiffView {
                     .with_border(
                         Border::new(1.)
                             .with_sides(false, true, true, true)
-                            .with_border_fill(blended_colors::neutral_4(theme)),
+                            .with_border_fill(internal_colors::neutral_4(theme)),
                     )
                     .finish(),
                 DisplayMode::FullPane => {
@@ -1891,7 +1872,7 @@ impl CodeDiffView {
                 .with_border(
                     Border::new(1.)
                         .with_sides(false, true, true, true)
-                        .with_border_fill(blended_colors::neutral_4(theme)),
+                        .with_border_fill(internal_colors::neutral_4(theme)),
                 )
                 .finish();
 
@@ -2309,7 +2290,7 @@ impl CodeDiffView {
                 .ai_settings_link_highlight_index
                 .clone(),
         )
-        .with_hyperlink_font_color(blended_colors::accent_fg_strong(theme).into())
+        .with_hyperlink_font_color(internal_colors::accent_fg_strong(theme).into())
         .register_default_click_handlers(|_, ctx, _| {
             ctx.dispatch_typed_action(CodeDiffViewAction::OpenSettings);
         })
@@ -2334,7 +2315,7 @@ impl CodeDiffView {
         .with_border(
             Border::new(1.)
                 .with_sides(false, true, true, true)
-                .with_border_fill(blended_colors::neutral_4(theme)),
+                .with_border_fill(internal_colors::neutral_4(theme)),
         );
 
         if self.is_inline_banner_expanded() {

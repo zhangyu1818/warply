@@ -1,7 +1,7 @@
 use crate::ai::acp::{events::AcpEvent, model::AcpAgentModel};
 use crate::ai::blocklist::BlocklistAIHistoryModel;
-use crate::search::SyncDataSource;
 use crate::search::data_source::Query;
+use crate::search::mixer::SyncDataSource;
 use crate::search::slash_command_menu::fuzzy_match::SlashCommandFuzzyMatchResult;
 use crate::search::slash_command_menu::static_commands::commands;
 use crate::terminal::input::tests::{add_window_with_bootstrapped_terminal, initialize_app};

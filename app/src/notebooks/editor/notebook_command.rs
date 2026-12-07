@@ -40,31 +40,19 @@ use warpui::{
     presenter::ChildView,
 };
 
-use crate::{
-    Assets,
-    appearance::Appearance,
-    completer::SessionAgnosticContext,
-    debounce::debounce,
-    drive::workflows::arguments::ArgumentsState,
-    editor::InteractionState,
-    notebooks::{
-        events::{ActionEntrypoint, BlockInfo},
-        styles::block_footer_action_button,
-    },
-    settings::FontSettings,
-    terminal::input::{
-        DEBOUNCE_INPUT_DECORATION_PERIOD,
-        decorations::{ParsedTokenData, ParsedTokensSnapshot, parse_current_commands_and_tokens},
-    },
-    themes::theme::{AnsiColorIdentifier, AnsiColors},
-    ui_components::icons::Icon,
-    util::{
-        bindings::CustomAction,
-        color::{ContrastingColor, MinimumAllowedContrast},
-    },
-    view_components::{Dropdown, DropdownItem},
-    workflows::{WorkflowType, workflow::Workflow},
-    workspace::WorkspaceAction,
+use {
+    crate::Assets, crate::completer::SessionAgnosticContext, crate::debounce::debounce,
+    crate::drive::workflows::arguments::ArgumentsState, crate::editor::InteractionState,
+    crate::notebooks::events::ActionEntrypoint, crate::notebooks::events::BlockInfo,
+    crate::notebooks::styles::block_footer_action_button, crate::settings::FontSettings,
+    crate::terminal::input::DEBOUNCE_INPUT_DECORATION_PERIOD, crate::util::bindings::CustomAction,
+    crate::view_components::Dropdown, crate::view_components::DropdownItem,
+    crate::workflows::WorkflowType, crate::workflows::workflow::Workflow,
+    crate::workspace::WorkspaceAction, warp_completer::ParsedTokenData,
+    warp_completer::ParsedTokensSnapshot, warp_completer::util::parse_current_commands_and_tokens,
+    warp_core::ui::appearance::Appearance, warp_core::ui::color::ContrastingColor,
+    warp_core::ui::color::contrast::MinimumAllowedContrast, warp_core::ui::icons::Icon,
+    warp_core::ui::theme::AnsiColorIdentifier, warp_core::ui::theme::AnsiColors,
 };
 
 use super::{

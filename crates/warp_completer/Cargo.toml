@@ -30,6 +30,7 @@ smol_str.workspace = true
 string-offset.workspace = true
 thiserror.workspace = true
 warp_cli.workspace = true
+warp_features.workspace = true
 warp-command-signatures = { workspace = true, features = ["embed-signatures"] }
 warp_core.workspace = true
 warpui.workspace = true

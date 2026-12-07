@@ -6,19 +6,19 @@ use warpui::fonts::{Properties, Weight};
 use warpui::text_layout::ClipConfig;
 use warpui::{AppContext, Element, Entity, ModelContext, SingletonEntity as _};
 
-use crate::appearance::Appearance;
 use crate::cloud_object::model::persistence::CloudModel;
 use crate::object_ids::SyncId;
 use crate::search::data_source::{Query, QueryResult};
 use crate::search::mixer::DataSourceRunErrorWrapper;
 use crate::search::result_renderer::ItemHighlightState;
-use crate::search::{SearchItem, SyncDataSource};
+use crate::search::{item::SearchItem, mixer::SyncDataSource};
 use crate::terminal::input::inline_menu::styles as inline_styles;
 use crate::terminal::input::inline_menu::{
     InlineMenuAction, InlineMenuMessageArgs, InlineMenuType, default_navigation_message_items,
 };
 use crate::terminal::input::message_bar::Message;
 use crate::workflows::SavedWorkflow;
+use warp_core::ui::appearance::Appearance;
 
 #[derive(Clone, Debug)]
 pub struct AcceptPrompt {

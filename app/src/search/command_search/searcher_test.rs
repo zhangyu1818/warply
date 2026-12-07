@@ -5,9 +5,12 @@ use crate::search::data_source::Query;
 use crate::search::data_source::QueryResult;
 use crate::search::item::SearchItem;
 use crate::search::mixer::DataSourceRunErrorWrapper;
-use crate::search::mixer::{AddAsyncSourceOptions, AsyncDataSource, BoxFuture};
 use crate::search::result_renderer::ItemHighlightState;
-use crate::search::{QueryFilter, SyncDataSource};
+use crate::search::{data_source::QueryFilter, mixer::SyncDataSource};
+use {
+    crate::search::mixer::AddAsyncSourceOptions, crate::search::mixer::AsyncDataSource,
+    warpui::r#async::BoxFuture,
+};
 
 use crate::ai::blocklist::AIQueryHistoryOutputStatus;
 use crate::http_api::HttpApiProvider;
@@ -18,10 +21,6 @@ use crate::terminal::HistoryEntry;
 use crate::terminal::model::session::command_executor::testing::TestCommandExecutor;
 use crate::terminal::model::session::{Session, SessionInfo};
 use crate::test_util::assert_eventually;
-use crate::{
-    appearance::Appearance,
-    search::command_search::history::{history_data_source, history_data_source_for_session},
-};
 use chrono::Local;
 use itertools::Itertools;
 use ordered_float::OrderedFloat;
@@ -30,11 +29,16 @@ use std::sync::Arc;
 use std::time::Duration;
 use warp_core::SessionId;
 use warp_core::command::ExitCode;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::AppContext;
 use warpui::SingletonEntity;
 use warpui::r#async::Timer;
 use warpui::{App, Element, elements::Empty};
+use {
+    crate::search::command_search::history::history_data_source,
+    crate::search::command_search::history::history_data_source_for_session,
+    warp_core::ui::appearance::Appearance,
+};
 
 #[derive(Clone, Debug)]
 enum TestItemAction {

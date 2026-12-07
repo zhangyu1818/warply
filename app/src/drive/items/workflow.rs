@@ -5,19 +5,15 @@ use warpui::{
     ui_components::components::{UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    appearance::Appearance,
-    cloud_object::{
-        CloudObjectMetadata,
-        model::actions::{ObjectActionType, ObjectActions},
-    },
-    drive::{CloudObjectTypeAndId, DriveObjectType},
-    themes::theme::Fill,
-    workflows::SavedWorkflow,
+use {
+    crate::cloud_object::CloudObjectMetadata,
+    crate::cloud_object::model::actions::ObjectActionType,
+    crate::cloud_object::model::actions::ObjectActions, crate::drive::CloudObjectTypeAndId,
+    crate::drive::DriveObjectType, crate::workflows::SavedWorkflow,
+    warp_core::ui::appearance::Appearance, warp_core::ui::theme::Fill,
 };
 
 use super::{LocalObjectItem, LocalObjectItemId};
-
 #[derive(Clone)]
 pub struct LocalObjectWorkflow {
     id: CloudObjectTypeAndId,

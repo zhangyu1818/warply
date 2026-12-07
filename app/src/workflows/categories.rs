@@ -1,4 +1,5 @@
 use itertools::Itertools;
+use warp_core::ui::theme::Fill as ThemeFill;
 use warp_editor::editor::NavigationKey;
 use warpui::{
     AppContext, Entity, SingletonEntity, TypedActionView, View, ViewContext, WeakViewHandle,
@@ -10,23 +11,19 @@ use warpui::{
     fonts::{Properties, Weight},
 };
 
-use crate::appearance::Appearance;
 use crate::cloud_object::{Space, model::persistence::CloudModel};
 use crate::editor::Event as EditorEvent;
 use crate::user_config::WarpConfig;
 use crate::util::bindings::CustomAction;
 use crate::voltron::{VoltronFeatureViewMeta, VoltronMetadata};
 use crate::workflows::WorkflowType;
-use crate::{
-    themes::theme::{self, Blend, WarpTheme},
-    user_config::WarpConfigUpdateEvent,
-};
 use fuzzy_match::{FuzzyMatchResult, match_indices_case_insensitive};
 use std::collections::HashMap;
 use std::ops::Deref;
 #[cfg(feature = "local_fs")]
 use std::path::PathBuf;
 use std::sync::Arc;
+use warp_core::ui::appearance::Appearance;
 use warp_core::ui::builder::UiBuilder;
 use warp_core::ui::theme::color::internal_colors;
 use warp_workflows::workflows as global_workflows;
@@ -38,6 +35,10 @@ use warpui::elements::{
 use warpui::keymap::FixedBinding;
 use warpui::text_layout::TextStyle;
 use warpui::ui_components::components::{UiComponent, UiComponentStyles};
+use {
+    crate::user_config::WarpConfigUpdateEvent, warp_core::ui::color::blend::Blend,
+    warp_core::ui::theme::WarpTheme,
+};
 
 use super::{WorkflowSource, workflow::Workflow};
 
@@ -328,7 +329,7 @@ impl SelectionState {
         }
     }
 
-    fn background_color(&self, theme: &WarpTheme) -> theme::Fill {
+    fn background_color(&self, theme: &WarpTheme) -> ThemeFill {
         match self {
             SelectionState::Unselected => theme.surface_2(),
             SelectionState::Selected => theme.surface_2().blend(&theme.accent_overlay()),

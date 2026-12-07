@@ -1,25 +1,23 @@
-use crate::appearance::Appearance;
 use crate::editor::{
     EditorView, Event as EditorEvent, InteractionState, PropagateAndNoOpNavigationKeys,
     SingleLineEditorOptions, TextOptions,
 };
-use crate::themes::theme::Fill;
-use crate::ui_components::{blended_colors, icons::Icon};
 use crate::view_components::action_button::{ActionButton, DisabledSecondaryTheme, SecondaryTheme};
 use crate::view_components::find::FindDirection;
-use crate::{features::FeatureFlag, settings::AppEditorSettings};
 use pathfinder_color::ColorU;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons::Icon;
+use warp_core::ui::theme::Fill;
+use warp_core::ui::theme::color::internal_colors;
 use warp_editor::editor::NavigationKey;
 use warp_editor::search::{SearchEvent, Searcher};
 use warpui::elements::MainAxisAlignment;
 use warpui::elements::{ChildAnchor, OffsetPositioning, Radius, SavePosition, Shrinkable};
 use warpui::keymap::EditableBinding;
 use warpui::ui_components::components::UiComponent;
-pub use warpui::{
-    AppContext,
-    accessibility::{AccessibilityContent, WarpA11yRole},
-    elements::{ParentElement as _, Stack},
-    geometry::vector::vec2f,
+use warpui::{
+    AppContext, accessibility::AccessibilityContent, accessibility::WarpA11yRole,
+    elements::ParentElement as _, elements::Stack, geometry::vector::vec2f,
 };
 use warpui::{
     Entity, SingletonEntity, TypedActionView, View,
@@ -31,6 +29,7 @@ use warpui::{
 };
 use warpui::{FocusContext, ModelHandle};
 use warpui::{ViewContext, ViewHandle, presenter::ChildView};
+use {crate::settings::AppEditorSettings, warp_features::FeatureFlag};
 
 pub const FIND_BAR_WIDTH: f32 = 500.;
 const ICON_PADDING: f32 = 4.;
@@ -450,7 +449,7 @@ impl CodeEditorFind {
             self.searcher.as_ref(app).match_count()
         );
         Text::new_inline(label, appearance.ui_font_family(), FIND_EDITOR_FONT_SIZE)
-            .with_color(blended_colors::text_sub(
+            .with_color(internal_colors::text_sub(
                 appearance.theme(),
                 appearance.theme().surface_1(),
             ))

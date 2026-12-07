@@ -2,13 +2,10 @@ use std::sync::Arc;
 
 use warpui::{Element, EntityId, elements::MouseStateHandle, fonts::Weight};
 
-use crate::{
-    appearance::Appearance,
-    terminal::{
-        model::session::Session,
-        view::{InlineBannerId, TerminalAction, open_in_warp::OpenablePath},
-    },
-    util::openable_file_type::OpenableFileType,
+use {
+    crate::terminal::model::session::Session, crate::terminal::view::InlineBannerId,
+    crate::terminal::view::TerminalAction, crate::terminal::view::open_in_warp::OpenablePath,
+    crate::util::openable_file_type::OpenableFileType, warp_core::ui::appearance::Appearance,
 };
 
 use super::{

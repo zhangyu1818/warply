@@ -1,7 +1,6 @@
 use crate::search::item::IconLocation;
 use crate::search::mixer::{DataSourceRunError, SyncDataSource};
 use crate::search::result_renderer::ItemHighlightState;
-use crate::{appearance::Appearance, ui_components::icons::Icon};
 use enum_iterator::{Sequence, all};
 use lazy_static::lazy_static;
 use ordered_float::OrderedFloat;
@@ -9,10 +8,11 @@ use serde::Serialize;
 use std::any::Any;
 use std::{collections::HashSet, sync::Arc};
 use warp_core::ui::theme::Fill;
+use warp_core::ui::{appearance::Appearance, icons::Icon};
 use warpui::{Action, AppContext, Element, Entity, ModelHandle};
 
-use super::mixer::{AsyncDataSource, BoxFuture};
 use super::{item::SearchItem, mixer::DataSourceRunErrorWrapper};
+use {super::mixer::AsyncDataSource, warpui::r#async::BoxFuture};
 
 lazy_static! {
     static ref HISTORY_FILTER_ATOM: FilterAtom = FilterAtom {

@@ -1,15 +1,12 @@
 use warpui::{Entity, ModelContext, SingletonEntity};
 
-use crate::ai::{
-    agent::{
-        AIAgentAction, AIAgentActionType, DocumentContext, ReadDocumentsRequest,
-        ReadDocumentsResult,
-    },
-    document::ai_document_model::AIDocumentModel,
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::document::ai_document_model::AIDocumentModel,
+    ai::agent::action::AIAgentActionType, ai::agent::action::ReadDocumentsRequest,
+    ai::agent::action_result::DocumentContext, ai::agent::action_result::ReadDocumentsResult,
 };
 
 use super::{ActionExecution, AnyActionExecution, ExecuteActionInput};
-
 pub struct ReadDocumentsExecutor;
 
 impl ReadDocumentsExecutor {

@@ -13,7 +13,6 @@ use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 
-use crate::appearance::Appearance;
 use crate::context_chips::display_chip::GitLineChanges;
 use crate::context_chips::github_pr_display_text_from_url;
 use crate::drive::{DriveObjectType, cloud_object_styling::local_object_icon_color};
@@ -27,11 +26,8 @@ use crate::tab::{
 };
 use crate::terminal::TerminalView;
 use crate::terminal::session_settings::SessionSettings;
-use crate::themes::theme::Fill as ThemeFill;
 use crate::ui_components::buttons::combo_inner_button;
-use crate::ui_components::icons::Icon as UiIcon;
 use crate::util::bindings::keybinding_name_to_display_string;
-use crate::util::color::Opacity;
 use crate::workspace::action::{NewSessionMenuAnchor, WorkspaceAction};
 use crate::workspace::cross_window_tab_drag::CrossWindowTabDrag;
 use crate::workspace::sync_inputs::SyncedInputState;
@@ -45,6 +41,10 @@ use crate::workspace::{
     VerticalTabsPaneDropTargetData, Workspace,
 };
 use languages::language_by_filename;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::color::Opacity;
+use warp_core::ui::icons::Icon as UiIcon;
+use warp_core::ui::theme::Fill as ThemeFill;
 
 use pathfinder_color::ColorU;
 use pathfinder_geometry::rect::RectF;

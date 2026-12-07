@@ -1,8 +1,7 @@
 #[allow(deprecated)]
 use cocoa::base::id;
+use warp_core::channel::ChannelState;
 use warpui::platform::mac::make_nsstring;
-
-use crate::channel::ChannelState;
 
 unsafe extern "C" {
     /// ObjC function to create and register the NSServices provider for the

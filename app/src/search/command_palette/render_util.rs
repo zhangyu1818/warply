@@ -1,13 +1,12 @@
-use crate::appearance::Appearance;
 use crate::search::result_renderer::ItemHighlightState;
-use crate::themes::theme::Blend;
-use crate::ui_components::icons::Icon;
-use crate::util::color::{ContrastingColor, MinimumAllowedContrast};
 use pathfinder_color::ColorU;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::color::blend::Blend;
+use warp_core::ui::color::{ContrastingColor, contrast::MinimumAllowedContrast};
+use warp_core::ui::icons::Icon;
 use warp_core::ui::theme::Fill;
 use warpui::Element;
 use warpui::elements::{Align, ConstrainedBox, Container, Empty};
-
 /// Helper function to render an icon for any search item within the command palette with consistent
 /// styling.
 pub fn render_search_item_icon(

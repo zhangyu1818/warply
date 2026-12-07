@@ -15,7 +15,7 @@ use warpui::r#async::block_on;
 
 use crate::datetime_ext::DateTimeExt;
 use crate::terminal::event::ExecutedExecutorCommandEvent;
-use crate::terminal::shell::{Shell, ShellType};
+use warp_terminal::shell::{Shell, ShellType};
 use warp_util::on_cancel::OnCancelFutureExt;
 
 use crate::terminal::SizeInfo;

@@ -4,8 +4,8 @@ use crate::app_state::{
     AppState, LeafContents, PaneNodeSnapshot, SplitDirection as StateSplitDirection,
     TabGroupSnapshot, TabSnapshot, WindowSnapshot,
 };
-use crate::themes::theme::AnsiColorIdentifier;
 use serde::{Deserialize, Deserializer, Serialize};
+use warp_core::ui::theme::AnsiColorIdentifier;
 
 #[cfg(test)]
 #[path = "launch_config_tests.rs"]

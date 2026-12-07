@@ -22,27 +22,29 @@ pub fn initialize_settings_for_tests_with_mode_and_headlessness(
     mode: warp_core::execution_mode::ExecutionMode,
     is_headless: bool,
 ) {
-    use crate::{
-        search::command_search::settings::CommandSearchSettings,
-        settings::{
-            AISettings, AccessibilitySettings, AliasExpansionSettings, AppEditorSettings,
-            BlockVisibilitySettings, CodeSettings, DebugSettings, FontSettings, GPUSettings,
-            InputModeSettings, InputSettings, PaneSettings, ScrollSettings, SelectionSettings,
-            ThemeSettings, VimBannerSettings, app_icon::AppIconSettings,
-            init_and_register_user_preferences, manager::SettingsManager,
-        },
-        terminal::{
-            BlockListSettings, general_settings::GeneralSettings, keys_settings::KeysSettings,
-            ligature_settings::LigatureSettings, safe_mode_settings::SafeModeSettings,
-            session_settings::SessionSettings, settings::TerminalSettings,
-            warpify::settings::WarpifySettings,
-        },
-        undo_close::UndoCloseSettings,
-        user_config::WarpConfig,
-        window_settings::WindowSettings,
-        workspace::tab_settings::TabSettings,
-    };
     use warp_core::{execution_mode::AppExecutionMode, semantic_selection::SemanticSelection};
+    use {
+        crate::search::command_search::settings::CommandSearchSettings,
+        crate::settings::AISettings, crate::settings::AccessibilitySettings,
+        crate::settings::AliasExpansionSettings, crate::settings::AppEditorSettings,
+        crate::settings::BlockVisibilitySettings, crate::settings::CodeSettings,
+        crate::settings::DebugSettings, crate::settings::FontSettings,
+        crate::settings::GPUSettings, crate::settings::InputModeSettings,
+        crate::settings::InputSettings, crate::settings::PaneSettings,
+        crate::settings::ScrollSettings, crate::settings::SelectionSettings,
+        crate::settings::ThemeSettings, crate::settings::VimBannerSettings,
+        crate::settings::app_icon::AppIconSettings,
+        crate::settings::init_and_register_user_preferences, crate::terminal::BlockListSettings,
+        crate::terminal::general_settings::GeneralSettings,
+        crate::terminal::keys_settings::KeysSettings,
+        crate::terminal::ligature_settings::LigatureSettings,
+        crate::terminal::safe_mode_settings::SafeModeSettings,
+        crate::terminal::session_settings::SessionSettings,
+        crate::terminal::settings::TerminalSettings,
+        crate::terminal::warpify::settings::WarpifySettings, crate::undo_close::UndoCloseSettings,
+        crate::user_config::WarpConfig, crate::window_settings::WindowSettings,
+        crate::workspace::tab_settings::TabSettings, settings::manager::SettingsManager,
+    };
     app.add_singleton_model(|ctx| AppExecutionMode::new_with_headlessness(mode, is_headless, ctx));
 
     app.update(init_and_register_user_preferences);

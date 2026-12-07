@@ -19,9 +19,9 @@ use warp_core::SessionId;
 use warpui::{AppContext, SingletonEntity as _};
 
 use super::shell::DirectShellStarter;
-use crate::{
-    terminal::shell::ShellType,
-    util::path::{resolve_executable, resolve_executable_in_path},
+use {
+    crate::util::path::resolve_executable, crate::util::path::resolve_executable_in_path,
+    warp_terminal::shell::ShellType,
 };
 
 #[cfg(feature = "local_tty")]

@@ -5,10 +5,6 @@ use super::{
         SettingsWidget,
     },
 };
-use crate::{
-    appearance::Appearance, channel::ChannelState, themes::theme::ColorScheme,
-    workspace::WorkspaceAction,
-};
 use warpui::{
     AppContext, Entity, TypedActionView, View, ViewContext, ViewHandle,
     assets::asset_cache::AssetSource,
@@ -17,6 +13,10 @@ use warpui::{
         MainAxisAlignment, MouseStateHandle, ParentElement, Wrap,
     },
     ui_components::components::UiComponent,
+};
+use {
+    crate::workspace::WorkspaceAction, warp_core::channel::ChannelState,
+    warp_core::ui::appearance::Appearance, warp_core::ui::theme::ColorScheme,
 };
 
 pub struct AboutPageView {

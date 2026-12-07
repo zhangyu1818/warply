@@ -3,7 +3,7 @@
 use chrono::Local;
 use warp_util::path::user_friendly_path;
 
-use crate::terminal::shell::ShellType;
+use warp_terminal::shell::ShellType;
 
 use super::{
     ChipValue,

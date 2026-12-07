@@ -1,5 +1,4 @@
-use crate::appearance::Appearance;
-use crate::search::QueryFilter;
+use crate::search::data_source::QueryFilter;
 use crate::search::mixer::SearchMixer;
 use crate::search::search_bar::{
     CreateQueryResultRendererFn, SearchBar, SearchBarEvent, SearchBarState, SearchResultOrdering,
@@ -7,6 +6,7 @@ use crate::search::search_bar::{
 use itertools::Itertools;
 use std::marker::PhantomData;
 use std::ops::Range;
+use warp_core::ui::appearance::Appearance;
 use warpui::elements::{
     ConstrainedBox, Container, Empty, Flex, ParentElement, SavePosition, ScrollStateHandle,
     Scrollable, ScrollableElement, ScrollbarWidth, Text, UniformList, UniformListState,

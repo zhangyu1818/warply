@@ -1,11 +1,12 @@
-use super::{
-    CreateGitBranch, GitBranch, GitLineChanges, PromptChipShellCommand, truncate_from_beginning,
-};
 use crate::context_chips::{
     ContextChipKind, display_menu::GenericMenuItem, git_branch_on_click::GitBranchOnClickValue,
     github_pr_display_text_from_url,
 };
-use crate::ui_components::icons::Icon;
+use warp_core::ui::icons::Icon;
+use {
+    super::CreateGitBranch, super::GitBranch, super::GitLineChanges,
+    super::truncate_from_beginning, crate::context_chips::display_chip::PromptChipShellCommand,
+};
 
 #[test]
 fn test_github_pr_display_text_from_url() {

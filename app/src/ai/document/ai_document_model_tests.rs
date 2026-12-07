@@ -4,11 +4,10 @@ use std::ops::Range;
 use warpui::App;
 
 use super::*;
-use crate::ai::agent::conversation::AIConversationId;
-use crate::appearance::Appearance;
 use crate::cloud_object::model::persistence::CloudModel;
 use crate::test_util::settings::initialize_settings_for_tests;
-
+use ai_types::AIConversationId;
+use warp_core::ui::appearance::Appearance;
 fn initialize_app_for_ai_document_tests(app: &mut App) {
     initialize_settings_for_tests(app);
     app.add_singleton_model(|_| Appearance::mock());

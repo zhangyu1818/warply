@@ -5,8 +5,6 @@ pub use interaction_mode::*;
 pub use serialized_block::*;
 use warp_core::SessionId;
 
-pub use super::BlockId;
-use super::blocks::BlockList;
 use super::grid::grid_handler::GridHandler;
 use super::grid::{Cursor, RespectDisplayedOutput};
 use super::header_grid::HeaderGrid;
@@ -16,39 +14,33 @@ use super::kitty::{KittyAction, KittyResponse};
 use super::secrets::RespectObfuscatedSecrets;
 use super::selection::ScrollDelta;
 use super::session::{Sessions, command_executor};
-use super::{bootstrap::BootstrapStage, find::RegexDFAs};
+use crate::terminal::model::blocks::BlockList;
+use warp_terminal::model::BlockId;
 use warp_terminal::model::{KeyboardModes, KeyboardModesApplyBehavior};
+use {super::bootstrap::BootstrapStage, regex_dfas::RegexDFAs};
 
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::agent_view::AgentViewDisplayMode;
 pub use crate::ai::blocklist::agent_view::AgentViewState;
-use crate::{
-    ai::agent::redaction::redact_secrets,
-    context_chips::prompt_snapshot::PromptSnapshot,
-    object_ids::SyncId,
-    terminal::{
-        BlockPadding, ShellHost, SizeInfo,
-        block_filter::BlockFilterQuery,
-        block_list_element::GridType,
-        event::{
-            BlockCompletedEvent, BlockLatencyData, BlockMetadataReceivedEvent, BlockType,
-            BlockWorkingDirectoryUpdatedEvent, Event, UserBlockCompleted,
-        },
-        event_listener::ChannelEventListener,
-        model::{
-            GridStorage,
-            ansi::{self, PrecmdValue, PreexecValue, Processor},
-            blockgrid::BlockGrid,
-            display_setting::DisplaySetting,
-            grid::grid_handler::TermMode,
-            index::{Point, VisibleRow},
-            iterm_image::ITermImage,
-            secrets::ObfuscateSecrets,
-            terminal_model::{BlockIndex, WithinBlock},
-        },
-        shell::ShellType,
-        view::WithinBlockBanner,
-    },
+use ai_types::AIConversationId;
+use {
+    crate::context_chips::prompt_snapshot::PromptSnapshot, crate::object_ids::SyncId,
+    crate::terminal::BlockPadding, crate::terminal::ShellHost, crate::terminal::SizeInfo,
+    crate::terminal::block_filter::BlockFilterQuery, crate::terminal::block_list_element::GridType,
+    crate::terminal::event::BlockCompletedEvent, crate::terminal::event::BlockLatencyData,
+    crate::terminal::event::BlockMetadataReceivedEvent, crate::terminal::event::BlockType,
+    crate::terminal::event::BlockWorkingDirectoryUpdatedEvent, crate::terminal::event::Event,
+    crate::terminal::event::UserBlockCompleted,
+    crate::terminal::event_listener::ChannelEventListener, crate::terminal::model::ansi,
+    crate::terminal::model::ansi::PrecmdValue, crate::terminal::model::ansi::PreexecValue,
+    crate::terminal::model::ansi::Processor, crate::terminal::model::blockgrid::BlockGrid,
+    crate::terminal::model::display_setting::DisplaySetting,
+    crate::terminal::model::grid::GridStorage,
+    crate::terminal::model::grid::grid_handler::TermMode, crate::terminal::model::index::Point,
+    crate::terminal::model::index::VisibleRow, crate::terminal::model::iterm_image::ITermImage,
+    crate::terminal::model::secrets::ObfuscateSecrets,
+    crate::terminal::model::terminal_model::WithinBlock, crate::terminal::view::WithinBlockBanner,
+    secret_redaction::redact_secrets, warp_terminal::model::BlockIndex,
+    warp_terminal::shell::ShellType,
 };
 
 use chrono::{DateTime, Duration, FixedOffset, Local};
@@ -79,7 +71,6 @@ use std::{
         atomic::{AtomicBool, Ordering},
     },
 };
-
 pub const LONG_RUNNING_COMMAND_DURATION_MS: u64 = 50;
 pub const LONG_RUNNING_BOTTOM_PADDING_LINES: f32 = 0.2;
 

@@ -10,18 +10,21 @@ use warpui::r#async::Timer;
 use warpui::{App, AppContext, ModelHandle, SingletonEntity};
 
 use super::HookRuntime;
-use crate::ai::agent::conversation::{AIConversation, AIConversationId};
-use crate::ai::agent::task::TaskId;
-use crate::ai::agent::{AIAgentAction, AIAgentActionId, AIAgentActionType, ReadFilesRequest};
 use crate::ai::blocklist::{BlocklistAIActionModel, BlocklistAIHistoryModel};
 use crate::ai::get_relevant_files::controller::GetRelevantFilesController;
 use crate::terminal::event::BlockMetadataReceivedEvent;
 use crate::terminal::model::block::BlockMetadata;
 use crate::terminal::model::session::Sessions;
 use crate::terminal::model::session::active_session::ActiveSession;
-use crate::terminal::model::terminal_model::{BlockIndex, TerminalModel};
 use crate::terminal::model_events::{ModelEvent, ModelEventDispatcher};
 use crate::test_util::terminal::initialize_app_for_terminal_view;
+use ai_types::TaskId;
+use {
+    crate::ai::agent::AIAgentAction, ai::agent::action::AIAgentActionType,
+    ai::agent::action::ReadFilesRequest, ai_types::AIAgentActionId,
+};
+use {crate::ai::agent::conversation::AIConversation, ai_types::AIConversationId};
+use {crate::terminal::model::terminal_model::TerminalModel, warp_terminal::model::BlockIndex};
 
 /// A terminal-view-sized app with the hook doubles installed and one native conversation.
 pub(crate) struct HookTestApp {

@@ -17,31 +17,23 @@ use warpui_extras::user_preferences;
 use crate::code_review::diff_state::DiffStats;
 #[cfg(feature = "local_fs")]
 use crate::code_review::git_status_update::{GitRepoStatusModel, GitStatusMetadata};
-use crate::{
-    context_chips::{
-        ChipAvailability, ChipDisabledReason, ChipRuntimeCapabilities, ContextChipKind,
-        context_chip::{ChipFingerprintInput, Environment},
-        prompt::Prompt,
-    },
-    http_api::HttpApiProvider,
-    identity::LocalIdentityProvider,
-    menu::MenuItem,
-    settings::WarpPromptSeparator,
-    terminal::{
-        History,
-        model::{
-            block::BlockMetadata,
-            session::{CommandExecutor, SessionInfo, Sessions},
-        },
-        session_settings::{GithubPrPromptChipDefaultValidation, SessionSettings},
-        shell::Shell,
-        view::PromptPosition,
-    },
-};
 #[cfg(feature = "local_fs")]
 use repo_metadata::DirectoryWatcher;
 use warp_completer::completer::{CommandExitStatus, CommandOutput};
 use warp_core::SessionId;
+use {
+    crate::context_chips::ChipAvailability, crate::context_chips::ChipDisabledReason,
+    crate::context_chips::ChipRuntimeCapabilities, crate::context_chips::ContextChipKind,
+    crate::context_chips::context_chip::ChipFingerprintInput,
+    crate::context_chips::context_chip::Environment, crate::context_chips::prompt::Prompt,
+    crate::http_api::HttpApiProvider, crate::identity::LocalIdentityProvider,
+    crate::menu::MenuItem, crate::settings::WarpPromptSeparator, crate::terminal::History,
+    crate::terminal::model::block::BlockMetadata, crate::terminal::model::session::CommandExecutor,
+    crate::terminal::model::session::SessionInfo, crate::terminal::model::session::Sessions,
+    crate::terminal::session_settings::GithubPrPromptChipDefaultValidation,
+    crate::terminal::session_settings::SessionSettings, crate::terminal::view::PromptPosition,
+    warp_terminal::shell::Shell,
+};
 
 use super::{ChipUpdateStatus, CurrentPrompt, PromptContext};
 
@@ -284,7 +276,7 @@ fn test_shell_chip_is_disabled_when_required_executable_is_missing() {
         });
         app.add_singleton_model(|_| HttpApiProvider::new_for_test());
         app.add_singleton_model(|_| LocalIdentityProvider::new_for_test());
-        app.add_singleton_model(|_| crate::settings::manager::SettingsManager::default());
+        app.add_singleton_model(|_| settings::manager::SettingsManager::default());
         crate::settings::InputSettings::register(&mut app);
         app.update(crate::settings::AISettings::register_and_subscribe_to_events);
         let executor = Arc::new(RecordingCommandExecutor::default());
@@ -460,7 +452,7 @@ fn test_github_pr_chip_is_disabled_when_github_cli_is_missing() {
         });
         app.add_singleton_model(|_| HttpApiProvider::new_for_test());
         app.add_singleton_model(|_| LocalIdentityProvider::new_for_test());
-        app.add_singleton_model(|_| crate::settings::manager::SettingsManager::default());
+        app.add_singleton_model(|_| settings::manager::SettingsManager::default());
         crate::settings::InputSettings::register(&mut app);
         app.update(crate::settings::AISettings::register_and_subscribe_to_events);
 
@@ -540,7 +532,7 @@ fn test_github_pr_chip_empty_success_does_not_set_failure_suppression() {
         });
         app.add_singleton_model(|_| HttpApiProvider::new_for_test());
         app.add_singleton_model(|_| LocalIdentityProvider::new_for_test());
-        app.add_singleton_model(|_| crate::settings::manager::SettingsManager::default());
+        app.add_singleton_model(|_| settings::manager::SettingsManager::default());
         crate::settings::InputSettings::register(&mut app);
         app.update(crate::settings::AISettings::register_and_subscribe_to_events);
 
@@ -628,7 +620,7 @@ fn test_github_pr_chip_revisiting_empty_result_directory_reruns_and_clears_previ
         });
         app.add_singleton_model(|_| HttpApiProvider::new_for_test());
         app.add_singleton_model(|_| LocalIdentityProvider::new_for_test());
-        app.add_singleton_model(|_| crate::settings::manager::SettingsManager::default());
+        app.add_singleton_model(|_| settings::manager::SettingsManager::default());
         crate::settings::InputSettings::register(&mut app);
         app.update(crate::settings::AISettings::register_and_subscribe_to_events);
 
@@ -763,7 +755,7 @@ fn test_github_pr_chip_revisiting_failed_directory_uses_failure_suppression() {
         });
         app.add_singleton_model(|_| HttpApiProvider::new_for_test());
         app.add_singleton_model(|_| LocalIdentityProvider::new_for_test());
-        app.add_singleton_model(|_| crate::settings::manager::SettingsManager::default());
+        app.add_singleton_model(|_| settings::manager::SettingsManager::default());
         crate::settings::InputSettings::register(&mut app);
         app.update(crate::settings::AISettings::register_and_subscribe_to_events);
 
@@ -900,7 +892,7 @@ fn test_github_pr_chip_transient_failure_retries_with_same_fingerprint() {
         });
         app.add_singleton_model(|_| HttpApiProvider::new_for_test());
         app.add_singleton_model(|_| LocalIdentityProvider::new_for_test());
-        app.add_singleton_model(|_| crate::settings::manager::SettingsManager::default());
+        app.add_singleton_model(|_| settings::manager::SettingsManager::default());
         crate::settings::InputSettings::register(&mut app);
         app.update(crate::settings::AISettings::register_and_subscribe_to_events);
 
@@ -1060,7 +1052,7 @@ fn test_disabling_chips() {
         app.add_singleton_model(|_| LocalIdentityProvider::new_for_test());
 
         // Register required singleton models to fix the singleton model error
-        app.add_singleton_model(|_| crate::settings::manager::SettingsManager::default());
+        app.add_singleton_model(|_| settings::manager::SettingsManager::default());
         crate::settings::InputSettings::register(&mut app);
         app.update(crate::settings::AISettings::register_and_subscribe_to_events);
 

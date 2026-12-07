@@ -1,8 +1,8 @@
 use std::sync::Arc;
 
 use pathfinder_geometry::vector::{Vector2F, vec2f};
-use warp_core::features::FeatureFlag;
 use warp_core::ui::{Icon, appearance::Appearance};
+use warp_features::FeatureFlag;
 use warpui::{
     assets::asset_cache::AssetSource,
     elements::{CacheOption, Dismiss, DispatchEventResult, EventHandler, Image, Shrinkable},

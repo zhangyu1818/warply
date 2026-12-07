@@ -3,7 +3,6 @@ use std::path::PathBuf;
 
 use crate::ai::persisted_workspace::PersistedWorkspace;
 use crate::default_terminal::DefaultTerminal;
-use crate::features::{FeatureFlag, runtime_flags_menu_items};
 use crate::root_view::OpenLaunchConfigArg;
 use crate::settings::{BlockVisibilitySettings, DebugSettings, SelectionSettings};
 use crate::terminal::alt_screen_reporting::AltScreenReporting;
@@ -28,6 +27,7 @@ use warpui::platform::menu::{
 };
 use warpui::windowing::WindowManager;
 use warpui::{AppContext, SingletonEntity};
+use {warp_core::features::runtime_flags_menu_items, warp_features::FeatureFlag};
 
 type CheckmarkStatusGetter = dyn 'static + Fn(&mut AppContext) -> bool;
 

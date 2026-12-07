@@ -14,17 +14,16 @@ use warpui::{
     ui_components::components::{UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    appearance::Appearance,
-    external_secrets::ExternalSecret,
-    search::{
-        external_secrets::{
-            external_secret_data_source::ExternalSecretDataSource,
-            searcher::{ExternalSecretSearchItemAction, ExternalSecretSearchMixer},
-        },
-        result_renderer::{QueryResultRenderer, QueryResultRendererStyles},
-        search_bar::{SearchBar, SearchBarEvent, SearchBarState, SearchResultOrdering},
-    },
+use {
+    crate::external_secrets::ExternalSecret,
+    crate::search::external_secrets::external_secret_data_source::ExternalSecretDataSource,
+    crate::search::external_secrets::searcher::ExternalSecretSearchItemAction,
+    crate::search::external_secrets::searcher::ExternalSecretSearchMixer,
+    crate::search::result_renderer::QueryResultRenderer,
+    crate::search::result_renderer::QueryResultRendererStyles,
+    crate::search::search_bar::SearchBar, crate::search::search_bar::SearchBarEvent,
+    crate::search::search_bar::SearchBarState, crate::search::search_bar::SearchResultOrdering,
+    warp_core::ui::appearance::Appearance,
 };
 
 lazy_static! {
@@ -369,8 +368,7 @@ pub mod styles {
     use pathfinder_color::ColorU;
     use warpui::elements::{Border, DropShadow, ScrollbarWidth};
 
-    use crate::{appearance::Appearance, themes::theme::Fill};
-
+    use warp_core::ui::{appearance::Appearance, theme::Fill};
     pub const CORNER_RADIUS: f32 = 6.;
     pub const VIEW_WIDTH: f32 = 450.;
     pub const VIEW_HEIGHT: f32 = 450.;

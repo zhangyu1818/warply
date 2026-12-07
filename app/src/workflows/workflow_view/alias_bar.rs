@@ -2,13 +2,6 @@ use std::{cmp::Ordering, collections::HashMap};
 
 use anyhow::Error;
 use pathfinder_geometry::vector::vec2f;
-use warp_core::{
-    features::FeatureFlag,
-    ui::{
-        appearance::Appearance,
-        theme::{Fill, color::internal_colors::neutral_4},
-    },
-};
 use warpui::{
     AppContext, Element, Entity, SingletonEntity as _, TypedActionView, View, ViewContext,
     ViewHandle,
@@ -21,15 +14,17 @@ use warpui::{
         components::{Coords, UiComponent, UiComponentStyles},
     },
 };
+use {
+    warp_core::ui::appearance::Appearance, warp_core::ui::theme::Fill,
+    warp_core::ui::theme::color::internal_colors::neutral_4, warp_features::FeatureFlag,
+};
 
-use crate::{
-    editor::{
-        EditOrigin, EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys,
-        SingleLineEditorOptions, TextOptions, ValidInputType,
-    },
-    object_ids::SyncId,
-    ui_components::{buttons::icon_button, icons::Icon},
-    workflows::aliases::{WorkflowAlias, WorkflowAliases},
+use {
+    crate::editor::EditOrigin, crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::PropagateAndNoOpNavigationKeys, crate::editor::SingleLineEditorOptions,
+    crate::editor::TextOptions, crate::editor::ValidInputType, crate::object_ids::SyncId,
+    crate::ui_components::buttons::icon_button, crate::workflows::aliases::WorkflowAlias,
+    crate::workflows::aliases::WorkflowAliases, warp_core::ui::icons::Icon,
 };
 
 /// Width of the alias name editor.

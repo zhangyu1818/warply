@@ -8,20 +8,15 @@ use crate::notebooks::editor::view::RichTextEditorView;
 use repo_metadata::RepoMetadataModel;
 use repo_metadata::repositories::DetectedRepositories;
 
-use crate::{
-    GlobalResourceHandles, GlobalResourceHandlesProvider,
-    appearance::Appearance,
-    cloud_object::model::persistence::CloudModel,
-    identity::LocalIdentityProvider,
-    notebooks::{
-        editor::keys::NotebookKeybindings,
-        link::{NotebookLinks, SessionSource},
-    },
-    search::files::model::FileSearchModel,
-    settings_view::keybindings::KeybindingChangedNotifier,
-    terminal::keys::TerminalKeybindings,
-    test_util::settings::initialize_settings_for_tests,
-    workspace::ActiveSession,
+use {
+    crate::GlobalResourceHandles, crate::GlobalResourceHandlesProvider,
+    crate::cloud_object::model::persistence::CloudModel, crate::identity::LocalIdentityProvider,
+    crate::notebooks::editor::keys::NotebookKeybindings, crate::notebooks::link::NotebookLinks,
+    crate::notebooks::link::SessionSource, crate::search::files::model::FileSearchModel,
+    crate::settings_view::keybindings::KeybindingChangedNotifier,
+    crate::terminal::keys::TerminalKeybindings,
+    crate::test_util::settings::initialize_settings_for_tests, crate::workspace::ActiveSession,
+    warp_core::ui::appearance::Appearance,
 };
 
 struct TestView {

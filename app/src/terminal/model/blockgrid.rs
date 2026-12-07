@@ -9,8 +9,8 @@ use crate::terminal::model::grid::grid_handler::{GridHandler, RegexIter};
 use crate::terminal::model::index::{Point, VisibleRow};
 use crate::terminal::model::iterm_image::ITermImage;
 
-use crate::terminal::model::GridStorage;
 use crate::terminal::model::grid::Dimensions;
+use crate::terminal::model::grid::GridStorage;
 
 use crate::terminal::model::secrets::ObfuscateSecrets;
 use instant::Instant;
@@ -21,12 +21,12 @@ use std::num::NonZeroUsize;
 use std::ops::{Range, RangeInclusive};
 use std::sync::{Arc, OnceLock};
 
-use super::find::RegexDFAs;
 use super::grid::RespectDisplayedOutput;
 use super::image_map::StoredImageMetadata;
 use super::kitty::{KittyAction, KittyResponse};
 use super::secrets::RespectObfuscatedSecrets;
 use super::selection::ScrollDelta;
+use regex_dfas::RegexDFAs;
 use warp_terminal::model::{KeyboardModes, KeyboardModesApplyBehavior};
 
 #[derive(Clone)]

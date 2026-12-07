@@ -187,6 +187,7 @@ dependencies = [
  "uuid",
  "virtual-fs",
  "warp_core",
+ "warp_features",
  "warp_terminal",
  "warp_util",
  "warpui",
@@ -4845,6 +4846,8 @@ dependencies = [
  "warp-workflows",
  "warp_cli",
  "warp_core",
+ "warp_features",
+ "warp_terminal",
  "warpui",
  "warpui_extras",
  "whoami",
@@ -5546,6 +5549,7 @@ dependencies = [
  "tokio",
  "url",
  "warp_core",
+ "warp_features",
  "warp_util",
  "warpui",
 ]
@@ -10061,6 +10065,7 @@ dependencies = [
  "rust-embed 8.7.2",
  "rustls",
  "warp_core",
+ "warp_features",
  "warpui",
 ]
 
@@ -10700,6 +10705,7 @@ dependencies = [
  "warp_completer",
  "warp_core",
  "warp_editor",
+ "warp_features",
  "warp_files",
  "warp_logging",
  "warp_ripgrep",
@@ -10779,6 +10785,7 @@ dependencies = [
  "serial_test",
  "url",
  "warp_core",
+ "warp_features",
  "warp_util",
 ]
 
@@ -10812,6 +10819,7 @@ dependencies = [
  "warp_cli",
  "warp_completer",
  "warp_core",
+ "warp_features",
  "warp_util",
  "warpui",
 ]
@@ -10911,6 +10919,7 @@ dependencies = [
  "vec1",
  "vim",
  "warp_core",
+ "warp_features",
  "warp_util",
  "warpui",
 ]
@@ -10954,6 +10963,7 @@ dependencies = [
  "env_logger",
  "log",
  "warp_core",
+ "warp_features",
 ]
 
 [[package]]
@@ -11004,6 +11014,7 @@ dependencies = [
  "vte",
  "warp_completer",
  "warp_core",
+ "warp_features",
  "warp_util",
  "warpui",
 ]

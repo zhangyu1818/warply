@@ -18,21 +18,18 @@ use warpui::{
     ui_components::components::UiComponent,
 };
 
-use crate::{
-    appearance::Appearance,
-    editor::{
-        EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys, SingleLineEditorOptions,
-        TextOptions,
-    },
-    modal::ModalAction,
-    tab_configs::{
-        PickerStyle, TabConfig, TabConfigParam, TabConfigParamType,
-        branch_picker::BranchPicker,
-        repo_picker::{RepoPicker, RepoPickerEvent},
-    },
-    view_components::action_button::{
-        ActionButton, DisabledTheme, KeystrokeSource, NakedTheme, PrimaryTheme,
-    },
+use {
+    crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::PropagateAndNoOpNavigationKeys, crate::editor::SingleLineEditorOptions,
+    crate::editor::TextOptions, crate::modal::ModalAction, crate::tab_configs::PickerStyle,
+    crate::tab_configs::TabConfig, crate::tab_configs::TabConfigParam,
+    crate::tab_configs::TabConfigParamType, crate::tab_configs::branch_picker::BranchPicker,
+    crate::tab_configs::repo_picker::RepoPicker, crate::tab_configs::repo_picker::RepoPickerEvent,
+    crate::view_components::action_button::ActionButton,
+    crate::view_components::action_button::DisabledTheme,
+    crate::view_components::action_button::KeystrokeSource,
+    crate::view_components::action_button::NakedTheme,
+    crate::view_components::action_button::PrimaryTheme, warp_core::ui::appearance::Appearance,
 };
 
 pub fn init(app: &mut AppContext) {

@@ -3,10 +3,8 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use crate::BlocklistAIHistoryModel;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::agent_view::AgentViewEntryOrigin;
 use crate::ai::document::ai_document_model::AIDocumentUserEditStatus;
-use crate::appearance::Appearance;
 use crate::notebooks::editor::view::RichTextEditorConfig;
 use crate::pane_group::focus_state::PaneFocusHandle;
 use crate::pane_group::pane::view::header::PaneHeaderAction;
@@ -24,26 +22,9 @@ use crate::view_components::action_button::{
     ButtonSize, NakedTheme, SecondaryTheme, TooltipAlignment,
 };
 use crate::workspace::ToastStack;
-use crate::{
-    ai::document::ai_document_model::{
-        AIDocumentId, AIDocumentInstance, AIDocumentModel, AIDocumentModelEvent,
-        AIDocumentUpdateSource, AIDocumentVersion,
-    },
-    editor::InteractionState,
-    menu::{Menu, MenuItem, MenuItemFields},
-    notebooks::{
-        editor::{
-            model::NotebooksEditorModel,
-            rich_text_styles,
-            view::{EditorViewEvent, RichTextEditorView},
-        },
-        link::{NotebookLinks, SessionSource},
-    },
-    pane_group::{BackingView, PaneConfiguration, PaneEvent, pane::view},
-    ui_components::icons::Icon,
-    view_components::action_button::{ActionButton, PrimaryTheme},
-};
+use ai_types::AIConversationId;
 use pathfinder_geometry::vector::vec2f;
+use warp_core::ui::appearance::Appearance;
 use warp_core::ui::icons;
 use warp_core::ui::icons::ICON_DIMENSIONS;
 use warpui::clipboard::ClipboardContent;
@@ -60,6 +41,21 @@ use warpui::{
     elements::{ChildView, Container, Flex, OffsetPositioning, ParentElement, SavePosition, Stack},
 };
 use warpui::{EntityId, id};
+use {
+    crate::ai::document::ai_document_model::AIDocumentInstance,
+    crate::ai::document::ai_document_model::AIDocumentModel,
+    crate::ai::document::ai_document_model::AIDocumentModelEvent,
+    crate::ai::document::ai_document_model::AIDocumentUpdateSource,
+    crate::editor::InteractionState, crate::menu::Menu, crate::menu::MenuItem,
+    crate::menu::MenuItemFields, crate::notebooks::editor::model::NotebooksEditorModel,
+    crate::notebooks::editor::rich_text_styles, crate::notebooks::editor::view::EditorViewEvent,
+    crate::notebooks::editor::view::RichTextEditorView, crate::notebooks::link::NotebookLinks,
+    crate::notebooks::link::SessionSource, crate::pane_group::BackingView,
+    crate::pane_group::PaneConfiguration, crate::pane_group::PaneEvent,
+    crate::pane_group::pane::view, crate::view_components::action_button::ActionButton,
+    crate::view_components::action_button::PrimaryTheme, ai::document::AIDocumentId,
+    ai::document::AIDocumentVersion, warp_core::ui::icons::Icon,
+};
 
 pub fn init(app: &mut AppContext) {
     app.register_editable_bindings([EditableBinding::new(

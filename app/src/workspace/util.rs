@@ -6,8 +6,9 @@ use warpui::{
 
 use crate::window_settings::WindowSettings;
 use crate::workspace::tab_group::TabGroupId;
-use crate::{
-    appearance::Appearance, pane_group::PaneId, terminal::TerminalView, workspace::Workspace,
+use {
+    crate::pane_group::PaneId, crate::terminal::TerminalView, crate::workspace::Workspace,
+    warp_core::ui::appearance::Appearance,
 };
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]

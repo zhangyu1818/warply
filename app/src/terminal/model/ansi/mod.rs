@@ -21,10 +21,10 @@ use itertools::Itertools;
 pub use warp_terminal::model::ansi::control_sequence_parameters::*;
 use warp_terminal::model::{KeyboardModes, KeyboardModesApplyBehavior};
 
-use crate::features::FeatureFlag;
 use crate::terminal::model::completions::{ShellCompletion, ShellCompletionUpdate};
-use crate::terminal::model::escape_sequences::C0;
 use crate::terminal::model::index::VisibleRow;
+use warp_features::FeatureFlag;
+use warp_terminal::model::escape_sequences::C0;
 
 use crate::terminal::model::iterm_image::parse_iterm_image_metadata;
 

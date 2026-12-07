@@ -19,19 +19,18 @@ use crate::terminal::{
     event_listener::ChannelEventListener,
 };
 
-use super::{
-    ObfuscateSecrets, TerminalModel,
-    ansi::{CommandFinishedValue, Handler, PrecmdValue, PreexecValue, Processor},
-    block::{Block, BlockId, BlockSize},
-    blocks::BlockList,
-    bootstrap::BootstrapStage,
-    image_map::StoredImageMetadata,
-    iterm_image::{ITermImage, ITermImageDimensionUnit, ITermImageMetadata},
-    kitty::{
-        KittyAction, KittyImage, KittyImageMetadata, KittyPixelDataFormat, KittyPlacementData,
-        KittyTransmissionMedium, StoreAndDisplay, StoreOnly,
-    },
-    terminal_model::BlockIndex,
+use {
+    super::TerminalModel, super::ansi::CommandFinishedValue, super::ansi::Handler,
+    super::ansi::PrecmdValue, super::ansi::PreexecValue, super::ansi::Processor,
+    super::block::Block, super::block::BlockSize, super::blocks::BlockList,
+    super::bootstrap::BootstrapStage, super::image_map::StoredImageMetadata,
+    super::iterm_image::ITermImage, super::iterm_image::ITermImageDimensionUnit,
+    super::iterm_image::ITermImageMetadata, super::kitty::KittyAction, super::kitty::KittyImage,
+    super::kitty::KittyImageMetadata, super::kitty::KittyPixelDataFormat,
+    super::kitty::KittyPlacementData, super::kitty::KittyTransmissionMedium,
+    super::kitty::StoreAndDisplay, super::kitty::StoreOnly,
+    crate::terminal::model::secrets::ObfuscateSecrets, warp_terminal::model::BlockId,
+    warp_terminal::model::BlockIndex,
 };
 
 pub fn block_size() -> BlockSize {
@@ -127,7 +126,7 @@ fn block_padding() -> BlockPadding {
 ///
 /// ```no_run
 /// # use warp::terminal::event::{BlockType, Event};
-/// # use warp::terminal::event_listener::ChannelEventListener;
+/// # use crate::terminal::event_listener::ChannelEventListener;
 /// # use warp::terminal::model::block::SerializedBlock;
 /// # use warp::terminal::model::test_utils::TestBlockListBuilder;
 ///
@@ -295,9 +294,9 @@ impl Default for TestBlockBuilder {
 
 pub fn create_test_block_with_grids(
     block_index: BlockIndex,
-    prompt_and_command_grid: super::blockgrid::BlockGrid,
-    rprompt_grid: super::blockgrid::BlockGrid,
-    output_grid: super::blockgrid::BlockGrid,
+    prompt_and_command_grid: crate::terminal::model::blockgrid::BlockGrid,
+    rprompt_grid: crate::terminal::model::blockgrid::BlockGrid,
+    output_grid: crate::terminal::model::blockgrid::BlockGrid,
     honor_ps1: bool,
 ) -> super::block::Block {
     let mut block = TestBlockBuilder::new()

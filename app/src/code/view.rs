@@ -4,7 +4,6 @@ use crate::code::editor_management::CodeEditorStatus;
 use crate::code::global_buffer_model::GlobalBufferModel;
 use crate::code::local_code_editor::ShowFindReferencesCard;
 use crate::code::{ImmediateSaveError, SaveOutcome, SaveStatus};
-use crate::input::Vector2F;
 use crate::pane_group::focus_state::PaneFocusHandle;
 use crate::pane_group::pane::view::header::components::{
     CenteredHeaderEdgeWidth, render_pane_header_buttons, render_pane_header_title_text,
@@ -23,12 +22,14 @@ use crate::{code::EditorTabBarDropTargetData, pane_group::pane::ActionOrigin};
 use lsp::LspManagerModel;
 use pathfinder_color::ColorU;
 use pathfinder_geometry::rect::RectF;
+use pathfinder_geometry::vector::Vector2F;
 use pathfinder_geometry::vector::vec2f;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use warp_core::channel::{Channel, ChannelState};
 use warp_core::ui::appearance::Appearance;
 use warp_core::ui::icons::ICON_DIMENSIONS;
+use warp_core::ui::theme::color::internal_colors;
 use warp_editor::render::element::VerticalExpansionBehavior;
 use warp_util::path::LineAndColumnArg;
 use warpui::elements::Rect;
@@ -55,18 +56,16 @@ use warpui::{
 };
 
 use crate::{
-    menu::{MenuItem, MenuItemFields},
-    notebooks::file::{
-        MARKDOWN_DISPLAY_MODE_TOGGLE_CONTEXT, MarkdownDisplayMode,
-        TOGGLE_MARKDOWN_DISPLAY_MODE_BINDING_DESCRIPTION,
-        TOGGLE_MARKDOWN_DISPLAY_MODE_BINDING_NAME, TOGGLE_MARKDOWN_DISPLAY_MODE_KEY_BINDING,
-        renders_in_warp_notebook_viewer,
-    },
-    search::{ItemHighlightState, files::icon::icon_from_file_path},
-    tab::TAB_BAR_BORDER_HEIGHT,
-    ui_components::{blended_colors, buttons::icon_button},
-    view_components::{DismissibleToast, MarkdownToggleEvent, MarkdownToggleView},
-    workspace::{ActiveSession, ToastStack, WorkspaceAction},
+    menu::MenuItem, menu::MenuItemFields, notebooks::file::MARKDOWN_DISPLAY_MODE_TOGGLE_CONTEXT,
+    notebooks::file::MarkdownDisplayMode,
+    notebooks::file::TOGGLE_MARKDOWN_DISPLAY_MODE_BINDING_DESCRIPTION,
+    notebooks::file::TOGGLE_MARKDOWN_DISPLAY_MODE_BINDING_NAME,
+    notebooks::file::TOGGLE_MARKDOWN_DISPLAY_MODE_KEY_BINDING,
+    notebooks::file::renders_in_warp_notebook_viewer, search::files::icon::icon_from_file_path,
+    search::result_renderer::ItemHighlightState, tab::TAB_BAR_BORDER_HEIGHT,
+    ui_components::buttons::icon_button, view_components::DismissibleToast,
+    view_components::MarkdownToggleEvent, view_components::MarkdownToggleView,
+    workspace::ActiveSession, workspace::ToastStack, workspace::WorkspaceAction,
 };
 
 use crate::pane_group::{
@@ -74,12 +73,12 @@ use crate::pane_group::{
     pane::{PaneHeaderAction, view},
 };
 
-use super::{
-    buffer_location::LocalOrRemotePath as FileLocation,
-    diff_viewer::DiffViewer,
-    editor::view::{CodeEditorEvent, CodeEditorView},
-    editor_management::{CodeManager, CodeSource},
-    local_code_editor::{LocalCodeEditorEvent, LocalCodeEditorView},
+use {
+    super::diff_viewer::DiffViewer, super::editor::view::CodeEditorEvent,
+    super::editor::view::CodeEditorView, super::editor_management::CodeManager,
+    super::editor_management::CodeSource, super::local_code_editor::LocalCodeEditorEvent,
+    super::local_code_editor::LocalCodeEditorView,
+    warp_util::local_or_remote_path::LocalOrRemotePath as FileLocation,
 };
 
 type SaveCallback =
@@ -142,7 +141,6 @@ pub fn init(app: &mut AppContext) {
 
 const PADDING: f32 = 4.;
 
-pub use crate::util::openable_file_type::is_binary_file;
 /// Determines the `SavePosition` ID for a draggable tab based on its index.
 pub fn tab_position_id(index: usize) -> String {
     format!("file_tab_position_{index}")
@@ -1489,7 +1487,7 @@ impl CodeView {
     ) -> Box<dyn Element> {
         icon_button(
             appearance,
-            crate::ui_components::icons::Icon::X,
+            warp_core::ui::icons::Icon::X,
             false,
             close_handle,
         )
@@ -1571,9 +1569,9 @@ impl CodeView {
     ) -> Box<dyn Element> {
         let theme = appearance.theme();
         let text_color = if is_active {
-            blended_colors::text_main(theme, theme.surface_1())
+            internal_colors::text_main(theme, theme.surface_1())
         } else {
-            blended_colors::text_sub(theme, theme.surface_1())
+            internal_colors::text_sub(theme, theme.surface_1())
         };
 
         let mut row = Flex::row()

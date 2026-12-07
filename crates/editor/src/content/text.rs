@@ -5,7 +5,6 @@ use crate::render::model::{
 use arrayvec::ArrayString;
 use enum_iterator::Sequence;
 use lazy_static::lazy_static;
-pub use markdown_parser::markdown_parser::TABLE_BLOCK_MARKDOWN_LANG;
 use markdown_parser::{
     CodeBlockText, FormattedImage, FormattedTextLine, FormattedTextStyles, Hyperlink,
     markdown_parser::{
@@ -14,7 +13,7 @@ use markdown_parser::{
     parse_markdown,
     weight::CustomWeight,
 };
-pub use markdown_parser::{
+use markdown_parser::{
     FormattedTable, FormattedTableAlignment, FormattedTextFragment, FormattedTextInline,
 };
 use pathfinder_color::ColorU;
@@ -30,7 +29,7 @@ use std::{
 };
 use string_offset::{ByteOffset, CharOffset, impl_offset};
 use sum_tree::{Cursor, SeekBias, SumTree};
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::elements::ListIndentLevel;
 use warpui::text::BlockHeaderSize as HeaderSize;
 use warpui::text::point::Point;

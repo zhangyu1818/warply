@@ -4,8 +4,8 @@ use std::collections::HashSet;
 use std::fs;
 use std::path::PathBuf;
 
-use crate::code::buffer_location::LocalOrRemotePath;
 use repo_metadata::repositories::DetectedRepositories;
+use warp_util::local_or_remote_path::LocalOrRemotePath;
 use warpui::{App, EntityId};
 
 use crate::pane_group::WorkingDirectoriesModel;

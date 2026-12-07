@@ -24,9 +24,11 @@ use crate::terminal::model::blocks::{
 };
 use crate::terminal::model::grid::grid_handler::{AbsolutePoint, GridHandler};
 use crate::terminal::model::index::Point;
-use crate::terminal::model::terminal_model::{BlockIndex, BlockSortDirection};
 use crate::throttle::throttle;
 use crate::view_components::find::{FindDirection, FindEvent};
+use {
+    crate::terminal::model::terminal_model::BlockSortDirection, warp_terminal::model::BlockIndex,
+};
 
 use super::FindOptions;
 use super::rich_content::{FindableRichContentHandle, RichContentMatchId};

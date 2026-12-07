@@ -19,9 +19,8 @@ use warpui::{
     },
 };
 
-use crate::{appearance::Appearance, ui_components::icons::Icon};
 use pathfinder_geometry::vector::Vector2F;
-
+use warp_core::ui::{appearance::Appearance, icons::Icon};
 const CLOSE_BUTTON_DIAMETER: f32 = 20.;
 const INNER_MARGIN: f32 = 12.;
 const HORIZ_PADDING: f32 = 16.;

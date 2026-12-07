@@ -7,16 +7,7 @@ use super::{
     },
 };
 
-use crate::{
-    appearance::Appearance,
-    context_chips::spacing,
-    settings::{AppEditorSettings, InputModeSettings},
-    terminal::{
-        block_list_settings::BlockListSettings, block_list_viewport::InputMode,
-        settings::TerminalSettings, view::TerminalAction,
-    },
-};
-use warp_core::settings::Setting;
+use ::settings::Setting;
 use warpui::{
     AppContext, SingletonEntity,
     elements::{
@@ -24,6 +15,12 @@ use warpui::{
         SavePosition, Stack,
     },
     presenter::ChildView,
+};
+use {
+    crate::context_chips::spacing, crate::settings::AppEditorSettings,
+    crate::settings::InputModeSettings, crate::terminal::block_list_settings::BlockListSettings,
+    crate::terminal::block_list_viewport::InputMode, crate::terminal::settings::TerminalSettings,
+    crate::terminal::view::TerminalAction, warp_core::ui::appearance::Appearance,
 };
 
 impl Input {

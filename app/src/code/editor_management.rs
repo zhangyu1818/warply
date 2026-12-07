@@ -3,16 +3,14 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use super::buffer_location::LocalOrRemotePath;
 use serde::{Deserialize, Serialize};
+use warp_util::local_or_remote_path::LocalOrRemotePath;
 use warp_util::path::LineAndColumnArg;
 use warpui::{AppContext, Entity, EntityId, ModelContext, SingletonEntity, ViewHandle, WindowId};
 
-use crate::{
-    ai::agent::AIAgentActionId,
-    code_review::code_review_view::CodeReviewView,
-    pane_group::{PaneGroup, PaneId},
-    workspace::PaneViewLocator,
+use {
+    crate::code_review::code_review_view::CodeReviewView, crate::pane_group::PaneGroup,
+    crate::pane_group::PaneId, crate::workspace::PaneViewLocator, ai_types::AIAgentActionId,
 };
 
 use super::view::CodeView;

@@ -2,7 +2,7 @@
 
 use diesel::{ExpressionMethods, QueryDsl, RunQueryDsl};
 
-use super::{schema, sqlite::init_db};
+use {super::sqlite::init_db, persistence::schema};
 
 /// Updates the 'user' and 'host' columns for stored blocks to the given values.
 ///

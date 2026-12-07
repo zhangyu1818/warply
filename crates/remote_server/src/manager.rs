@@ -1,4 +1,3 @@
-use crate::HostId;
 use crate::client::ClientEvent;
 use crate::client::RemoteServerClient;
 use crate::identity::RemoteServerIdentityContext;
@@ -22,6 +21,7 @@ use std::sync::Arc;
 use std::time::Duration;
 use warp_core::SessionId;
 use warp_core::channel::ChannelState;
+use warp_util::host_id::HostId;
 use warp_util::remote_path::RemotePath;
 use warp_util::standardized_path::StandardizedPath;
 use warpui::r#async::FutureExt as _;

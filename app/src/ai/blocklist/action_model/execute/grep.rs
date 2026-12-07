@@ -9,23 +9,24 @@ use warp_util::standardized_path::StandardizedPath;
 use warpui::r#async::FutureExt as AsyncFutureExt;
 use warpui::{AppContext, Entity, EntityId, ModelContext, ModelHandle, SingletonEntity};
 
-use crate::ai::agent::{AIAgentAction, AIAgentActionType, GrepResult};
 use crate::ai::blocklist::BlocklistAIPermissions;
-use crate::ai::paths::{host_native_absolute_path, shell_native_absolute_path};
-use crate::{
-    ai::agent::{AIAgentActionResultType, GrepFileMatch, GrepLineMatch},
-    terminal::{
-        ShellLaunchData,
-        model::session::active_session::ActiveSession,
-        model::session::{Session, shell_quote_arg},
-        shell::ShellType,
-    },
+use ai::paths::{host_native_absolute_path, shell_native_absolute_path};
+use {
+    crate::ai::agent::AIAgentAction, ai::agent::action::AIAgentActionType,
+    ai::agent::action_result::GrepResult,
+};
+use {
+    crate::terminal::model::session::Session,
+    crate::terminal::model::session::active_session::ActiveSession,
+    crate::terminal::model::session::shell_quote_arg,
+    ai::agent::action_result::AIAgentActionResultType, ai::agent::action_result::GrepFileMatch,
+    ai::agent::action_result::GrepLineMatch, warp_terminal::shell::ShellLaunchData,
+    warp_terminal::shell::ShellType,
 };
 
 use super::{
     ActionExecution, AnyActionExecution, ExecuteActionInput, is_file_path, is_git_repository,
 };
-
 const GREP_TIMEOUT: Duration = Duration::from_secs(10);
 const NON_ZERO_EXIT_CODE_ERROR: &str = "Grep command exited with non-zero exit code";
 

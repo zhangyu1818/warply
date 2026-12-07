@@ -5,9 +5,7 @@ use std::sync::Arc;
 use warp_util::path::LineAndColumnArg;
 
 use crate::ai::agent::AIAgentExchangeId;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::PendingAttachment;
-use crate::ai::document::ai_document_model::{AIDocumentId, AIDocumentVersion};
 use crate::drive::CloudObjectTypeAndId;
 use crate::object_ids::SyncId;
 use crate::palette::PaletteMode;
@@ -18,12 +16,14 @@ use crate::tab::{NewSessionMenuItem, SelectedTabColor};
 use crate::tab_configs::TabConfig;
 use crate::terminal::available_shells::AvailableShell;
 use crate::terminal::view::inline_banner::ZeroStatePromptSuggestionType;
-use crate::themes::theme::AnsiColorIdentifier;
 use crate::themes::theme_chooser::ThemeChooserMode;
 use crate::ui_events::PaletteSource;
 use crate::workflows::{WorkflowSelectionSource, WorkflowSource, WorkflowType};
 use crate::workspace::PaneViewLocator;
 use crate::workspace::tab_group::TabGroupId;
+use ai::document::{AIDocumentId, AIDocumentVersion};
+use ai_types::AIConversationId;
+use warp_core::ui::theme::AnsiColorIdentifier;
 
 use ui_components::lightbox;
 use warpui::accessibility::AccessibilityVerbosity;
@@ -54,7 +54,7 @@ pub enum InitContent {
 /// query itself.
 #[derive(Clone, Default, Debug)]
 pub struct CommandSearchOptions {
-    pub filter: Option<search::QueryFilter>,
+    pub filter: Option<search::data_source::QueryFilter>,
     pub init_content: InitContent,
 }
 

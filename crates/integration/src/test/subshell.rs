@@ -4,7 +4,6 @@ use settings::Setting as _;
 use warp::integration_testing::terminal::util::current_shell_starter_and_version;
 use warp::integration_testing::view_getters::single_input_view_for_tab;
 use warp::root_view::SubshellCommandArg;
-use warp::terminal::shell::ShellType;
 use warp::{
     integration_testing::{
         step::new_step_with_default_assertions,
@@ -18,6 +17,7 @@ use warp::{
     },
     terminal::warpify::settings::AddedSubshellCommands,
 };
+use warp_terminal::shell::ShellType;
 use warpui::integration::{AssertionOutcome, TestStep};
 use warpui::windowing::WindowManager;
 use warpui::windowing::state::ApplicationStage;

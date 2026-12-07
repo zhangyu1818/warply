@@ -1,4 +1,3 @@
-use crate::appearance::{Appearance, AppearanceManager};
 use crate::editor::{EditorView, Event as EditorEvent};
 #[cfg(feature = "local_fs")]
 use crate::themes::theme::CustomTheme;
@@ -27,6 +26,7 @@ use warpui::{
     AppContext, Element, Entity, SingletonEntity, TypedActionView, View, ViewContext,
     platform::Cursor,
 };
+use {crate::appearance::AppearanceManager, warp_core::ui::appearance::Appearance};
 
 const BUTTON_PADDING: f32 = 12.;
 const BUTTON_FONT_SIZE: f32 = 14.;

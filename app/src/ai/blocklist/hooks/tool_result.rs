@@ -24,17 +24,18 @@ use warpui::{AppContext, ModelHandle, SingletonEntity};
 
 use super::envelope::{EnvelopeSite, envelope_for_tool_failure, envelope_for_tool_result};
 use super::{HookRuntime, executes_tool_calls_locally};
-use crate::ai::agent::conversation::AIConversationId;
-use crate::ai::agent::{
-    AIAgentAction, AIAgentActionResultType, AIAgentActionType, CancellationReason,
-};
 use crate::terminal::model::session::active_session::ActiveSession;
+use ai_types::AIConversationId;
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::agent::CancellationReason,
+    ai::agent::action::AIAgentActionType, ai::agent::action_result::AIAgentActionResultType,
+};
 
 /// What the funnel recorded about one terminal result, kept so tests can count calls per path.
 #[cfg(test)]
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct ObservedTerminalResult {
-    pub action_id: crate::ai::agent::AIAgentActionId,
+    pub action_id: ai_types::AIAgentActionId,
     pub boundary: ai::hooks::HookBoundary,
 }
 

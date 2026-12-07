@@ -10,7 +10,7 @@ use warpui::elements::{
 
 use crate::ai::agent::conversation::ConversationStatus;
 use crate::terminal::CLIAgent;
-use crate::themes::theme::Fill as ThemeFill;
+use warp_core::ui::theme::Fill as ThemeFill;
 
 // Sub-component size ratios, expressed as fractions of `total_size`. The brand circle is
 // ~76% wide and the status badge is ~57% wide, with the badge's bottom-right anchored at

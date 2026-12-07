@@ -4,7 +4,7 @@ use warpui::elements::{CornerRadius, MouseStateHandle, Radius};
 use warpui::ui_components::checkbox::Checkbox;
 use warpui::ui_components::components::UiComponentStyles;
 
-use crate::appearance::Appearance;
+use warp_core::ui::appearance::Appearance;
 
 pub fn phenomenon_background_color() -> ColorU {
     PhenomenonStyle::background()

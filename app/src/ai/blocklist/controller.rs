@@ -6,6 +6,8 @@ pub mod input_context;
 pub mod response_stream;
 mod slash_command;
 use ai::hooks::PromptProvenance;
+#[cfg(test)]
+use warp_terminal::model::BlockId;
 
 use input_context::{input_context_for_request, parse_context_attachments};
 pub use slash_command::*;
@@ -21,18 +23,6 @@ use super::{
     queued_query::{AutofireAction, QueuedQueryId, QueuedQueryModel},
 };
 use crate::ai::acp::model::{AcpAgentModel, AcpRunTarget};
-use crate::ai::agent::conversation::{AIConversation, AIConversationId, ConversationStatus};
-use crate::ai::agent::task::TaskId;
-use crate::ai::agent::{
-    AIAgentActionResult, AIAgentActionResultType, AIAgentAttachment, AIAgentContext,
-    AIAgentExchangeId, AIAgentInput, AIAgentOutputStatus, CancellationOutcome, CancellationReason,
-    RenderableAIError, RunningCommand, StaticQueryType, UserQueryMode, extract_user_query_mode,
-};
-use crate::ai::agent::{AnyFileContent, DocumentContentAttachmentSource, FileContext};
-use crate::ai::document::ai_document_model::{
-    AIDocumentId, AIDocumentModel, AIDocumentUserEditStatus,
-};
-use crate::ai::llms::LLMId;
 use crate::global_resource_handles::GlobalResourceHandlesProvider;
 use crate::persistence::ModelEvent;
 use crate::settings::AISettings;
@@ -45,6 +35,8 @@ use agent_client_protocol::schema::{
     BlobResourceContents, ContentBlock, EmbeddedResource, EmbeddedResourceResource, ImageContent,
     ResourceLink, TextContent, TextResourceContents,
 };
+use ai::llm_id::LLMId;
+use ai_types::TaskId;
 use anyhow::anyhow;
 use base64::{Engine as _, engine::general_purpose};
 use chrono::{DateTime, Local};
@@ -55,6 +47,27 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use url::Url;
 use warp_core::assertions::safe_assert;
+use {
+    crate::ai::agent::AIAgentActionResult, crate::ai::agent::AIAgentAttachment,
+    crate::ai::agent::AIAgentContext, crate::ai::agent::AIAgentExchangeId,
+    crate::ai::agent::AIAgentInput, crate::ai::agent::AIAgentOutputStatus,
+    crate::ai::agent::CancellationOutcome, crate::ai::agent::CancellationReason,
+    crate::ai::agent::RenderableAIError, crate::ai::agent::RunningCommand,
+    crate::ai::agent::StaticQueryType, crate::ai::agent::UserQueryMode,
+    crate::ai::agent::extract_user_query_mode, ai::agent::action_result::AIAgentActionResultType,
+};
+use {
+    crate::ai::agent::DocumentContentAttachmentSource, ai::agent::action_result::AnyFileContent,
+    ai::agent::action_result::FileContext,
+};
+use {
+    crate::ai::agent::conversation::AIConversation,
+    crate::ai::agent::conversation::ConversationStatus, ai_types::AIConversationId,
+};
+use {
+    crate::ai::document::ai_document_model::AIDocumentModel,
+    crate::ai::document::ai_document_model::AIDocumentUserEditStatus, ai::document::AIDocumentId,
+};
 
 use warpui::{AppContext, Entity, EntityId, ModelContext, ModelHandle, SingletonEntity};
 
@@ -2175,12 +2188,11 @@ fn get_running_command(terminal_model: &TerminalModel) -> Option<RunningCommand>
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::ai::agent::AnyFileContent;
     use crate::ai::block_context::BlockContext;
-    use crate::terminal::model::block::BlockId;
-    use crate::terminal::model::terminal_model::BlockIndex;
     use agent_client_protocol::schema::EmbeddedResourceResource;
+    use ai::agent::action_result::AnyFileContent;
     use warp_core::command::ExitCode;
+    use warp_terminal::model::BlockIndex;
 
     #[test]
     fn acp_prompt_preserves_user_context_inputs() {

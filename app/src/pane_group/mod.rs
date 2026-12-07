@@ -1,13 +1,10 @@
-use crate::ai::agent::conversation::{AIConversation, AIConversationId};
 use crate::ai::ai_document_view::AIDocumentView;
 use crate::ai::blocklist::agent_view::AgentViewEntryOrigin;
 use crate::ai::blocklist::history_model::RestoredConversationData;
 use crate::ai::blocklist::inline_action::code_diff_view::CodeDiffView;
 use crate::ai::blocklist::{BlocklistAIHistoryModel, InputConfig};
-use crate::ai::document::ai_document_model::{AIDocumentId, AIDocumentModel, AIDocumentVersion};
 use crate::ai::execution_profiles::profiles::ClientProfileId;
 use crate::ai::restored_conversations::RestoredAgentConversations;
-use crate::code::buffer_location::LocalOrRemotePath;
 #[cfg(feature = "local_fs")]
 use crate::code::editor_management::CodeSource;
 use crate::code::view::CodeViewAction;
@@ -32,6 +29,12 @@ use crate::util::openable_file_type::FileTarget;
 use crate::view_components::ToastFlavor;
 use crate::workflows::workflow::Workflow;
 use warp_terminal::shell::{ShellName, ShellType};
+use warp_util::local_or_remote_path::LocalOrRemotePath;
+use {crate::ai::agent::conversation::AIConversation, ai_types::AIConversationId};
+use {
+    crate::ai::document::ai_document_model::AIDocumentModel, ai::document::AIDocumentId,
+    ai::document::AIDocumentVersion,
+};
 
 use std::any::Any;
 use std::collections::HashMap;
@@ -78,12 +81,9 @@ use crate::app_state::{
     LeafSnapshot, PaneNodeSnapshot, PaneUuid, SettingsPaneSnapshot, TerminalPaneSnapshot,
     WorkflowPaneSnapshot,
 };
-use crate::appearance::Appearance;
 use crate::banner::{Banner, BannerEvent, BannerState, BannerTextContent, DismissalType};
-use crate::channel::{Channel, ChannelState};
 use crate::cmd_or_ctrl_shift;
 use crate::code::view::CodeView;
-use crate::features::FeatureFlag;
 use crate::launch_configs::launch_config::{self, PaneMode, PaneTemplateType};
 use crate::notebooks::file::FileNotebookView;
 use crate::object_ids::{ObjectUid, SyncId};
@@ -103,8 +103,14 @@ use crate::terminal::view::{
     BlockNotification, ConversationRestorationInNewPaneType, ExecuteCommandEvent,
     LeftPanelTargetView, SyncEvent, TerminalViewState,
 };
-use crate::terminal::{MockTerminalManager, ShellLaunchData, ShellLaunchState};
 use crate::ui_events::PaletteSource;
+use warp_core::channel::{Channel, ChannelState};
+use warp_core::ui::appearance::Appearance;
+use warp_features::FeatureFlag;
+use {
+    crate::terminal::MockTerminalManager, crate::terminal::ShellLaunchState,
+    warp_terminal::shell::ShellLaunchData,
+};
 
 use crate::code::active_file::ActiveFileModel;
 use crate::util::bindings::{CustomAction, is_binding_pty_compliant};
@@ -118,7 +124,6 @@ use crate::{
     http_api::HttpApi,
     terminal::{TerminalManager, TerminalModel, TerminalView},
 };
-
 pub mod focus_state;
 pub mod pane;
 pub mod tree;
@@ -3230,8 +3235,6 @@ impl PaneGroup {
         scroll_fraction: Option<f32>,
         ctx: &mut ViewContext<Self>,
     ) {
-        use crate::pane_group::FilePane;
-
         // Construct the pane empty, seed the restored scroll, THEN open the path — so the content
         // load that triggers `set_content` -> scroll apply can never run before the pending
         // fraction is set, even if a load were to deliver synchronously.
@@ -4050,8 +4053,7 @@ impl PaneGroup {
                     ctx,
                 );
             } else {
-                use crate::terminal::{ShellLaunchState, shell::{ShellName, ShellType}};
-
+                use {crate::terminal::ShellLaunchState, warp_terminal::shell::ShellName, warp_terminal::shell::ShellType};
                 let terminal_manager: ModelHandle<Box<dyn TerminalManager>> = crate::terminal::MockTerminalManager::create_model(
                     ShellLaunchState::ShellSpawned {
                         available_shell: chosen_shell,

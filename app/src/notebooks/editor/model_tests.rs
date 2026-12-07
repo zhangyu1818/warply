@@ -3,7 +3,6 @@ use std::ops::Range;
 
 use super::super::rich_text_styles;
 use super::NotebooksEditorModel;
-use crate::appearance::Appearance;
 use crate::cloud_object::model::persistence::CloudModel;
 use crate::cloud_object::{
     CloudObjectMetadata, CloudObjectPermissions, CloudObjectStatuses, CloudObjectSyncStatus, Owner,
@@ -34,7 +33,7 @@ use markdown_parser::{
 use pathfinder_geometry::vector::Vector2F;
 use string_offset::CharOffset;
 use vec1::vec1;
-use warp_core::features::FeatureFlag;
+use warp_core::ui::appearance::Appearance;
 use warp_editor::content::buffer::{AutoScrollBehavior, BufferSelectAction, SelectionOffsets};
 use warp_editor::content::text::{BlockType, BufferBlockStyle, CodeBlockType, TextStyles};
 use warp_editor::model::{CoreEditorModel, RichTextEditorModel};
@@ -42,6 +41,7 @@ use warp_editor::render::model::BlockItem;
 use warp_editor::render::model::RenderEvent;
 use warp_editor::render::model::viewport::SizeInfo;
 use warp_editor::selection::{TextDirection, TextUnit};
+use warp_features::FeatureFlag;
 use warpui::r#async::{FutureId, block_on};
 use warpui::elements::ListIndentLevel;
 use warpui::platform::WindowStyle;

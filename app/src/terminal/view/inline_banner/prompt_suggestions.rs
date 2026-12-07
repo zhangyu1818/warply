@@ -1,11 +1,11 @@
 use serde::Serialize;
 use std::rc::Rc;
 
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::BlocklistAIInputModel;
 use crate::ai::predict::prompt_suggestions::ACCEPT_PROMPT_SUGGESTION_KEYBINDING;
 use crate::terminal::view::passive_suggestions::PromptSuggestionResolution;
 use crate::util::bindings::keybinding_name_to_keystroke;
+use ai_types::AIConversationId;
 use warpui::elements::{
     ConstrainedBox, Container, CornerRadius, CrossAxisAlignment, Empty, Fill, Flex,
     HighlightedHyperlink, Hoverable, Icon, MainAxisAlignment, MainAxisSize, ParentElement, Radius,
@@ -19,11 +19,11 @@ use warpui::{Element, elements::MouseStateHandle};
 use warpui::{SingletonEntity, View};
 
 use crate::terminal::view::PromptSuggestion;
-use crate::ui_components::blended_colors;
-use crate::{appearance::Appearance, terminal::view::TerminalAction};
+use warp_core::ui::theme::color::internal_colors;
 use warp_core::ui::theme::color::internal_colors::{neutral_2, neutral_3};
+use {crate::terminal::view::TerminalAction, warp_core::ui::appearance::Appearance};
 
-use crate::ui_components::icons::Icon as WarpUIIcon;
+use warp_core::ui::icons::Icon as WarpUIIcon;
 
 use crate::ai::agent::{PassiveSuggestionTrigger, StaticQueryType};
 
@@ -122,10 +122,10 @@ fn render_button(
         };
         let background_fill = Fill::Solid(background_color);
 
-        let text_color = blended_colors::text_main(theme, theme.surface_1());
+        let text_color = internal_colors::text_main(theme, theme.surface_1());
 
         let icon_size = appearance.monospace_font_size();
-        let icon_color = blended_colors::text_main(theme, theme.surface_1());
+        let icon_color = internal_colors::text_main(theme, theme.surface_1());
 
         let text = {
             let base = Text::new_inline(

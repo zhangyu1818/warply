@@ -1,7 +1,3 @@
-// Re-export everything from the `remote_server` crate so existing
-// `crate::remote_server::*` imports in `app` continue to work.
-pub use remote_server::*;
-
 pub mod diff_state_proto;
 pub(crate) mod diff_state_tracker;
 pub mod identity_context;

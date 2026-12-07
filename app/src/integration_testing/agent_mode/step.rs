@@ -1,7 +1,9 @@
 use std::time::Duration;
+use warpui::integration::AssertionOutcome;
 
 use warpui::{SingletonEntity, async_assert, integration::TestStep};
 
+use crate::ai::blocklist::BlocklistAIHistoryModel;
 use crate::ai::execution_profiles::ActionPermission;
 use crate::ai::execution_profiles::profiles::AIExecutionProfilesModel;
 use crate::integration_testing::agent_mode::ConversationTarget;
@@ -137,8 +139,6 @@ pub fn submit_ai_query(query: &str, timeout: Duration) -> TestStep {
 fn print_conversation_id_assertion()
 -> impl FnMut(&mut warpui::App, warpui::WindowId) -> warpui::integration::AssertionOutcome {
     |app, window_id| {
-        use crate::BlocklistAIHistoryModel;
-        use warpui::integration::AssertionOutcome;
         let terminal_view = terminal_view(app, window_id, 0, 0);
         BlocklistAIHistoryModel::handle(app).read(app, |history_model, _| {
             if let Some(conversation) = history_model.active_conversation(terminal_view.id()) {

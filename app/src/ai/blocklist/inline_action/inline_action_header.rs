@@ -16,11 +16,9 @@ use warpui::{
 
 use crate::{
     ai::blocklist::inline_action::inline_action_icons::icon_size,
-    ui_components::blended_colors,
-    view_components::compactible_action_button::{
-        RenderCompactibleActionButton, render_compact_and_regular_button_rows,
-        render_expansion_icon,
-    },
+    view_components::compactible_action_button::RenderCompactibleActionButton,
+    view_components::compactible_action_button::render_compact_and_regular_button_rows,
+    view_components::compactible_action_button::render_expansion_icon,
 };
 
 /// Same padding constants as the original for consistency
@@ -213,7 +211,7 @@ impl HeaderConfig {
 
         let text_color = self
             .font_color_override
-            .unwrap_or_else(|| blended_colors::text_main(appearance.theme(), header_background));
+            .unwrap_or_else(|| internal_colors::text_main(appearance.theme(), header_background));
 
         let mut title_element = Text::new_inline(
             self.title.clone(),

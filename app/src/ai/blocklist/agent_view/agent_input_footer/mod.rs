@@ -2,40 +2,36 @@ pub(super) mod chips;
 pub mod editor;
 pub mod toolbar_item;
 
-use crate::{
-    ai::{
-        acp::{AcpSessionState, model::AcpAgentModel},
-        blocklist::history_model::{BlocklistAIHistoryEvent, BlocklistAIHistoryModel},
-    },
-    appearance::Appearance,
-    completer::SessionContext,
-    context_chips::{
-        self, ContextChipKind,
-        display_chip::{
-            DisplayChip, DisplayChipConfig, PromptChipShellCommand, UdiChipConfig, render_udi_chip,
-        },
-        prompt_type::PromptType,
-    },
-    settings::{CodeSettings, CodeSettingsChangedEvent},
-    terminal::{
-        CLIAgent, TerminalModel,
-        cli_agent_sessions::{
-            CLIAgentInputState, CLIAgentSessionsModel, CLIAgentSessionsModelEvent,
-        },
-        session_settings::{SessionSettings, SessionSettingsChangedEvent, ToolbarChipSelection},
-        view::init::{ATTACH_FILE_KEYBINDING, OPEN_CLI_AGENT_RICH_INPUT_KEYBINDING},
-    },
-    ui_components::icons::Icon,
-    view_components::{
-        DismissibleToast,
-        action_button::{
-            ActionButton, ActionButtonTheme, ButtonSize, KeystrokeSource, TooltipAlignment,
-        },
-    },
-    workspace::{ToastStack, view::TOGGLE_PROJECT_EXPLORER_BINDING_NAME},
-};
 use std::sync::Arc;
 use toolbar_item::AgentToolbarItemKind;
+use {
+    crate::ai::acp::AcpSessionState, crate::ai::acp::model::AcpAgentModel,
+    crate::ai::blocklist::history_model::BlocklistAIHistoryEvent,
+    crate::ai::blocklist::history_model::BlocklistAIHistoryModel, crate::completer::SessionContext,
+    crate::context_chips, crate::context_chips::ContextChipKind,
+    crate::context_chips::display_chip::DisplayChip,
+    crate::context_chips::display_chip::DisplayChipConfig,
+    crate::context_chips::display_chip::PromptChipShellCommand,
+    crate::context_chips::display_chip::UdiChipConfig,
+    crate::context_chips::display_chip::render_udi_chip,
+    crate::context_chips::prompt_type::PromptType, crate::settings::CodeSettings,
+    crate::settings::CodeSettingsChangedEvent, crate::terminal::CLIAgent,
+    crate::terminal::TerminalModel, crate::terminal::cli_agent_sessions::CLIAgentInputState,
+    crate::terminal::cli_agent_sessions::CLIAgentSessionsModel,
+    crate::terminal::cli_agent_sessions::CLIAgentSessionsModelEvent,
+    crate::terminal::session_settings::SessionSettings,
+    crate::terminal::session_settings::SessionSettingsChangedEvent,
+    crate::terminal::session_settings::ToolbarChipSelection,
+    crate::terminal::view::init::ATTACH_FILE_KEYBINDING,
+    crate::terminal::view::init::OPEN_CLI_AGENT_RICH_INPUT_KEYBINDING,
+    crate::view_components::DismissibleToast, crate::view_components::action_button::ActionButton,
+    crate::view_components::action_button::ActionButtonTheme,
+    crate::view_components::action_button::ButtonSize,
+    crate::view_components::action_button::KeystrokeSource,
+    crate::view_components::action_button::TooltipAlignment, crate::workspace::ToastStack,
+    crate::workspace::view::TOGGLE_PROJECT_EXPLORER_BINDING_NAME,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons::Icon,
+};
 
 use ai::document::{AIDocumentId, AIDocumentVersion};
 use parking_lot::FairMutex;

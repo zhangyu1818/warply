@@ -18,14 +18,14 @@ use warp::integration_testing::{
 };
 use warp::search::command_palette::launch_config;
 use warp::workspace::NEW_TAB_BUTTON_POSITION_ID;
-use warp::{features::FeatureFlag, integration_testing::settings::set_window_custom_size};
 use warp::{
-    integration_testing::type_getters::get_launch_config_ui_location, search::SyncDataSource,
+    integration_testing::type_getters::get_launch_config_ui_location, search::mixer::SyncDataSource,
 };
 use warp::{
     integration_testing::{self},
     search::data_source::Query,
 };
+use {warp::integration_testing::settings::set_window_custom_size, warp_features::FeatureFlag};
 
 /// Adds a launch config to the mocked out warp config directory and verifies that
 /// the launch config appears in the launch config palette.
@@ -536,7 +536,7 @@ pub fn test_launch_config_restores_tab_groups() -> Builder {
     use warp::launch_configs::launch_config::{
         LaunchConfig, PaneMode, PaneTemplateType, TabGroupTemplate, TabTemplate, WindowTemplate,
     };
-    use warp::themes::theme::AnsiColorIdentifier;
+    use warp_core::ui::theme::AnsiColorIdentifier;
 
     fn tab(title: &str, group: Option<usize>) -> TabTemplate {
         TabTemplate {
@@ -642,7 +642,7 @@ pub fn test_launch_config_restores_tab_groups_into_active_window() -> Builder {
     use warp::launch_configs::launch_config::{
         LaunchConfig, PaneMode, PaneTemplateType, TabGroupTemplate, TabTemplate, WindowTemplate,
     };
-    use warp::themes::theme::AnsiColorIdentifier;
+    use warp_core::ui::theme::AnsiColorIdentifier;
 
     fn tab(title: &str, group: Option<usize>) -> TabTemplate {
         TabTemplate {
@@ -764,7 +764,7 @@ pub fn test_launch_config_restores_pinned_tab_group_into_pinned_prefix() -> Buil
     use warp::launch_configs::launch_config::{
         LaunchConfig, PaneMode, PaneTemplateType, TabGroupTemplate, TabTemplate, WindowTemplate,
     };
-    use warp::themes::theme::AnsiColorIdentifier;
+    use warp_core::ui::theme::AnsiColorIdentifier;
     fn tab(title: &str, group: Option<usize>) -> TabTemplate {
         TabTemplate {
             group,
@@ -891,7 +891,7 @@ pub fn test_launch_config_restore_keeps_existing_group_contiguous() -> Builder {
     use warp::launch_configs::launch_config::{
         LaunchConfig, PaneMode, PaneTemplateType, TabGroupTemplate, TabTemplate, WindowTemplate,
     };
-    use warp::themes::theme::AnsiColorIdentifier;
+    use warp_core::ui::theme::AnsiColorIdentifier;
 
     fn tab(title: &str, group: Option<usize>) -> TabTemplate {
         TabTemplate {

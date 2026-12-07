@@ -5,23 +5,19 @@ use serde::{Serialize, Serializer};
 use warpui::{ViewContext, platform::Cursor};
 
 use crate::terminal::{
-    TerminalModel,
-    model::{
-        RespectObfuscatedSecrets,
-        grid::grid_handler::Link,
-        index::Point,
-        terminal_model::{WithinBlock, WithinModel},
-    },
+    TerminalModel, model::grid::grid_handler::Link, model::index::Point,
+    model::secrets::RespectObfuscatedSecrets, model::terminal_model::WithinBlock,
+    model::terminal_model::WithinModel,
 };
 
 cfg_if::cfg_if! {
     if #[cfg(feature = "local_fs")] {
         use crate::{
-            terminal::model::grid::grid_handler,
-            terminal::ShellLaunchData,
             util::file::{FileLink, absolute_path_if_valid, ShellPathType},
             util::openable_file_type::FileTarget,
         };
+        use crate::terminal::model::grid::grid_handler;
+        use warp_terminal::shell::ShellLaunchData;
         use std::path::PathBuf;
         use unicode_general_category::{get_general_category, GeneralCategory};
         use unicode_width::UnicodeWidthChar;

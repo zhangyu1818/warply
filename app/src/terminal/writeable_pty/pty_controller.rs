@@ -1,3 +1,4 @@
+use crate::terminal::bootstrap::script_for_shell;
 use std::{borrow::Cow, collections::VecDeque, sync::Arc};
 
 use async_channel::{Receiver, Sender};
@@ -9,7 +10,6 @@ use warpui::r#async::block_on;
 use warpui::{Entity, ModelContext, ModelHandle, SingletonEntity};
 
 use crate::SessionSettings;
-use crate::ai::agent::AIAgentPtyWriteMode;
 use crate::terminal::input::CommandExecutionSource;
 use crate::terminal::model::completions::ShellCompletion;
 use crate::terminal::model::session::{
@@ -19,12 +19,14 @@ use crate::terminal::model::tmux::commands::TmuxCommand;
 use crate::terminal::model_events::AnsiHandlerEvent;
 use crate::terminal::view::LINEFEED_REGEX;
 use crate::terminal::writeable_pty::bootstrap_file::{TempBootstrapFile, permanent_bootstrap_file};
-use crate::terminal::{
-    SizeUpdate, TerminalModel, bootstrap,
-    line_editor_status::{LineEditorStatus, LineEditorStatusEvent},
-    model::{ansi::Handler, escape_sequences, session::SessionInfo},
-    model_events::{ModelEvent, ModelEventDispatcher},
-    shell::ShellType,
+use ai::agent::action::AIAgentPtyWriteMode;
+use {
+    crate::terminal::SizeUpdate, crate::terminal::TerminalModel, crate::terminal::bootstrap,
+    crate::terminal::line_editor_status::LineEditorStatus,
+    crate::terminal::line_editor_status::LineEditorStatusEvent,
+    crate::terminal::model::ansi::Handler, crate::terminal::model::session::SessionInfo,
+    crate::terminal::model_events::ModelEvent, crate::terminal::model_events::ModelEventDispatcher,
+    warp_terminal::model::escape_sequences, warp_terminal::shell::ShellType,
 };
 
 use super::Message;
@@ -362,7 +364,7 @@ impl<T: EventLoopSender> PtyController<T> {
             return;
         }
 
-        let bootstrap = bootstrap::script_for_shell(shell_type, &crate::ASSETS);
+        let bootstrap = script_for_shell(shell_type, &crate::ASSETS);
         self.write_bootstrap_script_to_shell(pending_session_info, ctx, shell_type, bootstrap);
     }
 

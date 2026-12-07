@@ -17,6 +17,7 @@ pub mod spacing;
 
 use std::collections::HashMap;
 use std::time::Duration;
+use warp_core::ui::theme::color::internal_colors;
 
 use context_chip::PromptGenerator;
 use serde::{Deserialize, Serialize};
@@ -30,8 +31,8 @@ use warpui::{
     fonts::{Properties, Weight},
 };
 
-use crate::ui_components::{blended_colors, icons::Icon};
-use crate::{appearance::Appearance, themes::theme::PromptColors};
+use warp_core::ui::icons::Icon;
+use {crate::themes::theme::PromptColors, warp_core::ui::appearance::Appearance};
 
 #[allow(unused_imports)]
 pub use self::context_chip::{
@@ -611,7 +612,7 @@ pub fn chips_to_string(chips: impl Iterator<Item = ChipResult>) -> String {
 
 pub(crate) fn agent_view_chip_color(appearance: &Appearance) -> ColorU {
     let theme = appearance.theme();
-    readable_chip_label_color(theme, Fill::Solid(blended_colors::neutral_1(theme)))
+    readable_chip_label_color(theme, Fill::Solid(internal_colors::neutral_1(theme)))
 }
 
 /// The label/icon color for a chip drawn on `background`.

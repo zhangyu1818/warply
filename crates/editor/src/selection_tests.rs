@@ -3,7 +3,7 @@ use std::sync::Arc;
 use serde_yaml::Value;
 use sum_tree::SumTree;
 use vec1::vec1;
-use warp_core::features::FeatureFlag;
+use warp_features::FeatureFlag;
 use warpui::{App, ModelAsRef, units::IntoPixels};
 
 use crate::{

@@ -3,10 +3,6 @@ use std::sync::Arc;
 
 use crate::ai::blocklist::agent_view::AgentViewController;
 use crate::ai::blocklist::prompt::plan_and_todo_list::PlanAndTodoListView;
-use crate::ai::{
-    blocklist::{BlocklistAIContextModel, BlocklistAIInputModel},
-    document::ai_document_model::{AIDocumentId, AIDocumentVersion},
-};
 use crate::code::editor::{add_color, remove_color};
 use crate::code_review::code_review_view::CODE_REVIEW_TOOLTIP_TEXT;
 use crate::code_review::diff_state::DiffStats;
@@ -20,14 +16,13 @@ use crate::settings_view::keybindings::{KeybindingChangedEvent, KeybindingChange
 use crate::terminal::cli_agent_sessions::CLIAgentSessionsModel;
 use crate::terminal::input::{MenuPositioning, MenuPositioningProvider};
 use crate::terminal::model_events::ModelEventDispatcher;
-use crate::ui_components::blended_colors;
-use crate::ui_components::icons::Icon;
 use crate::util::bindings::keybinding_name_to_display_string;
 use crate::util::truncation::truncate_from_beginning;
 use crate::view_components::action_button::{ActionButtonTheme, NakedTheme};
 use pathfinder_color::ColorU;
 use pathfinder_geometry::vector::{Vector2F, vec2f};
 use std::path::PathBuf;
+use warp_core::ui::icons::Icon;
 use warp_core::ui::theme::Fill;
 use warp_core::ui::theme::color::internal_colors;
 use warpui::elements::Empty;
@@ -45,9 +40,13 @@ use warpui::{
     },
     fonts::{Cache, FamilyId, Properties, Weight},
 };
+use {
+    crate::ai::blocklist::BlocklistAIContextModel, crate::ai::blocklist::BlocklistAIInputModel,
+    ai::document::AIDocumentId, ai::document::AIDocumentVersion,
+};
 
-use crate::appearance::Appearance;
 use crate::completer::SessionContext;
+use warp_core::ui::appearance::Appearance;
 
 use super::{
     ChipResult, ContextChipKind, agent_view_chip_color,
@@ -967,7 +966,7 @@ impl DisplayChip {
             height: Some(prompt_height),
             width: Some(prompt_height),
             font_size: Some(appearance.monospace_font_size() - 4.),
-            font_color: Some(blended_colors::text_main(theme, theme.surface_2())),
+            font_color: Some(internal_colors::text_main(theme, theme.surface_2())),
             background: Some(theme.surface_2().into()),
             foreground: Some(theme.foreground().into()),
             padding: Some(Coords::default()),
@@ -999,7 +998,7 @@ impl DisplayChip {
                 appearance.monospace_font_family(),
                 appearance.monospace_font_size(),
             )
-            .with_color(blended_colors::text_disabled(theme, theme.background()))
+            .with_color(internal_colors::text_disabled(theme, theme.background()))
             .finish(),
         );
         row.finish()

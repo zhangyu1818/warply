@@ -1,18 +1,3 @@
-use crate::{
-    ai::agent::conversation::AIConversationId,
-    terminal::{
-        History,
-        model::{
-            block::{AgentInteractionMetadata, SerializedAIMetadata, SerializedBlock},
-            bootstrap::BootstrapStage,
-            session::command_executor::testing::TestCommandExecutor,
-            session::{BootstrapSessionType, Session, SessionInfo},
-            test_utils::TestBlockBuilder,
-        },
-        shell::ShellType,
-    },
-    test_util::{Stub, VirtualFS},
-};
 use chrono::Local;
 use futures::Future;
 use futures::future::join_all;
@@ -20,6 +5,17 @@ use futures_lite::StreamExt;
 use itertools::Itertools;
 use warp_core::{SessionId, command::ExitCode};
 use warpui::{App, ModelHandle};
+use {
+    crate::terminal::History, crate::terminal::model::block::AgentInteractionMetadata,
+    crate::terminal::model::block::SerializedAIMetadata,
+    crate::terminal::model::block::SerializedBlock,
+    crate::terminal::model::bootstrap::BootstrapStage,
+    crate::terminal::model::session::BootstrapSessionType,
+    crate::terminal::model::session::Session, crate::terminal::model::session::SessionInfo,
+    crate::terminal::model::session::command_executor::testing::TestCommandExecutor,
+    crate::terminal::model::test_utils::TestBlockBuilder, ai_types::AIConversationId,
+    virtual_fs::Stub, virtual_fs::VirtualFS, warp_terminal::shell::ShellType,
+};
 
 use std::path::PathBuf;
 use std::pin::pin;

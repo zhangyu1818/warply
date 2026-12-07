@@ -11,13 +11,13 @@ use std::ops::{Index, IndexMut, Range};
 use serde::{Deserialize, Serialize};
 pub use warp_terminal::model::grid::Dimensions;
 
-use crate::features::FeatureFlag;
 use crate::terminal::model::ansi::{CharsetIndex, StandardCharset};
-use crate::terminal::model::cell::{Cell, Flags};
 use crate::terminal::model::grid::row::Row;
 use crate::terminal::model::grid::storage::Storage;
 use crate::terminal::model::index::{IndexRange, Point, VisiblePoint, VisibleRow};
 use crate::terminal::model::secrets::ObfuscateSecrets;
+use warp_features::FeatureFlag;
+use warp_terminal::model::grid::cell::{Cell, Flags};
 
 impl ::std::cmp::PartialEq for GridStorage {
     fn eq(&self, other: &Self) -> bool {

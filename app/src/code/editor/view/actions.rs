@@ -3,10 +3,6 @@ use crate::code::editor::{
     model::CodeEditorModel,
     view::{CodeEditorEvent, CodeEditorView, VimMode},
 };
-use crate::{
-    cmd_or_ctrl_shift, code_review::comments::CommentId, editor::InteractionState,
-    features::FeatureFlag, notebooks::editor::model::word_unit, util::bindings::CustomAction,
-};
 use lazy_static::lazy_static;
 use rangemap::RangeSet;
 use std::collections::{HashMap, HashSet};
@@ -31,6 +27,11 @@ use warpui::{
     event::ModifiersState,
     keymap::{EditableBinding, FixedBinding, Keystroke, PerPlatformKeystroke},
     units::Pixels,
+};
+use {
+    crate::cmd_or_ctrl_shift, crate::code_review::comments::CommentId,
+    crate::editor::InteractionState, crate::notebooks::editor::model::word_unit,
+    crate::util::bindings::CustomAction, warp_features::FeatureFlag,
 };
 
 /// Limit the keybindings that conflict with the Agent Mode embedded editor.

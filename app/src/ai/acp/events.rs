@@ -1,8 +1,8 @@
-use crate::ai::agent::conversation::AIConversationId;
 use agent_client_protocol::schema::{
     AvailableCommand, ConfigOptionUpdate, CurrentModeUpdate, Plan, SessionInfoUpdate,
     ToolCallUpdate,
 };
+use ai_types::AIConversationId;
 
 use super::{AcpPermissionRequest, AcpTerminalTrace, AcpToolCall};
 

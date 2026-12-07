@@ -13,15 +13,13 @@ use warpui::{
     ui_components::components::{Coords, UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    ai::blocklist::agent_view::ENTER_AGENT_VIEW_NEW_CONVERSATION_KEYSTROKE,
-    search::slash_command_menu::static_commands::commands,
-    terminal,
-    ui_components::blended_colors,
-    util::bindings::keybinding_name_to_keystroke,
-    workspace::view::{
-        TOGGLE_CONVERSATION_LIST_VIEW_BINDING_NAME, TOGGLE_RIGHT_PANEL_BINDING_NAME,
-    },
+use {
+    crate::ai::blocklist::agent_view::ENTER_AGENT_VIEW_NEW_CONVERSATION_KEYSTROKE,
+    crate::search::slash_command_menu::static_commands::commands, crate::terminal,
+    crate::util::bindings::keybinding_name_to_keystroke,
+    crate::workspace::view::TOGGLE_CONVERSATION_LIST_VIEW_BINDING_NAME,
+    crate::workspace::view::TOGGLE_RIGHT_PANEL_BINDING_NAME,
+    warp_core::ui::theme::color::internal_colors,
 };
 
 #[derive(Copy, Clone, Debug, Default)]
@@ -42,7 +40,7 @@ pub fn render_shortcut(props: ShortcutProps, app: &AppContext) -> Box<dyn Elemen
     let font_size = styles::font_size(appearance);
     let font_color = props.text_color.unwrap_or_else(|| {
         theme
-            .sub_text_color(blended_colors::neutral_1(theme).into())
+            .sub_text_color(internal_colors::neutral_1(theme).into())
             .into()
     });
     Flex::row()
@@ -88,7 +86,7 @@ pub fn render_keystroke_with_color_overrides(
             border_width: Some(1.),
             background: Some(
                 background_color
-                    .unwrap_or_else(|| blended_colors::neutral_3(theme))
+                    .unwrap_or_else(|| internal_colors::neutral_3(theme))
                     .into(),
             ),
             font_color: Some(color.unwrap_or_else(|| theme.foreground().into_solid())),
@@ -125,7 +123,7 @@ pub fn render_agent_shortcuts_view(
     .with_border(
         Border::new(1.)
             .with_sides(true, false, true, false)
-            .with_border_color(blended_colors::neutral_2(appearance.theme())),
+            .with_border_color(internal_colors::neutral_2(appearance.theme())),
     )
     .finish()
 }

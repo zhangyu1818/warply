@@ -187,6 +187,7 @@ vte.workspace = true
 walkdir.workspace = true
 warp-workflows.workspace = true
 warp_completer.workspace = true
+warp_features.workspace = true
 warp_core.workspace = true
 warp_editor.workspace = true
 local_object_model.workspace = true

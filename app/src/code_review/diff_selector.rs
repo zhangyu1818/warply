@@ -21,13 +21,11 @@ use warpui::{
     },
 };
 
-use crate::{
-    appearance::Appearance,
-    code_review::{
-        diff_menu::{CodeReviewDiffMenu, CodeReviewDiffMenuEvent},
-        diff_state::DiffMode,
-    },
-    ui_components::icons::Icon,
+use {
+    crate::code_review::diff_menu::CodeReviewDiffMenu,
+    crate::code_review::diff_menu::CodeReviewDiffMenuEvent,
+    crate::code_review::diff_state::DiffMode, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons::Icon,
 };
 
 /// A single selectable target in the diff selector menu.

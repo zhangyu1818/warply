@@ -12,14 +12,14 @@ use std::ops::Range;
 use std::sync::Arc;
 use std::{io, mem};
 
+use crate::terminal::model::ansi::CharsetIndex;
 use base64::Engine as _;
 use bounded_vec_deque::BoundedVecDeque;
 use pathfinder_geometry::vector::Vector2F;
 use rand::Rng;
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 use warp_core::channel::ChannelState;
-use warp_core::features::FeatureFlag;
-use warp_terminal::model::ansi::CharsetIndex;
+use warp_features::FeatureFlag;
 use warp_terminal::model::grid::cell;
 use warp_terminal::model::{KeyboardModes, KeyboardModesApplyBehavior};
 use warpui::image_cache::{FitType, resize_dimensions};
@@ -30,8 +30,6 @@ use crate::terminal::model::ObfuscateSecrets;
 use crate::terminal::model::ansi::{
     self, Attr, Color, CursorStyle, Handler as _, NamedColor, PrecmdValue, PreexecValue,
 };
-use crate::terminal::model::cell::{Cell, Flags};
-use crate::terminal::model::char_or_str::CharOrStr;
 use crate::terminal::model::grid::indexing::IndexRegion as _;
 use crate::terminal::model::grid::{Dimensions as _, grapheme_cursor};
 use crate::terminal::model::image_map::{ImagePlacementData, ImageType, StoredImageMetadata};
@@ -43,6 +41,8 @@ use crate::terminal::model::kitty::{
 use crate::terminal::model::selection::ScrollDelta;
 use crate::terminal::{ClipboardType, SizeInfo};
 use crate::ui_events::ImageProtocol;
+use warp_terminal::model::char_or_str::CharOrStr;
+use warp_terminal::model::grid::cell::{Cell, Flags};
 
 use super::{AbsolutePoint, FullGridClearBehavior, GridHandler, TermMode};
 

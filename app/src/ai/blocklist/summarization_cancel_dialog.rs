@@ -11,11 +11,11 @@ use warpui::{
     },
 };
 
-use crate::appearance::Appearance;
 use crate::ui_components::{
     buttons,
     dialog::{Dialog, dialog_styles},
 };
+use warp_core::ui::appearance::Appearance;
 
 use warpui::fonts::Weight;
 

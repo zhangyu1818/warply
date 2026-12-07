@@ -14,10 +14,10 @@ use super::{
     QueuedQueryOrigin,
 };
 use crate::ai::agent::ImageContext;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::{BlocklistAIHistoryModel, PendingAttachment};
 use crate::test_util::settings::initialize_settings_for_tests;
 use crate::{GlobalResourceHandles, GlobalResourceHandlesProvider};
+use ai_types::AIConversationId;
 
 /// Helper to drive the singleton `QueuedQueryModel` (plus its required `BlocklistAIHistoryModel`
 /// singleton) inside a test app and capture emitted events.

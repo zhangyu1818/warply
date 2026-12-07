@@ -15,7 +15,7 @@ pub use inventory as _inventory;
 pub use schemars as _schemars;
 #[doc(hidden)]
 pub use settings_value as _settings_value;
-pub use settings_value::SettingsValue;
+use settings_value::SettingsValue;
 
 use std::fmt::Debug;
 use std::ops::Deref;

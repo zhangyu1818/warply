@@ -2,14 +2,14 @@ pub mod transaction;
 
 use uuid::Uuid;
 
-use crate::terminal::model::block::BlockId;
+use warp_terminal::model::BlockId;
 
 use super::{
     AIAgentContext, AIAgentExchange, AIAgentExchangeId, MessageId,
     conversation::context_in_exchanges,
 };
 
-pub use ai_types::TaskId;
+use ai_types::TaskId;
 
 #[derive(Debug, thiserror::Error)]
 pub enum UpdateTaskError {

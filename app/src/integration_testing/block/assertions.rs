@@ -15,9 +15,10 @@ use crate::{
     },
     terminal::view::BlockVisibilityMode,
 };
-use crate::{
-    settings::InputModeSettings,
-    terminal::{TerminalModel, TerminalView, heights_approx_eq, model::terminal_model::BlockIndex},
+use {
+    crate::settings::InputModeSettings, crate::terminal::TerminalModel,
+    crate::terminal::TerminalView, crate::terminal::heights_approx_eq,
+    warp_terminal::model::BlockIndex,
 };
 
 /// Specifies a block position either directly by index, or by whether it's first or

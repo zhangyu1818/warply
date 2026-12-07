@@ -5,15 +5,13 @@ use chrono::{DateTime, Local};
 pub use helper::AIBlockModelHelper;
 pub use model_impl::*;
 
-use crate::ai::{
-    agent::{
-        AIAgentExchangeId, AIAgentInput, AIAgentOutput, CancellationReason, RenderableAIError,
-        Shared, conversation::AIConversationId,
-    },
-    llms::LLMId,
-};
 use warpui::{AppContext, ViewContext};
-
+use {
+    crate::ai::agent::AIAgentExchangeId, crate::ai::agent::AIAgentInput,
+    crate::ai::agent::AIAgentOutput, crate::ai::agent::CancellationReason,
+    crate::ai::agent::RenderableAIError, crate::ai::agent::Shared, ai::llm_id::LLMId,
+    ai_types::AIConversationId,
+};
 #[derive(Debug, Clone, Copy)]
 pub enum PassiveRequestType {
     CodeDiff,
@@ -177,13 +175,11 @@ pub trait AIBlockModel {
 pub mod testing {
     use warpui::{AppContext, ViewContext};
 
-    use crate::ai::{
-        agent::{AIAgentInput, AIAgentOutput, Shared, conversation::AIConversationId},
-        blocklist::{
-            AIBlock,
-            model::{AIRequestType, PassiveRequestType},
-        },
-        llms::LLMId,
+    use {
+        crate::ai::agent::AIAgentInput, crate::ai::agent::AIAgentOutput, crate::ai::agent::Shared,
+        crate::ai::blocklist::AIBlock, crate::ai::blocklist::model::AIRequestType,
+        crate::ai::blocklist::model::PassiveRequestType, ai::llm_id::LLMId,
+        ai_types::AIConversationId,
     };
 
     use super::{AIBlockModel, AIBlockOutputStatus, OutputStatusUpdateCallback};

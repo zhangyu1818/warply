@@ -32,14 +32,14 @@ pub use shell_command::{ShellCommandExecutor, ShellCommandExecutorEvent};
 use use_computer::UseComputerExecutor;
 
 #[cfg(feature = "local_fs")]
-use crate::util::openable_file_type::is_binary_file;
-#[cfg(feature = "local_fs")]
 use futures::AsyncReadExt;
 use std::{any::Any, path::PathBuf, pin::Pin, sync::Arc};
 #[cfg(feature = "local_fs")]
 use warp_files::{FileModel, TextFileReadResult};
 #[cfg(feature = "local_fs")]
 use warp_util::file::FileLoadError;
+#[cfg(feature = "local_fs")]
+use warp_util::file_type::is_binary_file;
 #[cfg(feature = "local_fs")]
 use warp_util::file_type::is_buffer_binary;
 use warpui::{
@@ -58,22 +58,18 @@ use self::search_codebase::SearchCodebaseExecutor;
 use crate::ai::blocklist::hooks::pre_tool::{self, PendingDispatch, PreToolLookup};
 use crate::ai::blocklist::hooks::tool_result;
 #[cfg(feature = "local_fs")]
-use crate::ai::{agent::AnyFileContent, paths::host_native_absolute_path};
-use crate::{
-    ai::{
-        agent::{
-            AIAgentAction, AIAgentActionId, AIAgentActionResult, AIAgentActionResultType,
-            AIAgentActionType, CancellationReason, FileContext, FileLocations,
-            conversation::AIConversationId,
-        },
-        get_relevant_files::controller::GetRelevantFilesController,
-    },
-    terminal::{
-        ShellLaunchData, TerminalModel,
-        model::session::{Session, active_session::ActiveSession, shell_quote_arg},
-        model_events::ModelEventDispatcher,
-        shell::ShellType,
-    },
+use ai::{agent::action_result::AnyFileContent, paths::host_native_absolute_path};
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::agent::AIAgentActionResult,
+    crate::ai::agent::CancellationReason,
+    crate::ai::get_relevant_files::controller::GetRelevantFilesController,
+    crate::terminal::TerminalModel, crate::terminal::model::session::Session,
+    crate::terminal::model::session::active_session::ActiveSession,
+    crate::terminal::model::session::shell_quote_arg,
+    crate::terminal::model_events::ModelEventDispatcher, ai::agent::FileLocations,
+    ai::agent::action::AIAgentActionType, ai::agent::action_result::AIAgentActionResultType,
+    ai::agent::action_result::FileContext, ai_types::AIAgentActionId, ai_types::AIConversationId,
+    warp_terminal::shell::ShellLaunchData, warp_terminal::shell::ShellType,
 };
 
 /// Types of actions that can be executed in parallel.

@@ -1,8 +1,8 @@
 use warpui::{async_assert, async_assert_eq, integration::AssertionCallback};
 
 use crate::{
-    integration_testing::view_getters::{command_search_view, workspace_view},
-    search::QueryFilter,
+    integration_testing::view_getters::command_search_view,
+    integration_testing::view_getters::workspace_view, search::data_source::QueryFilter,
 };
 
 pub fn assert_command_search_is_open() -> AssertionCallback {

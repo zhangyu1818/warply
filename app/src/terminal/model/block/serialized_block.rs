@@ -1,21 +1,21 @@
 use std::collections::HashSet;
 
-use crate::ai::agent::AIAgentActionId;
-use crate::ai::agent::conversation::AIConversationId;
-use crate::ai::agent::task::TaskId;
 use crate::ai::blocklist::block::cli_controller::LongRunningCommandControlState;
 use crate::terminal::ShellHost;
-use crate::terminal::model::BlockId;
 use crate::terminal::model::block::{
     AgentViewVisibility, Block, BlockState, MAX_SERIALIZED_STYLIZED_OUTPUT_LINES, PromptInfo,
     has_block_failed,
 };
 use crate::util::extensions::TrimStringExt;
+use ai_types::AIAgentActionId;
+use ai_types::AIConversationId;
+use ai_types::TaskId;
 use chrono::{DateTime, Local, TimeZone as _};
 use serde::{Deserialize, Serialize};
 use serde_bytes_repr::{ByteFmtDeserializer, ByteFmtSerializer};
 use warp_core::SessionId;
 use warp_core::command::ExitCode;
+use warp_terminal::model::BlockId;
 
 use super::AgentInteractionMetadata;
 
@@ -338,8 +338,8 @@ impl From<&Block> for SerializedBlock {
     }
 }
 
-impl From<crate::persistence::model::Block> for SerializedBlock {
-    fn from(block: crate::persistence::model::Block) -> Self {
+impl From<persistence::model::Block> for SerializedBlock {
+    fn from(block: persistence::model::Block) -> Self {
         let exit_code = ExitCode::from(block.exit_code);
         Self {
             shell_host: ShellHost::try_from_persisted_block(&block),

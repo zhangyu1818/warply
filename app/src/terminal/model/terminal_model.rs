@@ -9,14 +9,16 @@ use crate::terminal::event_listener::ChannelEventListener;
 use crate::terminal::model::ansi;
 use crate::terminal::model::bootstrap::BootstrapStage;
 use crate::terminal::model::completions::{ShellCompletion, ShellCompletionUpdate};
-use crate::terminal::model::escape_sequences::ModeProvider;
 use crate::terminal::model::index::VisibleRow;
 use crate::terminal::model::iterm_image::{ITermImage, ITermImageMetadata};
 use crate::terminal::ssh::util::{InteractiveSshCommand, SshLoginState};
 use crate::terminal::{BlockPadding, ShellHost, SizeUpdate, color, ssh};
-use crate::terminal::{ShellLaunchData, ShellLaunchState};
 use crate::terminal::{block_filter::BlockFilterQuery, model::ansi::Handler};
 use crate::util::AsciiDebug;
+use warp_terminal::model::escape_sequences::ModeProvider;
+#[cfg(test)]
+use warp_terminal::shell::ShellName;
+use {crate::terminal::ShellLaunchState, warp_terminal::shell::ShellLaunchData};
 
 pub use crate::terminal::history::HistoryEntry;
 
@@ -24,10 +26,6 @@ use warp_completer::meta::Span;
 
 use super::ansi::{
     InputBufferValue, Mode, PendingHook, TmuxInstallFailedInfo, WarpificationUnavailableReason,
-};
-use super::block::{
-    AgentInteractionMetadata, Block, BlockId, BlockMetadata, BlockSize, BlockState,
-    BlocklistEnvVarMetadata,
 };
 use super::blockgrid::BlockGrid;
 use super::grid::grid_handler::{
@@ -47,7 +45,6 @@ use super::{
     super::{AltScreen, BlockList},
     ansi::BootstrappedValue,
 };
-use super::{Secret, SecretHandle, tmux};
 use crate::terminal::model::ansi::{
     ClearValue, CommandFinishedValue, ExitShellValue, ExternalShellWidgetSelectionValue,
     InitShellValue, InitSshValue, InitSubshellValue, PreInteractiveSSHSessionValue, PrecmdValue,
@@ -55,8 +52,17 @@ use crate::terminal::model::ansi::{
 };
 use crate::terminal::model::grid::IndexRegion;
 use crate::terminal::model::session::SessionInfo;
-use crate::terminal::shell::ShellType;
 use warp_core::SessionId;
+use warp_terminal::shell::ShellType;
+use {
+    super::block::AgentInteractionMetadata, super::block::Block, super::block::BlockMetadata,
+    super::block::BlockSize, super::block::BlockState, super::block::BlocklistEnvVarMetadata,
+    warp_terminal::model::BlockId,
+};
+use {
+    super::tmux, crate::terminal::model::secrets::Secret,
+    crate::terminal::model::secrets::SecretHandle,
+};
 
 use crate::terminal::model::secrets::ObfuscateSecrets;
 
@@ -72,9 +78,9 @@ use std::ops::{Range, RangeInclusive};
 use std::path::PathBuf;
 use std::str::FromStr;
 use std::sync::Arc;
-use warp_core::features::FeatureFlag;
 use warp_core::semantic_selection::SemanticSelection;
-pub use warp_terminal::model::BlockIndex;
+use warp_features::FeatureFlag;
+use warp_terminal::model::BlockIndex;
 use warp_terminal::model::{KeyboardModes, KeyboardModesApplyBehavior};
 use warpui::AppContext;
 use warpui::assets::asset_cache::Asset;
@@ -1022,7 +1028,6 @@ impl TerminalModel {
         session_startup_path: Option<PathBuf>,
     ) -> Self {
         use super::session::get_local_hostname;
-        use warp_terminal::shell::ShellName;
 
         let mut terminal_model = Self::new(
             restored_blocks,

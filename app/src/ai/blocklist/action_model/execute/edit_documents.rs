@@ -3,16 +3,15 @@ use std::collections::HashMap;
 use std::fmt::Write;
 use warpui::{Entity, ModelContext, SingletonEntity};
 
-use crate::ai::{
-    agent::{
-        AIAgentAction, AIAgentActionType, DocumentContext, EditDocumentsRequest,
-        EditDocumentsResult,
-    },
-    document::ai_document_model::{AIDocumentId, AIDocumentModel, AIDocumentUpdateSource},
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::document::ai_document_model::AIDocumentModel,
+    crate::ai::document::ai_document_model::AIDocumentUpdateSource,
+    ai::agent::action::AIAgentActionType, ai::agent::action::EditDocumentsRequest,
+    ai::agent::action_result::DocumentContext, ai::agent::action_result::EditDocumentsResult,
+    ai::document::AIDocumentId,
 };
 
 use super::{ActionExecution, AnyActionExecution, ExecuteActionInput};
-
 pub struct EditDocumentsExecutor;
 
 impl EditDocumentsExecutor {

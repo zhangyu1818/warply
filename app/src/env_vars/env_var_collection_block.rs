@@ -11,7 +11,7 @@ use std::borrow::Cow;
 use std::rc::Rc;
 use std::sync::Arc;
 use warp_core::semantic_selection::SemanticSelection;
-use warp_core::{features::FeatureFlag, ui::Icon};
+use warp_core::ui::theme::color::internal_colors;
 use warpui::{
     AppContext, Element, Entity, EntityId, FocusContext, SingletonEntity, TypedActionView, View,
     ViewContext,
@@ -22,22 +22,22 @@ use warpui::{
     },
     keymap::{FixedBinding, Keystroke},
 };
+use {warp_core::ui::Icon, warp_features::FeatureFlag};
 
-use crate::{
-    ai::blocklist::block::view_impl::{CONTENT_HORIZONTAL_PADDING, CONTENT_ITEM_VERTICAL_MARGIN},
-    ai::blocklist::inline_action::inline_action_header::INLINE_ACTION_HORIZONTAL_PADDING,
-    ai::blocklist::inline_action::inline_action_header::{
-        ExpandedConfig, HeaderConfig, InteractionMode,
-    },
-    ai::blocklist::inline_action::inline_action_icons::{self},
-    appearance::Appearance,
-    settings::InputModeSettings,
-    terminal::{
-        block_list_element::BlockListMenuSource, block_list_viewport::InputMode,
-        view::TerminalAction,
-    },
-    ui_components::blended_colors,
-    view_components::action_button::{ButtonSize, KeystrokeSource, NakedTheme, PrimaryTheme},
+use {
+    crate::ai::blocklist::block::view_impl::CONTENT_HORIZONTAL_PADDING,
+    crate::ai::blocklist::block::view_impl::CONTENT_ITEM_VERTICAL_MARGIN,
+    crate::ai::blocklist::inline_action::inline_action_header::ExpandedConfig,
+    crate::ai::blocklist::inline_action::inline_action_header::HeaderConfig,
+    crate::ai::blocklist::inline_action::inline_action_header::INLINE_ACTION_HORIZONTAL_PADDING,
+    crate::ai::blocklist::inline_action::inline_action_header::InteractionMode,
+    crate::ai::blocklist::inline_action::inline_action_icons, crate::settings::InputModeSettings,
+    crate::terminal::block_list_element::BlockListMenuSource,
+    crate::terminal::block_list_viewport::InputMode, crate::terminal::view::TerminalAction,
+    crate::view_components::action_button::ButtonSize,
+    crate::view_components::action_button::KeystrokeSource,
+    crate::view_components::action_button::NakedTheme,
+    crate::view_components::action_button::PrimaryTheme, warp_core::ui::appearance::Appearance,
 };
 
 /// The vertical padding applied to the env var collection block's content body.
@@ -352,7 +352,7 @@ impl View for EnvVarCollectionBlock {
                     appearance.monospace_font_family(),
                     appearance.monospace_font_size(),
                 )
-                .with_color(blended_colors::text_main(theme, theme.background()))
+                .with_color(internal_colors::text_main(theme, theme.background()))
                 .with_line_height_ratio(1.3)
                 .set_selectable(true)
                 .finish(),

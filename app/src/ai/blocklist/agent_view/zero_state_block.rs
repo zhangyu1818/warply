@@ -15,30 +15,25 @@ use warpui::{
     scene::Border,
 };
 
-use crate::{
-    ai::{
-        active_agent_views_model::ActiveAgentViewsModel,
-        agent::conversation::AIConversationId,
-        blocklist::{
-            agent_view::{AgentViewController, AgentViewEntryOrigin, agent_view_bg_color},
-            history_model::{BlocklistAIHistoryEvent, BlocklistAIHistoryModel},
-        },
-        conversation_navigation::ConversationNavigationData,
-    },
-    appearance::Appearance,
-    terminal::{
-        self, TerminalModel,
-        event::BlockType,
-        input::message_bar::{Message, MessageItem, common::render_standard_message},
-        model::{
-            blocks::BlockHeightItem,
-            session::{BootstrapSessionType, Session, SessionType, Sessions},
-        },
-        model_events::{AnsiHandlerEvent, ModelEvent, ModelEventDispatcher},
-        prompt,
-        view::TerminalAction,
-    },
-    util::time_format::format_approx_duration_from_now_utc,
+use {
+    crate::ai::active_agent_views_model::ActiveAgentViewsModel,
+    crate::ai::blocklist::agent_view::AgentViewController,
+    crate::ai::blocklist::agent_view::AgentViewEntryOrigin,
+    crate::ai::blocklist::agent_view::agent_view_bg_color,
+    crate::ai::blocklist::history_model::BlocklistAIHistoryEvent,
+    crate::ai::blocklist::history_model::BlocklistAIHistoryModel,
+    crate::ai::conversation_navigation::ConversationNavigationData, crate::terminal,
+    crate::terminal::TerminalModel, crate::terminal::event::BlockType,
+    crate::terminal::input::message_bar::Message, crate::terminal::input::message_bar::MessageItem,
+    crate::terminal::input::message_bar::common::render_standard_message,
+    crate::terminal::model::blocks::BlockHeightItem,
+    crate::terminal::model::session::BootstrapSessionType,
+    crate::terminal::model::session::Session, crate::terminal::model::session::SessionType,
+    crate::terminal::model::session::Sessions, crate::terminal::model_events::AnsiHandlerEvent,
+    crate::terminal::model_events::ModelEvent, crate::terminal::model_events::ModelEventDispatcher,
+    crate::terminal::prompt, crate::terminal::view::TerminalAction,
+    crate::util::time_format::format_approx_duration_from_now_utc, ai_types::AIConversationId,
+    warp_core::ui::appearance::Appearance,
 };
 
 const MAX_RECENT_CONVERSATION_COUNT: usize = 3;

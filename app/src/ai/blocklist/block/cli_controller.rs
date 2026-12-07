@@ -6,26 +6,20 @@ use serde::{Deserialize, Deserializer, Serialize};
 use warpui::{Entity, EntityId, ModelContext, ModelHandle, SingletonEntity};
 
 use crate::ai::blocklist::context_model::block_context_from_terminal_model;
-use crate::{
-    BlocklistAIHistoryModel,
-    ai::{
-        agent::{
-            AIAgentActionId, AIAgentActionResultType, AIAgentContext, CancellationReason,
-            ReadShellCommandOutputResult, RequestCommandOutputResult,
-            TransferShellCommandControlToUserResult, WriteToLongRunningShellCommandResult,
-            conversation::AIConversationId, task::TaskId,
-        },
-        blocklist::{
-            BlocklistAIActionEvent, BlocklistAIActionModel, BlocklistAIController,
-            BlocklistAIHistoryEvent,
-            agent_view::{AgentViewController, AgentViewEntryOrigin},
-        },
-    },
-    terminal::{
-        TerminalModel,
-        model::block::BlockId,
-        model_events::{ModelEvent, ModelEventDispatcher},
-    },
+use {
+    crate::BlocklistAIHistoryModel, crate::ai::agent::AIAgentContext,
+    crate::ai::agent::CancellationReason, crate::ai::blocklist::BlocklistAIActionEvent,
+    crate::ai::blocklist::BlocklistAIActionModel, crate::ai::blocklist::BlocklistAIController,
+    crate::ai::blocklist::BlocklistAIHistoryEvent,
+    crate::ai::blocklist::agent_view::AgentViewController,
+    crate::ai::blocklist::agent_view::AgentViewEntryOrigin, crate::terminal::TerminalModel,
+    crate::terminal::model_events::ModelEvent, crate::terminal::model_events::ModelEventDispatcher,
+    ai::agent::action_result::AIAgentActionResultType,
+    ai::agent::action_result::ReadShellCommandOutputResult,
+    ai::agent::action_result::RequestCommandOutputResult,
+    ai::agent::action_result::TransferShellCommandControlToUserResult,
+    ai::agent::action_result::WriteToLongRunningShellCommandResult, ai_types::AIAgentActionId,
+    ai_types::AIConversationId, ai_types::TaskId, warp_terminal::model::BlockId,
 };
 
 #[derive(Debug, Clone, Serialize, PartialEq)]

@@ -1,4 +1,3 @@
-use crate::content::text::{FormattedTable, table_cell_offset_maps};
 use crate::{
     content::text::{BufferBlockStyle, CodeBlockType},
     render::model::{
@@ -14,6 +13,7 @@ use crate::{
 use pathfinder_color::ColorU;
 use std::{cell::Cell, sync::Arc};
 use string_offset::CharOffset;
+use {crate::content::text::table_cell_offset_maps, markdown_parser::FormattedTable};
 
 use sum_tree::SumTree;
 use warpui::assets::asset_cache::AssetSource;

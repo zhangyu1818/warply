@@ -11,10 +11,10 @@ use settings::Setting;
 
 use crate::terminal::warpify::settings::{SshExtensionInstallMode, WarpifySettings};
 
-use crate::remote_server::manager::{RemoteServerManager, RemoteServerManagerEvent};
 use crate::remote_server::ssh_transport::SshTransport;
 use crate::terminal::model::session::{IsLegacySSHSession, SessionInfo};
 use crate::terminal::model_events::{ModelEvent, ModelEventDispatcher};
+use ::remote_server::manager::{RemoteServerManager, RemoteServerManagerEvent};
 use remote_server::setup::{PreinstallCheckResult, PreinstallStatus, RemoteLibc, RemotePlatform};
 use remote_server::transport::Error;
 

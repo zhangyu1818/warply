@@ -7,9 +7,9 @@ use rand::Rng;
 use warp_core::session_id::SessionId;
 use warpui::{AppContext, AssetProvider, SingletonEntity};
 
-use crate::{
-    env_vars::EnvVar,
-    terminal::{session_settings::SessionSettings, shell::ShellType},
+use {
+    crate::env_vars::EnvVar, crate::terminal::session_settings::SessionSettings,
+    warp_terminal::shell::ShellType,
 };
 
 #[cfg(feature = "local_fs")]

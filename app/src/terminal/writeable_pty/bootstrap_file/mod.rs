@@ -2,8 +2,8 @@
 mod imp;
 
 use crate::terminal::model::session::{BootstrapSessionType, SessionInfo};
-use crate::terminal::shell::ShellType;
 pub use imp::TempBootstrapFile;
+use warp_terminal::shell::ShellType;
 
 /// Creates a `NamedTempFile` with the given bootstrap contents
 ///

@@ -1,10 +1,8 @@
 use warpui::{AppContext, Element};
 
-use crate::{
-    appearance::Appearance,
-    cloud_object::{CloudObjectMetadata, Space},
-    themes::theme::Fill,
-    ui_components::icons::Icon,
+use {
+    crate::cloud_object::CloudObjectMetadata, crate::cloud_object::Space,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons::Icon, warp_core::ui::theme::Fill,
 };
 
 use super::{CloudObjectTypeAndId, DriveObjectType, cloud_object_styling::local_object_icon_color};

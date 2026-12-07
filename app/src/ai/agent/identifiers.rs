@@ -1,8 +1,8 @@
 use serde::Serialize;
 
-use crate::ai::llms::LLMId;
+use ai::llm_id::LLMId;
 
-use super::{AIAgentExchangeId, conversation::AIConversationId};
+use {super::AIAgentExchangeId, ai_types::AIConversationId};
 
 #[derive(Clone, Default, Debug, Serialize)]
 pub struct AIIdentifiers {

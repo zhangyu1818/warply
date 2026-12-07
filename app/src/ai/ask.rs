@@ -1,7 +1,7 @@
 use std::{collections::HashSet, sync::Arc};
 
-use crate::terminal::model::terminal_model::BlockIndex;
 use warp_core::command::ExitCode;
+use warp_terminal::model::BlockIndex;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum AskAIType {

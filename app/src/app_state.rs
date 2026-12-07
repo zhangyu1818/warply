@@ -7,7 +7,6 @@ use warpui::platform::FullscreenState;
 
 use warpui::AppContext;
 
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::InputConfig;
 use crate::ai::blocklist::SerializedBlockListItem;
 use crate::code::editor_management::CodeSource;
@@ -15,11 +14,12 @@ use crate::object_ids::SyncId;
 use crate::root_view::quake_mode_window_id;
 use crate::settings_view::SettingsSection;
 use crate::tab::SelectedTabColor;
-use crate::terminal::ShellLaunchData;
-use crate::themes::theme::AnsiColorIdentifier;
 use crate::workspace::WorkspaceRegistry;
 use crate::workspace::tab_group::TabGroupId;
 use crate::workspace::view::left_panel::ToolPanelView;
+use ai_types::AIConversationId;
+use warp_core::ui::theme::AnsiColorIdentifier;
+use warp_terminal::shell::ShellLaunchData;
 use warpui::SingletonEntity as _;
 
 #[derive(Debug, Clone, PartialEq)]

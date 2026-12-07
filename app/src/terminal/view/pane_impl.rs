@@ -3,7 +3,6 @@
 use super::{Event, PaneConfiguration, TerminalAction, TerminalViewState};
 use crate::ai::agent::conversation::{AIConversation, ConversationStatus};
 use crate::ai::blocklist::agent_view::agent_view_bg_fill;
-use crate::appearance::Appearance;
 use crate::menu::{MenuItem, MenuItemFields};
 use crate::pane_group::focus_state::{PaneFocusHandle, PaneGroupFocusEvent, PaneGroupFocusState};
 use crate::pane_group::pane::PaneStack;
@@ -19,12 +18,13 @@ use crate::terminal::TerminalManager;
 use crate::terminal::TerminalView;
 use crate::terminal::cli_agent_sessions::CLIAgentSessionsModel;
 use crate::ui_components::agent_icon::terminal_view_agent_icon_variant;
-use crate::ui_components::blended_colors;
 use crate::ui_components::buttons::icon_button_with_color;
 use crate::ui_components::icon_with_status::render_icon_with_status;
-use crate::ui_components::icons;
 use crate::util::bindings::keybinding_name_to_display_string;
 use crate::workspace::tab_settings::TabSettings;
+use warp_core::ui::appearance::Appearance;
+use warp_core::ui::icons;
+use warp_core::ui::theme::color::internal_colors;
 use warpui::WeakModelHandle;
 use warpui::elements::{
     ConstrainedBox, CrossAxisAlignment, Flex, MainAxisAlignment, MainAxisSize, ParentElement,
@@ -453,9 +453,9 @@ impl TerminalView {
 
         // Use main text color when panel is open (hover-like appearance), sub color when closed
         let icon_color = if is_open {
-            blended_colors::text_main(theme, theme.background()).into()
+            internal_colors::text_main(theme, theme.background()).into()
         } else {
-            blended_colors::text_sub(theme, theme.background()).into()
+            internal_colors::text_sub(theme, theme.background()).into()
         };
 
         let button = icon_button_with_color(
@@ -519,7 +519,7 @@ impl TerminalView {
             let shell_indicator_icon = shell_indicator_type
                 .to_icon()
                 .to_warpui_icon(
-                    blended_colors::text_sub(appearance.theme(), appearance.theme().background())
+                    internal_colors::text_sub(appearance.theme(), appearance.theme().background())
                         .into(),
                 )
                 .finish();

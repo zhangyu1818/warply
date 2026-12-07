@@ -1,5 +1,5 @@
-use crate::appearance::Appearance;
 use pathfinder_geometry::vector::{Vector2F, vec2f};
+use warp_core::ui::appearance::Appearance;
 use warpui::elements::{
     ChildAnchor, ChildView, MouseStateHandle, OffsetPositioning, ParentAnchor, ParentElement,
     ParentOffsetBounds, Stack,
@@ -9,7 +9,7 @@ use warpui::ui_components::components::{UiComponent, UiComponentStyles};
 use warpui::{AppContext, Element, EventContext, View, ViewHandle};
 
 use super::buttons::{highlight, icon_button};
-use super::icons::Icon;
+use warp_core::ui::icons::Icon;
 
 #[derive(Clone, Copy)]
 pub enum MenuDirection {

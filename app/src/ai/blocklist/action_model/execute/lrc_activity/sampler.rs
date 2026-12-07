@@ -11,8 +11,7 @@ use parking_lot::Mutex;
 use sysinfo::{Pid, ProcessRefreshKind, ProcessStatus, ProcessesToUpdate, System};
 
 use super::{PidSample, ProcessSample};
-use crate::ai::agent::LrcProcessState;
-
+use ai::agent::action_result::LrcProcessState;
 /// Owns the process table used to observe monitored commands.
 ///
 /// Its lock is held only by the sampler task, and never while the

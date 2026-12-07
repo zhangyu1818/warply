@@ -1,6 +1,5 @@
 use std::time::Duration;
 
-use warp::features::FeatureFlag;
 use warp::integration_testing::{
     step::new_step_with_default_assertions,
     terminal::{
@@ -9,6 +8,7 @@ use warp::integration_testing::{
     },
     view_getters::single_terminal_view_for_tab,
 };
+use warp_features::FeatureFlag;
 use warpui::event::{KeyEventDetails, KeyState};
 use warpui::keymap::Keystroke;
 use warpui::platform::keyboard::KeyCode;

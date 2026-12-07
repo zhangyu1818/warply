@@ -11,7 +11,6 @@ use crate::settings::{AISettings, AISettingsChangedEvent};
 use crate::terminal::CLIAgent;
 use crate::terminal::cli_agent_sessions::CLIAgentSessionsModel;
 use crate::terminal::input::MenuPositioning;
-use crate::ui_components::{buttons::icon_button_with_color, icons};
 use crate::util::bindings::{CustomAction, keybinding_name_to_display_string};
 #[cfg(feature = "local_fs")]
 use crate::util::openable_file_type::FileTarget;
@@ -21,14 +20,6 @@ use crate::view_components::action_button::{NakedTheme, TooltipAlignment};
 use crate::view_components::{Dropdown, DropdownItem};
 use crate::workspace::WorkspaceAction;
 use crate::workspace::view::TOGGLE_RIGHT_PANEL_BINDING_NAME;
-use crate::{
-    appearance::{Appearance, AppearanceEvent},
-    terminal::resizable_data::{ModalType, ResizableData},
-};
-use crate::{
-    code::buffer_location::LocalOrRemotePath, code_review::diff_state::DiffStateModel,
-    terminal::view::TerminalView,
-};
 use dunce::canonicalize;
 use itertools::Itertools;
 use pathfinder_color::ColorU;
@@ -58,6 +49,15 @@ use warpui::{
     platform::Cursor,
     ui_components::components::UiComponent,
 };
+use {
+    crate::code_review::diff_state::DiffStateModel, crate::terminal::view::TerminalView,
+    warp_util::local_or_remote_path::LocalOrRemotePath,
+};
+use {
+    crate::terminal::resizable_data::ModalType, crate::terminal::resizable_data::ResizableData,
+    warp_core::ui::appearance::Appearance, warp_core::ui::appearance::AppearanceEvent,
+};
+use {crate::ui_components::buttons::icon_button_with_color, warp_core::ui::icons};
 
 const MIN_RIGHT_PANEL_WIDTH: f32 = 250.;
 const MAX_RIGHT_PANEL_WIDTH_RATIO: f32 = 0.75;

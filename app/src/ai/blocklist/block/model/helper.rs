@@ -1,14 +1,11 @@
 use warpui::{AppContext, EntityId, ModelHandle, SingletonEntity};
 
-use crate::{
-    BlocklistAIHistoryModel,
-    ai::{
-        agent::{
-            AIAgentAction, AIAgentActionId, AIAgentActionType, AIAgentInput,
-            AIAgentOutputMessageType, SummarizationType, conversation::AIConversation,
-        },
-        blocklist::BlocklistAIActionModel,
-    },
+use {
+    crate::BlocklistAIHistoryModel, crate::ai::agent::AIAgentAction,
+    crate::ai::agent::AIAgentInput, crate::ai::agent::AIAgentOutputMessageType,
+    crate::ai::agent::SummarizationType, crate::ai::agent::conversation::AIConversation,
+    crate::ai::blocklist::BlocklistAIActionModel, ai::agent::action::AIAgentActionType,
+    ai_types::AIAgentActionId,
 };
 
 use super::AIBlockModel;

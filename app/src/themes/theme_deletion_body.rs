@@ -1,11 +1,10 @@
-use crate::appearance::Appearance;
 use crate::settings::{ThemeSettings, active_theme_kind};
-use crate::themes::theme::{ThemeKind, WarpTheme};
 use crate::user_config;
 use crate::user_config::util::from_yaml;
 use std::default::Default;
 use std::fs;
 use std::fs::remove_file;
+use warp_core::ui::appearance::Appearance;
 use warpui::assets::asset_cache::AssetSource;
 use warpui::elements::{
     Container, CornerRadius, CrossAxisAlignment, Flex, MainAxisSize, MouseStateHandle,
@@ -18,6 +17,7 @@ use warpui::{
     AppContext, Element, Entity, SingletonEntity, TypedActionView, View, ViewContext,
     platform::Cursor,
 };
+use {crate::themes::theme::ThemeKind, warp_core::ui::theme::WarpTheme};
 
 const BUTTON_PADDING: f32 = 12.;
 const BUTTON_FONT_SIZE: f32 = 14.;

@@ -23,43 +23,38 @@ use warpui::{
     units::Pixels,
 };
 
-use crate::{
-    Appearance,
-    ai::{
-        agent::{
-            AIAgentActionId, AIAgentActionResult, AIAgentActionResultType,
-            conversation::AIConversationId, icons::yellow_stop_icon, task::TaskId,
-        },
-        blocklist::{
-            BlocklistAIHistoryModel,
-            action_model::{AIActionStatus, BlocklistAIActionEvent, BlocklistAIActionModel},
-            block::{
-                compact_agent_input,
-                number_shortcut_buttons::{
-                    self, NumberShortcutButtonBuilder, NumberShortcutButtons,
-                    NumberShortcutButtonsConfig,
-                },
-                view_impl::{CONTENT_HORIZONTAL_PADDING, CONTENT_ITEM_VERTICAL_MARGIN},
-            },
-            inline_action::{
-                inline_action_header::{
-                    ExpandedConfig, HeaderConfig, INLINE_ACTION_HEADER_VERTICAL_PADDING,
-                    INLINE_ACTION_HORIZONTAL_PADDING, InteractionMode,
-                },
-                inline_action_icons::{self, icon_size},
-                requested_action::CTRL_C_KEYSTROKE,
-            },
-        },
-    },
-    terminal::input::message_bar::{
-        Message, MessageItem,
-        common::{render_standard_message, standard_message_bar_height, styles},
-    },
-    ui_components::{blended_colors, icons::Icon},
-    view_components::{
-        action_button::{ButtonSize, KeystrokeSource, NakedTheme, PrimaryTheme},
-        compactible_action_button::CompactibleActionButton,
-    },
+use {
+    crate::Appearance, crate::ai::agent::AIAgentActionResult,
+    crate::ai::agent::icons::yellow_stop_icon, crate::ai::blocklist::BlocklistAIHistoryModel,
+    crate::ai::blocklist::action_model::AIActionStatus,
+    crate::ai::blocklist::action_model::BlocklistAIActionEvent,
+    crate::ai::blocklist::action_model::BlocklistAIActionModel,
+    crate::ai::blocklist::block::compact_agent_input,
+    crate::ai::blocklist::block::number_shortcut_buttons,
+    crate::ai::blocklist::block::number_shortcut_buttons::NumberShortcutButtonBuilder,
+    crate::ai::blocklist::block::number_shortcut_buttons::NumberShortcutButtons,
+    crate::ai::blocklist::block::number_shortcut_buttons::NumberShortcutButtonsConfig,
+    crate::ai::blocklist::block::view_impl::CONTENT_HORIZONTAL_PADDING,
+    crate::ai::blocklist::block::view_impl::CONTENT_ITEM_VERTICAL_MARGIN,
+    crate::ai::blocklist::inline_action::inline_action_header::ExpandedConfig,
+    crate::ai::blocklist::inline_action::inline_action_header::HeaderConfig,
+    crate::ai::blocklist::inline_action::inline_action_header::INLINE_ACTION_HEADER_VERTICAL_PADDING,
+    crate::ai::blocklist::inline_action::inline_action_header::INLINE_ACTION_HORIZONTAL_PADDING,
+    crate::ai::blocklist::inline_action::inline_action_header::InteractionMode,
+    crate::ai::blocklist::inline_action::inline_action_icons,
+    crate::ai::blocklist::inline_action::inline_action_icons::icon_size,
+    crate::ai::blocklist::inline_action::requested_action::CTRL_C_KEYSTROKE,
+    crate::terminal::input::message_bar::Message, crate::terminal::input::message_bar::MessageItem,
+    crate::terminal::input::message_bar::common::render_standard_message,
+    crate::terminal::input::message_bar::common::standard_message_bar_height,
+    crate::terminal::input::message_bar::common::styles,
+    crate::view_components::action_button::ButtonSize,
+    crate::view_components::action_button::KeystrokeSource,
+    crate::view_components::action_button::NakedTheme,
+    crate::view_components::action_button::PrimaryTheme,
+    crate::view_components::compactible_action_button::CompactibleActionButton,
+    ai::agent::action_result::AIAgentActionResultType, ai_types::AIAgentActionId,
+    ai_types::AIConversationId, ai_types::TaskId, warp_core::ui::icons::Icon,
 };
 
 const ASK_USER_QUESTION_ACTIVE: &str = "AskUserQuestionActive";
@@ -1224,7 +1219,7 @@ impl AskUserQuestionView {
             content.add_child(self.render_nav_footer(appearance, theme, app));
         }
 
-        let border_color = blended_colors::neutral_4(theme);
+        let border_color = internal_colors::neutral_4(theme);
         Some(
             wrap_with_content_item_spacing(
                 ConstrainedBox::new(content.finish())
@@ -1503,7 +1498,7 @@ impl AskUserQuestionView {
         Container::new(footer_row)
             .with_horizontal_padding(INLINE_ACTION_HORIZONTAL_PADDING)
             .with_vertical_padding(8.)
-            .with_border(Border::top(1.).with_border_fill(blended_colors::neutral_4(theme)))
+            .with_border(Border::top(1.).with_border_fill(internal_colors::neutral_4(theme)))
             .finish()
     }
 }
@@ -1691,7 +1686,7 @@ fn render_answers(
 ) -> Box<dyn Element> {
     let theme = appearance.theme();
     let font_size = appearance.monospace_font_size();
-    let text_color = blended_colors::text_main(theme, theme.surface_2());
+    let text_color = internal_colors::text_main(theme, theme.surface_2());
     let muted_color = internal_colors::neutral_5(theme);
 
     let mut content = Flex::column().with_cross_axis_alignment(CrossAxisAlignment::Stretch);
@@ -1718,7 +1713,7 @@ fn render_answers(
             .with_vertical_padding(8.);
         if index > 0 {
             item_container = item_container
-                .with_border(Border::top(1.).with_border_fill(blended_colors::neutral_2(theme)));
+                .with_border(Border::top(1.).with_border_fill(internal_colors::neutral_2(theme)));
         }
         content.add_child(item_container.finish());
     }

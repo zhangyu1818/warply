@@ -6,12 +6,12 @@ use chrono::Local;
 use warpui::{App, EntityId, SingletonEntity};
 
 use super::BlocklistAIStatusBarEvent;
-use crate::ai::agent::conversation::AIConversationId;
-use crate::ai::agent::task::TaskId;
 use crate::ai::agent::{AIAgentExchange, AIAgentExchangeId, AIAgentOutputStatus};
 use crate::ai::blocklist::{BlocklistAIHistoryEvent, BlocklistAIHistoryModel, ResponseStreamId};
-use crate::ai::llms::LLMId;
 use crate::test_util::terminal::{add_window_with_terminal, initialize_app_for_terminal_view};
+use ai::llm_id::LLMId;
+use ai_types::AIConversationId;
+use ai_types::TaskId;
 
 fn streaming_exchange() -> AIAgentExchange {
     AIAgentExchange {

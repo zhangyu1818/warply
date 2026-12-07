@@ -12,7 +12,6 @@ use warpui::event::ModifiersState;
 use warpui::units::Lines;
 
 use crate::ai::agent::AIAgentExchangeId;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::blocklist::agent_view::AgentViewEntryOrigin;
 use crate::code_review::events::CodeReviewPaneEntrypoint;
 use crate::terminal::available_shells::AvailableShell;
@@ -23,21 +22,17 @@ use crate::terminal::view::inline_banner::AgentModeSetupSpeedbumpBannerAction;
 use crate::terminal::view::passive_suggestions::PromptSuggestionResolution;
 use crate::ui_events::PaletteSource;
 use crate::workflows::workflow::Workflow;
-use crate::{
-    object_ids::SyncId,
-    terminal::{
-        block_list_element::{
-            BlockHoverAction, BlockListMenuSource, BlockSelectAction, BlockTextSelectAction,
-        },
-        block_list_viewport::OverhangingBlock,
-        model::{
-            SecretHandle,
-            index::Point,
-            mouse::MouseState,
-            selection::{SelectAction, SelectionDirection},
-            terminal_model::{BlockIndex, WithinModel},
-        },
-    },
+use ai_types::AIConversationId;
+use {
+    crate::object_ids::SyncId, crate::terminal::block_list_element::BlockHoverAction,
+    crate::terminal::block_list_element::BlockListMenuSource,
+    crate::terminal::block_list_element::BlockSelectAction,
+    crate::terminal::block_list_element::BlockTextSelectAction,
+    crate::terminal::block_list_viewport::OverhangingBlock, crate::terminal::model::index::Point,
+    crate::terminal::model::secrets::SecretHandle, crate::terminal::model::selection::SelectAction,
+    crate::terminal::model::selection::SelectionDirection,
+    crate::terminal::model::terminal_model::WithinModel, warp_terminal::model::BlockIndex,
+    warp_terminal::model::mouse::MouseState,
 };
 
 use super::inline_banner::{OpenInWarpBannerAction, VimModeBannerAction};

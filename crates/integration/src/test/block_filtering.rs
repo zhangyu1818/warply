@@ -23,10 +23,13 @@ use warp::integration_testing::view_getters::single_terminal_view_for_tab;
 
 use warp::terminal::GridType;
 use warp::terminal::model::index::Point;
-use warp::terminal::model::terminal_model::{BlockIndex, WithinBlock, WithinModel};
 use warp::terminal::safe_mode_settings::{SafeModeSettings, SecretDisplayMode};
-use warp::terminal::shell::ShellType;
+use warp_terminal::shell::ShellType;
 use warpui::{SingletonEntity, async_assert, async_assert_eq};
+use {
+    warp::terminal::model::terminal_model::WithinBlock,
+    warp::terminal::model::terminal_model::WithinModel, warp_terminal::model::BlockIndex,
+};
 
 use crate::Builder;
 

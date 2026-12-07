@@ -12,18 +12,15 @@ use strum_macros::EnumIter;
 use version_compare::Version;
 
 use crate::builder::cargo_target_tmpdir;
-use warp::{
-    integration_testing::{
-        terminal::util::{
-            ExpectedOutput, current_shell_starter_and_version, default_histfile_directory,
-        },
-        view_getters,
-    },
-    terminal::shell::ShellType,
-};
 use warpui::{App, WindowId};
+use {
+    warp::integration_testing::terminal::util::ExpectedOutput,
+    warp::integration_testing::terminal::util::current_shell_starter_and_version,
+    warp::integration_testing::terminal::util::default_histfile_directory,
+    warp::integration_testing::view_getters, warp_terminal::shell::ShellType,
+};
 
-use warp::terminal::shell;
+use warp_terminal::shell;
 
 pub fn get_input_buffer(
     app: &App,

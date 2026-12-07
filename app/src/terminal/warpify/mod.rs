@@ -5,7 +5,7 @@ pub mod trigger_state;
 
 use crate::ASSETS;
 use crate::terminal::model::terminal_model::SubshellInitializationInfo;
-use crate::terminal::shell::ShellType;
+use warp_terminal::shell::ShellType;
 use warpui::AssetProvider;
 
 #[derive(Debug)]

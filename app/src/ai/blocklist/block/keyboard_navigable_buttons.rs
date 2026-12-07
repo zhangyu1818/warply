@@ -13,7 +13,7 @@ use warpui::{
     },
 };
 
-use crate::ui_components::icons::Icon;
+use warp_core::ui::icons::Icon;
 
 use super::numbered_button::render_recommended_badge;
 

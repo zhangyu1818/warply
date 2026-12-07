@@ -5,31 +5,25 @@ use chrono::{DateTime, Local};
 use itertools::Itertools;
 use warpui::{App, EntityId};
 
-use crate::terminal::model::block::BlockId;
-use crate::{
-    GlobalResourceHandles, GlobalResourceHandlesProvider,
-    ai::{
-        agent::{
-            AIAgentExchange, AIAgentExchangeId, AIAgentInput, AIAgentOutputMessageType,
-            AIAgentOutputStatus, FinishedAIAgentOutput, Shared, UserQueryMode,
-            conversation::AIConversationId,
-        },
-        blocklist::{AcpResponseStreamTarget, ResponseStreamId, controller::RequestInput},
-        llms::LLMId,
-    },
-    input_suggestions::HistoryInputSuggestion,
-    persistence::{
-        ModelEvent,
-        model::{AgentConversation, AgentConversationRecord, PersistedAutoexecuteMode},
-    },
-    test_util::settings::initialize_settings_for_tests,
-};
 use warp_core::SessionId;
+use warp_terminal::model::BlockId;
+use {
+    crate::GlobalResourceHandles, crate::GlobalResourceHandlesProvider,
+    crate::ai::agent::AIAgentExchange, crate::ai::agent::AIAgentExchangeId,
+    crate::ai::agent::AIAgentInput, crate::ai::agent::AIAgentOutputMessageType,
+    crate::ai::agent::AIAgentOutputStatus, crate::ai::agent::FinishedAIAgentOutput,
+    crate::ai::agent::Shared, crate::ai::agent::UserQueryMode,
+    crate::ai::blocklist::AcpResponseStreamTarget, crate::ai::blocklist::ResponseStreamId,
+    crate::ai::blocklist::controller::RequestInput,
+    crate::input_suggestions::HistoryInputSuggestion, crate::persistence::ModelEvent,
+    crate::test_util::settings::initialize_settings_for_tests, ai::llm_id::LLMId,
+    ai_types::AIConversationId, persistence::model::AgentConversation,
+    persistence::model::AgentConversationRecord, persistence::model::PersistedAutoexecuteMode,
+};
 
 use super::{
     AIQueryHistoryOutputStatus, BlocklistAIHistoryModel, PersistedAIInput, PersistedAIInputType,
 };
-
 /// Helper function to create a PersistedAIInput for testing
 fn create_persisted_query(
     query_text: &str,

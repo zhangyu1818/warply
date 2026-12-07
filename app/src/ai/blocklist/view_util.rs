@@ -8,10 +8,7 @@ use warpui::{
     elements::{ConstrainedBox, Container},
 };
 
-use crate::{
-    themes::theme::{AnsiColorIdentifier, Fill, WarpTheme},
-    ui_components::icons::Icon,
-};
+use warp_core::ui::{icons::Icon, theme::AnsiColorIdentifier, theme::Fill, theme::WarpTheme};
 
 /// Text to use as a label throughout the app for user interactions that will attach selected
 /// block(s) or text selections to a new AI query.

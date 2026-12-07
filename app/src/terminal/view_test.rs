@@ -1,12 +1,14 @@
-use crate::ai::agent::task::TaskId;
 use crate::ai::agent::{
     AIAgentExchange, AIAgentExchangeId, AIAgentInput, AIAgentOutput, AIAgentOutputMessage,
     AIAgentOutputMessageType, AIAgentOutputStatus, FinishedAIAgentOutput, MessageId, Shared,
     TodoOperation, UserQueryMode,
 };
+use crate::ai::blocklist::agent_view::ExitAgentViewError;
 use crate::ai::blocklist::{BlocklistAIHistoryEvent, ResponseStreamId};
-use crate::ai::llms::LLMId;
-use crate::features::FeatureFlag;
+use crate::workspace::WorkspaceAction;
+use ai::llm_id::LLMId;
+use ai_types::AIAgentActionId;
+use ai_types::TaskId;
 use chrono::Local;
 use futures::channel::oneshot;
 use settings::Setting as _;
@@ -14,6 +16,7 @@ use std::cell::RefCell;
 use std::collections::HashSet;
 use std::pin::pin;
 use std::rc::Rc;
+use warp_features::FeatureFlag;
 use warp_terminal::model::escape_sequences::{BRACKETED_PASTE_END, BRACKETED_PASTE_START};
 use warpui::App;
 use warpui::r#async::FutureExt as _;
@@ -21,10 +24,6 @@ use warpui::{Presenter, WindowInvalidation, notification::UserNotification};
 
 use crate::ai::blocklist::agent_view::toolbar_item::AgentToolbarItemKind;
 use crate::ai::blocklist::block::cli_controller::UserTakeOverReason;
-use crate::ai::blocklist::{
-    BlocklistAIHistoryModel, InputConfig, InputType,
-    agent_view::{AgentViewEntryOrigin, AgentViewState},
-};
 use crate::banner::{BannerEvent, DismissalType};
 use crate::context_chips::prompt::Prompt;
 use crate::editor::{AutosuggestionLocation, AutosuggestionType};
@@ -45,6 +44,11 @@ use crate::terminal::cli_agent_sessions::{
 };
 use crate::terminal::event::SshLoginStatus;
 use crate::terminal::view::load_ai_conversation::RestoredAIConversation;
+use {
+    crate::ai::blocklist::BlocklistAIHistoryModel, crate::ai::blocklist::InputConfig,
+    crate::ai::blocklist::agent_view::AgentViewEntryOrigin,
+    crate::ai::blocklist::agent_view::AgentViewState, input_classifier::InputType,
+};
 
 use crate::terminal::CLIAgent;
 use crate::terminal::model::ansi::{self, InitShellValue};

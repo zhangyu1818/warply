@@ -1,6 +1,7 @@
 use pathfinder_color::ColorU;
 use pathfinder_geometry::vector::vec2f;
 use regex_automata::hybrid::BuildError;
+use warp_core::ui::theme::color::internal_colors;
 use warp_editor::editor::NavigationKey;
 use warpui::FocusContext;
 use warpui::elements::{Align, Dash};
@@ -16,18 +17,15 @@ use warpui::{
     presenter::ChildView,
 };
 
-use crate::terminal::model::terminal_model::BlockIndex;
-use crate::{
-    appearance::Appearance,
-    editor::{
-        EditOrigin, EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys,
-        SingleLineEditorOptions, TextOptions, ValidInputType,
-    },
-    themes::theme::Fill,
-    ui_components::{blended_colors, icons::Icon},
+use warp_terminal::model::BlockIndex;
+use {
+    crate::editor::EditOrigin, crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::PropagateAndNoOpNavigationKeys, crate::editor::SingleLineEditorOptions,
+    crate::editor::TextOptions, crate::editor::ValidInputType,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons::Icon, warp_core::ui::theme::Fill,
 };
 
-use super::model::find::{FindConfig, RegexDFAs};
+use regex_dfas::{FindConfig, RegexDFAs};
 
 const FILTER_BLOCK_PLACEHOLDER_TEXT: &str = "Filter block output";
 
@@ -625,7 +623,7 @@ impl View for BlockFilterEditor {
                 let context_line_icon = ConstrainedBox::new(
                     Icon::DistributeSpacingVertical
                         .to_warpui_icon(
-                            blended_colors::text_main(
+                            internal_colors::text_main(
                                 appearance.theme(),
                                 appearance.theme().background(),
                             )

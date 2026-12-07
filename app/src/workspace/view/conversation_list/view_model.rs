@@ -1,7 +1,7 @@
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::agent_conversations_model::{
     AgentConversationEntry, AgentConversationsModel, AgentConversationsModelEvent,
 };
+use ai_types::AIConversationId;
 use fuzzy_match::match_indices_case_insensitive;
 use warpui::{AppContext, Entity, ModelContext, ModelHandle, SingletonEntity};
 

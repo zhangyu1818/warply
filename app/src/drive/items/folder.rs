@@ -1,18 +1,13 @@
 use warpui::{AppContext, Element};
 
-use crate::{
-    appearance::Appearance,
-    cloud_object::CloudObjectMetadata,
-    drive::{
-        CloudObjectTypeAndId, DriveObjectType, cloud_object_styling::local_object_icon_color,
-        folders::CloudFolder,
-    },
-    themes::theme::Fill,
-    ui_components::icons::Icon,
+use {
+    crate::cloud_object::CloudObjectMetadata, crate::drive::CloudObjectTypeAndId,
+    crate::drive::DriveObjectType, crate::drive::cloud_object_styling::local_object_icon_color,
+    crate::drive::folders::CloudFolder, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons::Icon, warp_core::ui::theme::Fill,
 };
 
 use super::{LocalObjectItem, LocalObjectItemId};
-
 #[derive(Clone)]
 pub struct LocalObjectFolder {
     id: CloudObjectTypeAndId,

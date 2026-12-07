@@ -14,11 +14,10 @@ use warpui::{
     },
 };
 
-use crate::{
-    appearance::Appearance,
-    menu::{self, Menu, MenuItemFields},
-    themes::theme::Fill,
-    ui_components::{buttons::icon_button, icons::Icon},
+use {
+    crate::menu, crate::menu::Menu, crate::menu::MenuItemFields,
+    crate::ui_components::buttons::icon_button, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons::Icon, warp_core::ui::theme::Fill,
 };
 
 use super::{

@@ -5,10 +5,10 @@ pub mod workflows;
 
 use std::fmt;
 
-use crate::{
-    cloud_object::{GenericStringObjectFormat, ObjectIdType, ObjectType},
-    object_ids::{HashedSqliteId, ObjectUid, SyncId},
-    ui_components::icons::Icon,
+use {
+    crate::cloud_object::GenericStringObjectFormat, crate::cloud_object::ObjectIdType,
+    crate::cloud_object::ObjectType, crate::object_ids::HashedSqliteId,
+    crate::object_ids::ObjectUid, crate::object_ids::SyncId, warp_core::ui::icons::Icon,
 };
 
 #[derive(Copy, Clone, Debug)]

@@ -2,12 +2,12 @@ pub mod header;
 pub mod header_content;
 
 use crate::pane_group::pane::ActionOrigin;
-use crate::{
-    appearance::Appearance,
-    pane_group::{Direction, SplitPaneState, TabBarHoverIndex},
-    settings::{PaneSettings, PaneSettingsChangedEvent},
-};
 use pathfinder_geometry::rect::RectF;
+use {
+    crate::pane_group::Direction, crate::pane_group::SplitPaneState,
+    crate::pane_group::TabBarHoverIndex, crate::settings::PaneSettings,
+    crate::settings::PaneSettingsChangedEvent, warp_core::ui::appearance::Appearance,
+};
 
 use super::{
     BackingView, PaneConfiguration, PaneConfigurationEvent, PaneId, PaneStack, PaneStackEvent,

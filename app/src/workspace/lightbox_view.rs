@@ -8,9 +8,8 @@ use warpui::keymap::{FixedBinding, Keystroke};
 use warpui::prelude::*;
 use warpui::{AppContext, BlurContext, Element, Entity, SingletonEntity, View, ViewContext};
 
-use crate::appearance::Appearance;
-
 pub use lightbox::LightboxImage;
+use warp_core::ui::appearance::Appearance;
 
 pub fn init(app: &mut AppContext) {
     use warpui::keymap::macros::*;

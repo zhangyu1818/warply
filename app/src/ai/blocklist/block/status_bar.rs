@@ -18,35 +18,6 @@ use crate::{
     },
 };
 
-use crate::{
-    BlocklistAIHistoryModel,
-    ai::{
-        acp::model::AcpAgentModel,
-        agent::{
-            AIAgentExchangeId, AIAgentOutput, AIAgentOutputMessageType, CancellationReason,
-            OutputModelInfo, SummarizationType, conversation::AIConversationId,
-        },
-        blocklist::{
-            BlocklistAIActionEvent, BlocklistAIActionModel, BlocklistAIContextEvent,
-            BlocklistAIContextModel, BlocklistAIController, BlocklistAIHistoryEvent,
-            BlocklistAIInputEvent, BlocklistAIInputModel, QueuedQueryEvent, QueuedQueryModel,
-            ResponseStreamId,
-            agent_view::shortcuts::AgentShortcutViewModel,
-            model::AIBlockModelHelper,
-            summarization_cancel_dialog::{
-                self, SummarizationCancelDialog, SummarizationCancelDialogEvent,
-            },
-        },
-    },
-    settings::InputModeSettings,
-    settings_view::keybindings::KeybindingChangedNotifier,
-    terminal::{
-        CANCEL_COMMAND_KEYBINDING, TOGGLE_QUEUE_NEXT_PROMPT_KEYBINDING, TerminalModel,
-        model::block::LONG_RUNNING_COMMAND_DURATION_MS,
-        model_events::{ModelEvent, ModelEventDispatcher},
-    },
-    util::bindings::keybinding_name_to_keystroke,
-};
 use instant::Instant;
 use parking_lot::FairMutex;
 use pathfinder_color::ColorU;
@@ -61,6 +32,30 @@ use warpui::{
     presenter::ChildView,
 };
 use warpui::{TypedActionView, r#async::Timer};
+use {
+    crate::BlocklistAIHistoryModel, crate::ai::acp::model::AcpAgentModel,
+    crate::ai::agent::AIAgentExchangeId, crate::ai::agent::AIAgentOutput,
+    crate::ai::agent::AIAgentOutputMessageType, crate::ai::agent::CancellationReason,
+    crate::ai::agent::OutputModelInfo, crate::ai::agent::SummarizationType,
+    crate::ai::blocklist::BlocklistAIActionEvent, crate::ai::blocklist::BlocklistAIActionModel,
+    crate::ai::blocklist::BlocklistAIContextEvent, crate::ai::blocklist::BlocklistAIContextModel,
+    crate::ai::blocklist::BlocklistAIController, crate::ai::blocklist::BlocklistAIHistoryEvent,
+    crate::ai::blocklist::BlocklistAIInputEvent, crate::ai::blocklist::BlocklistAIInputModel,
+    crate::ai::blocklist::QueuedQueryEvent, crate::ai::blocklist::QueuedQueryModel,
+    crate::ai::blocklist::ResponseStreamId,
+    crate::ai::blocklist::agent_view::shortcuts::AgentShortcutViewModel,
+    crate::ai::blocklist::model::AIBlockModelHelper,
+    crate::ai::blocklist::summarization_cancel_dialog,
+    crate::ai::blocklist::summarization_cancel_dialog::SummarizationCancelDialog,
+    crate::ai::blocklist::summarization_cancel_dialog::SummarizationCancelDialogEvent,
+    crate::settings::InputModeSettings,
+    crate::settings_view::keybindings::KeybindingChangedNotifier,
+    crate::terminal::CANCEL_COMMAND_KEYBINDING,
+    crate::terminal::TOGGLE_QUEUE_NEXT_PROMPT_KEYBINDING, crate::terminal::TerminalModel,
+    crate::terminal::model::block::LONG_RUNNING_COMMAND_DURATION_MS,
+    crate::terminal::model_events::ModelEvent, crate::terminal::model_events::ModelEventDispatcher,
+    crate::util::bindings::keybinding_name_to_keystroke, ai_types::AIConversationId,
+};
 
 pub fn init(app: &mut AppContext) {
     summarization_cancel_dialog::init(app);

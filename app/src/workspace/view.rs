@@ -25,20 +25,13 @@ use crate::ai::blocklist::agent_view::{
 use crate::ai::blocklist::history_model::RestoredConversationData;
 #[cfg(feature = "local_fs")]
 use crate::ai::conversation_utils;
-use crate::ai::document::ai_document_model::{AIDocumentId, AIDocumentModel};
 use crate::ai::execution_context::AiExecutionContext;
 use crate::ai::persisted_workspace::PersistedWorkspace;
-use crate::ai::{
-    agent::conversation::AIConversationId,
-    blocklist::inline_action::code_diff_view::CodeDiffView,
-    facts::{AIFactManager, AIFactView, AIFactViewEvent, view::AIFactPage},
-};
 use crate::app_state::{
     LeafContents, LeafSnapshot, LeftPanelDisplayedTab, LeftPanelSnapshot, PaneNodeSnapshot,
     PaneUuid, RightPanelSnapshot, SettingsPaneSnapshot, TabGroupSnapshot, TabSnapshot,
     TerminalPaneSnapshot, WindowSnapshot, WorkflowPaneSnapshot,
 };
-use crate::code::buffer_location::{FileLocation, LocalOrRemotePath};
 use crate::code_review::GlobalCodeReviewModel;
 use crate::code_review::diff_state::DiffStateModel;
 use crate::coding_panel_enablement_state::CodingPanelEnablementState;
@@ -65,6 +58,16 @@ use crate::workspace::view::left_panel::{
     LeftPanelAction, LeftPanelEvent, LeftPanelView, ToolPanelView,
 };
 use crate::workspace::view::right_panel::{RightPanelEvent, RightPanelView};
+use {
+    crate::ai::blocklist::inline_action::code_diff_view::CodeDiffView,
+    crate::ai::facts::AIFactManager, crate::ai::facts::AIFactView,
+    crate::ai::facts::AIFactViewEvent, crate::ai::facts::view::AIFactPage,
+    ai_types::AIConversationId,
+};
+use {crate::ai::document::ai_document_model::AIDocumentModel, ai::document::AIDocumentId};
+use {
+    crate::code::buffer_location::FileLocation, warp_util::local_or_remote_path::LocalOrRemotePath,
+};
 
 use crate::ui_components::window_focus_dimming::WindowFocusDimming;
 #[cfg(feature = "local_fs")]
@@ -122,7 +125,6 @@ use crate::env_vars::{
     manager::{EnvVarCollectionManager, EnvVarCollectionSource},
 };
 
-use crate::appearance::{Appearance, AppearanceManager};
 use crate::banner::BannerState;
 use crate::cloud_object::toast_message::LocalObjectToastMessage;
 use crate::cloud_object::{CloudObject, GenericStringObjectFormat, JsonObjectType, ObjectType};
@@ -138,10 +140,11 @@ use crate::pane_group::{
     self, AnyPaneContent, CodeDiffPane, CodePane, Direction, NewTerminalOptions, PanesLayout,
     TabBarHoverIndex,
 };
-use crate::remote_server::manager::RemoteServerManager;
-#[cfg(feature = "local_fs")]
-use crate::remote_server::manager::RemoteServerManagerEvent;
 use crate::terminal::keys_settings::KeysSettings;
+use ::remote_server::manager::RemoteServerManager;
+#[cfg(feature = "local_fs")]
+use remote_server::manager::RemoteServerManagerEvent;
+use {crate::appearance::AppearanceManager, warp_core::ui::appearance::Appearance};
 
 use crate::ai::blocklist::agent_view::editor::{AgentToolbarEditorEvent, AgentToolbarEditorModal};
 use crate::cloud_object::update_manager::{ObjectOperation, UpdateManager, UpdateManagerEvent};
@@ -175,7 +178,6 @@ use crate::terminal::input::{EXTERNAL_ALT_C_BINDING_CONTEXT, Input, MenuPosition
 #[cfg(feature = "local_tty")]
 use crate::terminal::local_tty::docker_sandbox::resolve_sbx_path_from_user_shell;
 use crate::terminal::model::blockgrid::BlockGrid;
-use crate::terminal::model::escape_sequences::C0;
 #[cfg(feature = "local_fs")]
 use crate::terminal::model::session::Session;
 use crate::terminal::resizable_data::{
@@ -187,22 +189,21 @@ use crate::terminal::session_settings::{
     WorkingDirectoryMode,
 };
 use crate::terminal::settings::{SpacingMode, TerminalSettings};
-use crate::terminal::shell::ShellType;
 #[cfg(feature = "local_tty")]
 use crate::terminal::view::docker_sandbox::DEFAULT_DOCKER_SANDBOX_BASE_IMAGE;
 use crate::terminal::{self, SizeInfo, TerminalView};
 use crate::ui_events::LaunchConfigUiLocation;
 use crate::updater::{UpdaterStatus, WarplyUpdater};
 use ::settings::{Setting, ToggleableSetting};
-use warp_core::{SessionId, features::FeatureFlag};
+use warp_terminal::model::escape_sequences::C0;
+use warp_terminal::shell::ShellType;
+use {warp_core::session_id::SessionId, warp_features::FeatureFlag};
 
 use crate::GlobalResourceHandles;
-use crate::search::{self, QueryFilter};
 use crate::terminal::view::{
     NOTIFICATIONS_TROUBLESHOOT_URL, SyncEvent, SyncInputType, TerminalAction,
 };
 use crate::terminal::{BlockListSettings, TerminalModel};
-use crate::themes::theme::{AnsiColorIdentifier, RespectSystemTheme, ThemeKind};
 use crate::themes::theme_chooser::{ThemeChooser, ThemeChooserEvent, ThemeChooserMode};
 use crate::themes::theme_creator_modal::{ThemeCreatorModal, ThemeCreatorModalEvent};
 use crate::themes::theme_deletion_modal::{ThemeDeletionModal, ThemeDeletionModalEvent};
@@ -229,6 +230,11 @@ use crate::workspace::action::CommandSearchOptions;
 use crate::workspace::sync_inputs::SyncedInputState;
 use crate::workspace::toast_stack::{
     ToastStack as WorkspaceToastStack, ToastStackEvent as WorkspaceToastStackEvent,
+};
+use crate::{search, search::data_source::QueryFilter};
+use {
+    crate::themes::theme::RespectSystemTheme, crate::themes::theme::ThemeKind,
+    warp_core::ui::theme::AnsiColorIdentifier,
 };
 
 use instant::Instant;
@@ -258,7 +264,7 @@ use warpui::ui_components::button::Button;
 use warpui::windowing::{StateEvent, WindowManager, state::ApplicationStage};
 use warpui::{elements::MouseStateHandle, fonts::Properties};
 
-use crate::channel::ChannelState;
+use warp_core::channel::ChannelState;
 
 use crate::ai::blocklist::{
     BlocklistAIHistoryEvent, PendingAttachment, PendingQueryState, SerializedBlockListItem,
@@ -313,7 +319,6 @@ use crate::tab::{
     uses_vertical_tabs,
 };
 use crate::terminal::view::ssh_file_upload::FileUploadId;
-use crate::ui_components::icons;
 use crate::ui_events::PaletteSource;
 use command::blocking::Command;
 use lazy_static::lazy_static;
@@ -325,6 +330,7 @@ use std::path::PathBuf;
 use std::process;
 use std::sync::mpsc;
 use std::{cmp::Ordering, sync::Arc};
+use warp_core::ui::icons;
 use warp_core::ui::theme::{AnsiColors, Fill, color::internal_colors};
 use warp_core::ui::{Icon, color::coloru_with_opacity};
 use warp_editor::editor::NavigationKey;
@@ -379,7 +385,6 @@ fn workspace_file_target_route(target: &FileTarget) -> WorkspaceFileTargetRoute 
         FileTarget::SystemGeneric => WorkspaceFileTargetRoute::SystemGeneric,
     }
 }
-
 /// The padding that should be applied to the workspace as a whole.
 pub const WORKSPACE_PADDING: f32 = 1.0;
 
@@ -11909,7 +11914,7 @@ impl Workspace {
 
     fn show_command_search(
         &mut self,
-        query_filter: Option<search::QueryFilter>,
+        query_filter: Option<search::data_source::QueryFilter>,
         init_content: &InitContent,
         ctx: &mut ViewContext<Self>,
     ) {
@@ -11974,7 +11979,9 @@ impl Workspace {
             });
 
             let tip = match query_filter {
-                Some(search::QueryFilter::History) => Tip::Action(TipAction::HistorySearch),
+                Some(search::data_source::QueryFilter::History) => {
+                    Tip::Action(TipAction::HistorySearch)
+                }
                 _ => Tip::Action(TipAction::CommandSearch),
             };
 

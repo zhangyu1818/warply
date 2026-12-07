@@ -4,7 +4,7 @@ use std::{collections::HashMap, path::PathBuf};
 use chrono::Utc;
 use warpui::{Entity, ModelContext, SingletonEntity};
 
-use crate::persistence::{ModelEvent, model::Project};
+use {crate::persistence::ModelEvent, persistence::model::Project};
 
 #[derive(Debug)]
 pub enum ProjectEvent {

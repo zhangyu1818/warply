@@ -8,11 +8,10 @@ use warpui::{
     ui_components::components::UiComponent as _,
 };
 
-use crate::{
-    appearance::Appearance,
-    settings::{FontSettings, derived_notebook_font_size},
-    themes::theme::Fill,
-    ui_components::{buttons::icon_button, icons::Icon},
+use {
+    crate::settings::FontSettings, crate::settings::derived_notebook_font_size,
+    crate::ui_components::buttons::icon_button, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons::Icon, warp_core::ui::theme::Fill,
 };
 
 use warpui::{

@@ -1,24 +1,3 @@
-use crate::{
-    appearance::Appearance,
-    features::FeatureFlag,
-    settings::{AppEditorSettings, InputModeSettings},
-    terminal::{
-        block_list_settings::BlockListSettings,
-        block_list_viewport::InputMode,
-        input::{
-            InputDropTargetData,
-            common::{
-                add_command_xray_overlay, add_input_suggestions_overlays, add_voltron_overlay,
-                add_workflow_info_overlay, should_show_terminal_input_message_bar,
-                wrap_input_with_terminal_padding_and_focus_handler,
-            },
-            get_input_box_top_border_width,
-        },
-        settings::{SpacingMode, TerminalSettings},
-        view::TerminalAction,
-        warpify::render::{render_subshell_flag, render_subshell_flag_pole},
-    },
-};
 use pathfinder_geometry::vector::vec2f;
 use settings::Setting;
 use warpui::{
@@ -28,6 +7,22 @@ use warpui::{
         Hoverable, OffsetPositioning, ParentAnchor, ParentElement, ParentOffsetBounds,
         SavePosition, Stack,
     },
+};
+use {
+    crate::settings::AppEditorSettings, crate::settings::InputModeSettings,
+    crate::terminal::block_list_settings::BlockListSettings,
+    crate::terminal::block_list_viewport::InputMode, crate::terminal::input::InputDropTargetData,
+    crate::terminal::input::common::add_command_xray_overlay,
+    crate::terminal::input::common::add_input_suggestions_overlays,
+    crate::terminal::input::common::add_voltron_overlay,
+    crate::terminal::input::common::add_workflow_info_overlay,
+    crate::terminal::input::common::should_show_terminal_input_message_bar,
+    crate::terminal::input::common::wrap_input_with_terminal_padding_and_focus_handler,
+    crate::terminal::input::get_input_box_top_border_width, crate::terminal::settings::SpacingMode,
+    crate::terminal::settings::TerminalSettings, crate::terminal::view::TerminalAction,
+    crate::terminal::warpify::render::render_subshell_flag,
+    crate::terminal::warpify::render::render_subshell_flag_pole,
+    warp_core::ui::appearance::Appearance, warp_features::FeatureFlag,
 };
 
 use super::{Input, SubshellRenderState, should_render_prompt_using_editor_decorator_elements};

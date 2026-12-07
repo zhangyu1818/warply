@@ -20,17 +20,13 @@ use warpui::{
     },
 };
 
-use crate::{
-    editor::{
-        EditorOptions, EditorView, EnterSettings, Event as EditorEvent, InteractionState,
-        PropagateAndNoOpNavigationKeys, TextOptions,
-    },
-    object_ids::SyncId,
-    ui_components::{
-        buttons::{highlight, icon_button},
-        icons::{self, Icon},
-    },
-    workflows::workflow::ArgumentType,
+use {
+    crate::editor::EditorOptions, crate::editor::EditorView, crate::editor::EnterSettings,
+    crate::editor::Event as EditorEvent, crate::editor::InteractionState,
+    crate::editor::PropagateAndNoOpNavigationKeys, crate::editor::TextOptions,
+    crate::object_ids::SyncId, crate::ui_components::buttons::highlight,
+    crate::ui_components::buttons::icon_button, crate::workflows::workflow::ArgumentType,
+    warp_core::ui::icons, warp_core::ui::icons::Icon,
 };
 
 use warpui::platform::Cursor;

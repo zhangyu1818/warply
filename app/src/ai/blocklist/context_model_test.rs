@@ -18,7 +18,7 @@ use crate::ai::blocklist::agent_view::{AgentViewController, EphemeralMessageMode
 use crate::terminal::color::{self, Colors};
 use crate::terminal::event_listener::ChannelEventListener;
 use crate::terminal::model::test_utils::block_size;
-use crate::terminal::model::{BlockId, TerminalModel};
+use {crate::terminal::model::TerminalModel, warp_terminal::model::BlockId};
 
 impl BlocklistAIContextModel {
     pub(crate) fn append_pending_attachments_for_test(

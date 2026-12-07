@@ -13,13 +13,13 @@ use warpui::{
     },
 };
 
-use crate::{
-    AppContext, Appearance, SingletonEntity,
-    env_vars::{
-        active_env_var_collection_data::TrashStatus,
-        view::env_var_collection::{EnvVarCollectionAction, EnvVarCollectionView},
-    },
-    ui_components::{breadcrumb::BreadcrumbState, buttons::icon_button, icons::Icon},
+use {
+    crate::AppContext, crate::Appearance, crate::SingletonEntity,
+    crate::env_vars::active_env_var_collection_data::TrashStatus,
+    crate::env_vars::view::env_var_collection::EnvVarCollectionAction,
+    crate::env_vars::view::env_var_collection::EnvVarCollectionView,
+    crate::ui_components::breadcrumb::BreadcrumbState, crate::ui_components::buttons::icon_button,
+    warp_core::ui::icons::Icon,
 };
 
 const VARIABLE_DIVIDER_HEIGHT: f32 = 2.;

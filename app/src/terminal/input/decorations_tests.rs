@@ -1,20 +1,14 @@
 use warpui::{App, text_layout::TextStyle};
 
-use crate::{
-    appearance::Appearance,
-    terminal::{
-        input::{
-            decorations::InputBackgroundJobOptions,
-            tests::{
-                add_window_with_bootstrapped_terminal, initialize_app,
-                simulate_directory_for_completion,
-            },
-        },
-        model::session::SessionInfo,
-    },
-    themes::theme::AnsiColorIdentifier,
-};
 use warp_completer::completer::SuggestionTypeName;
+use {
+    crate::terminal::input::decorations::InputBackgroundJobOptions,
+    crate::terminal::input::tests::add_window_with_bootstrapped_terminal,
+    crate::terminal::input::tests::initialize_app,
+    crate::terminal::input::tests::simulate_directory_for_completion,
+    crate::terminal::model::session::SessionInfo, warp_core::ui::appearance::Appearance,
+    warp_core::ui::theme::AnsiColorIdentifier,
+};
 
 #[test]
 fn test_decorations_with_multibyte_chars() {

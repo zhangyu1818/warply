@@ -15,8 +15,8 @@ pub mod workflow;
 pub mod workflow_enum;
 pub mod workflow_view;
 
-use crate::appearance::Appearance;
 use crate::cloud_object::{CloudModelType, GenericCloudObject, ObjectType, SerializedModel};
+use warp_core::ui::appearance::Appearance;
 
 use crate::drive::CloudObjectTypeAndId;
 use crate::drive::items::LocalObjectItem;

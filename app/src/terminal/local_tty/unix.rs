@@ -11,7 +11,7 @@ use crate::terminal::local_tty::shell::{
     DirectShellStarter, ShellStarter, extra_path_entries, ssh_socket_dir,
 };
 use crate::terminal::model::session::command_executor::shell_escape_single_quotes;
-use crate::terminal::shell::ShellType;
+use warp_terminal::shell::ShellType;
 
 use itertools::Itertools;
 

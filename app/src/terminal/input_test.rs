@@ -1,4 +1,9 @@
+use crate::search::slash_command_menu::static_commands::commands;
+use crate::terminal::event::{BlockCompletedEvent, BlockType, UserBlockCompleted};
 use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
+use std::time::Duration;
+use warp_terminal::model::BlockId;
 
 use super::*;
 use crate::ai::acp::model::{AcpAgentModel, AcpAgentState};
@@ -30,7 +35,7 @@ use crate::cloud_object::update_manager::UpdateManager;
 use crate::editor::{EditorAction, TextStyleOperation};
 use crate::http_api::HttpApiProvider;
 use crate::input_suggestions::{HistoryOrder, Item};
-use crate::remote_server::manager::RemoteServerManager;
+use remote_server::manager::RemoteServerManager;
 
 use crate::settings::import::model::ImportedConfigModel;
 use crate::settings::{AliasExpansionSettings, AppEditorSettings, InputBoxType, InputSettings};
@@ -50,24 +55,18 @@ use crate::terminal::model::grid::Dimensions as _;
 use crate::terminal::model::index::Side;
 use crate::terminal::model::session::command_executor::CommandExecutor;
 use crate::terminal::model::session::{BootstrapSessionType, SessionInfo};
-use crate::terminal::model::terminal_model::BlockIndex;
 use crate::terminal::model_events::ModelEvent;
 use chrono::Local;
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use warp_terminal::model::BlockIndex;
 use warpui::text::SelectionType;
 
-use crate::terminal::shell::{Shell, ShellType};
 use crate::terminal::view::Event as TerminalViewEvent;
 use crate::test_util::assert_eventually;
 use crate::test_util::settings::initialize_settings_for_tests;
-use crate::themes::theme::AnsiColorIdentifier;
 use crate::workspace::{ActiveSession, ToastStack, WorkspaceRegistry};
-use crate::{
-    editor::{DisplayPoint, Point},
-    terminal::TerminalView,
-};
 use fuzzy_match::FuzzyMatchResult;
 use smol_str::SmolStr;
 use warp_completer::completer::{
@@ -75,6 +74,9 @@ use warp_completer::completer::{
     SuggestionResults, SuggestionType,
 };
 use warp_completer::meta::Span;
+use warp_core::ui::theme::AnsiColorIdentifier;
+use warp_terminal::shell::{Shell, ShellType};
+use {crate::editor::DisplayPoint, crate::terminal::TerminalView, warpui::text::point::Point};
 
 use unindent::Unindent;
 
@@ -6943,7 +6945,7 @@ fn test_acp_history_updates_render_in_terminal_ai_block() {
                 stream_id: response_stream_id.clone(),
                 conversation_id,
                 terminal_view_id,
-                model_id: crate::ai::llms::LLMId::from("local-test-model"),
+                model_id: ai::llm_id::LLMId::from("local-test-model"),
                 display_name: "local-test-model".to_string(),
             };
             history.append_local_text_delta_to_response_stream(&acp_target, "你好，", ctx);
@@ -7337,7 +7339,7 @@ fn open_rich_input_for_terminal(terminal: &ViewHandle<TerminalView>, app: &mut A
                 view_id,
                 CLIAgentInputEntrypoint::CtrlG,
                 crate::ai::blocklist::InputConfig {
-                    input_type: crate::ai::blocklist::InputType::AI,
+                    input_type: input_classifier::InputType::AI,
                     is_locked: true,
                 },
                 false,

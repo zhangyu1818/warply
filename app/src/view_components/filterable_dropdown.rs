@@ -2,15 +2,6 @@ use super::dropdown::{
     DROPDOWN_PADDING, DropdownAction, DropdownItem, MenuHeaderTextFormatter, TOP_MENU_BAR_HEIGHT,
     TOP_MENU_BAR_MAX_WIDTH,
 };
-use crate::{
-    appearance::Appearance,
-    editor::{
-        EditorView, Event as EditorEvent, PropagateAndNoOpNavigationKeys, SingleLineEditorOptions,
-        TextOptions,
-    },
-    menu::{Event as MenuEvent, Menu, MenuItem, MenuVariant},
-    ui_components::icons,
-};
 use warp_editor::editor::NavigationKey;
 use warpui::{
     Action, AppContext, BlurContext, Entity, FocusContext, SingletonEntity, TypedActionView, View,
@@ -26,6 +17,13 @@ use warpui::{
         button::{ButtonVariant, TextAndIcon, TextAndIconAlignment},
         components::{Coords, UiComponent, UiComponentStyles},
     },
+};
+use {
+    crate::editor::EditorView, crate::editor::Event as EditorEvent,
+    crate::editor::PropagateAndNoOpNavigationKeys, crate::editor::SingleLineEditorOptions,
+    crate::editor::TextOptions, crate::menu::Event as MenuEvent, crate::menu::Menu,
+    crate::menu::MenuItem, crate::menu::MenuVariant, warp_core::ui::appearance::Appearance,
+    warp_core::ui::icons,
 };
 
 const EMPTY_DROPDOWN_HEIGHT: f32 = 50.0;

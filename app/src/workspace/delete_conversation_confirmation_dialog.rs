@@ -10,13 +10,13 @@ use warpui::{
     ui_components::components::{UiComponent, UiComponentStyles},
 };
 
-use crate::{
-    ai::agent::conversation::AIConversationId,
-    appearance::Appearance,
-    ui_components::dialog::{Dialog, dialog_styles},
-    view_components::action_button::{
-        ActionButton, DangerPrimaryTheme, KeystrokeSource, NakedTheme,
-    },
+use {
+    crate::ui_components::dialog::Dialog, crate::ui_components::dialog::dialog_styles,
+    crate::view_components::action_button::ActionButton,
+    crate::view_components::action_button::DangerPrimaryTheme,
+    crate::view_components::action_button::KeystrokeSource,
+    crate::view_components::action_button::NakedTheme, ai_types::AIConversationId,
+    warp_core::ui::appearance::Appearance,
 };
 
 pub fn init(app: &mut AppContext) {

@@ -7,18 +7,16 @@ use futures::channel::oneshot;
 use itertools::Itertools;
 use warpui::{Entity, EntityId, ModelContext, ModelHandle, SingletonEntity};
 
-use crate::{
-    ai::{
-        agent::{
-            AIAgentAction, AIAgentActionId, AIAgentActionResultType, AIAgentActionType,
-            SearchCodebaseFailureReason, SearchCodebaseRequest, SearchCodebaseResult,
-        },
-        blocklist::BlocklistAIPermissions,
-        get_relevant_files::controller::{
-            GetRelevantFilesController, GetRelevantFilesControllerEvent, GetRelevantFilesError,
-        },
-    },
-    terminal::model::session::active_session::ActiveSession,
+use {
+    crate::ai::agent::AIAgentAction, crate::ai::blocklist::BlocklistAIPermissions,
+    crate::ai::get_relevant_files::controller::GetRelevantFilesController,
+    crate::ai::get_relevant_files::controller::GetRelevantFilesControllerEvent,
+    crate::ai::get_relevant_files::controller::GetRelevantFilesError,
+    crate::terminal::model::session::active_session::ActiveSession,
+    ai::agent::action::AIAgentActionType, ai::agent::action::SearchCodebaseRequest,
+    ai::agent::action_result::AIAgentActionResultType,
+    ai::agent::action_result::SearchCodebaseFailureReason,
+    ai::agent::action_result::SearchCodebaseResult, ai_types::AIAgentActionId,
 };
 
 use super::{ActionExecution, AnyActionExecution, ExecuteActionInput, read_local_file_context};

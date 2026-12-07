@@ -146,19 +146,19 @@ use warpui::{
 
 use crate::code::footer::{CodeFooterView, CodeFooterViewEvent};
 use crate::settings::{AISettings, CodeSettings};
-use crate::ui_components::{
-    blended_colors::{neutral_2, neutral_3},
-    icons::Icon,
-};
 use crate::view_components::action_button::TooltipAlignment;
+use warp_core::ui::{
+    icons::Icon, theme::color::internal_colors::neutral_2, theme::color::internal_colors::neutral_3,
+};
 #[cfg(feature = "local_fs")]
-use crate::{
-    appearance::Appearance,
-    code::editor::{add_color, remove_color},
-    code_review::diff_selector::{DiffSelector, DiffSelectorEvent, DiffTarget},
-    editor::InteractionState,
-    pane_group::pane::{BackingView, PaneEvent, view},
-    themes::theme::WarpTheme,
+use {
+    crate::code::editor::add_color, crate::code::editor::remove_color,
+    crate::code_review::diff_selector::DiffSelector,
+    crate::code_review::diff_selector::DiffSelectorEvent,
+    crate::code_review::diff_selector::DiffTarget, crate::editor::InteractionState,
+    crate::pane_group::pane::BackingView, crate::pane_group::pane::PaneEvent,
+    crate::pane_group::pane::view, warp_core::ui::appearance::Appearance,
+    warp_core::ui::theme::WarpTheme,
 };
 
 use vec1::Vec1;
@@ -172,7 +172,6 @@ use super::{
     file_invalidation_queue::FileInvalidationTask,
     git_dialog::{GitDialog, GitDialogEvent, GitDialogKind},
 };
-use crate::code::buffer_location::LocalOrRemotePath;
 use crate::code::{ShowCommentEditorProvider, ShowFindReferencesCard};
 use crate::code_review::comments::CommentId;
 use crate::ui_components::render_file_search_row::{FileSearchRowOptions, render_file_search_row};
@@ -183,6 +182,7 @@ use warp_editor::{
     content::buffer::{AutoScrollBehavior, InitialBufferState, SelectionOffsets},
     render::{element::VerticalExpansionBehavior, model::LineCount},
 };
+use warp_util::local_or_remote_path::LocalOrRemotePath;
 use warp_util::{
     content_version::ContentVersion, path::LineAndColumnArg, standardized_path::StandardizedPath,
 };

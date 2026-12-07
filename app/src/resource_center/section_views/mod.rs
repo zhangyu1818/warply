@@ -1,8 +1,4 @@
 pub mod feature_section;
-use crate::{
-    appearance::Appearance,
-    resource_center::{TipAction, section_views::feature_section::FeatureSection},
-};
 pub use feature_section::FeatureSectionView;
 use warpui::{
     AppContext,
@@ -12,6 +8,11 @@ use warpui::{
     },
     platform::Cursor,
     ui_components::components::{UiComponent, UiComponentStyles},
+};
+use {
+    crate::resource_center::TipAction,
+    crate::resource_center::section_views::feature_section::FeatureSection,
+    warp_core::ui::appearance::Appearance,
 };
 
 pub const HEADER_FONT_SIZE: f32 = 16.;

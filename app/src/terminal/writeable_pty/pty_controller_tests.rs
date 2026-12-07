@@ -2,7 +2,7 @@ use crate::terminal::color::List;
 use crate::terminal::event::UserBlockCompleted;
 use crate::terminal::event_listener::ChannelEventListener;
 use crate::terminal::model::block::{BlockSize, SerializedBlock};
-use crate::terminal::shell::ShellType;
+use warp_terminal::shell::ShellType;
 use crate::terminal::BlockPadding;
 use crate::theme::WarpTheme;
 
@@ -119,10 +119,12 @@ fn test_pty_controller_updates_block_list_when_writing_in_band_command() {
     assert!(controller.write_in_band_command("echo foo", &shell).is_ok());
     controller.flush_pty_writes();
 
-    assert!(terminal_model
-        .lock()
-        .block_list()
-        .is_writing_or_executing_in_band_command());
+    assert!(
+        terminal_model
+            .lock()
+            .block_list()
+            .is_writing_or_executing_in_band_command()
+    );
 }
 
 #[test]

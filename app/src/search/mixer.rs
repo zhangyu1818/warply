@@ -1,6 +1,6 @@
+use super::data_source::QueryFilter;
 use super::data_source::{Query, QueryResult};
 use crate::debounce::debounce;
-use crate::search::QueryFilter;
 use async_channel::Sender;
 use async_trait::async_trait;
 use futures_util::stream::AbortHandle;
@@ -64,7 +64,6 @@ pub fn dedupe_score<T: Action + Clone>(original: Vec<QueryResult<T>>) -> Vec<Que
         .map(|(_, r)| r.clone())
         .collect()
 }
-
 /// A structure that combines results from various data sources to produce a
 /// single, ordered, heterogeneous list of search results.
 #[derive(Default)]

@@ -33,14 +33,12 @@ use warpui::{
     elements::{Border, Empty},
 };
 
-use crate::{
-    cloud_object::{CloudObject, model::persistence::CloudModel},
-    drive::{DriveObjectType, cloud_object_styling::local_object_icon_color},
-    object_ids::{HashableId, ToServerId},
-    ui_components::icons::Icon,
-    workflows::{SavedWorkflow, WorkflowId, workflow::Workflow},
+use {
+    crate::cloud_object::CloudObject, crate::cloud_object::model::persistence::CloudModel,
+    crate::drive::DriveObjectType, crate::drive::cloud_object_styling::local_object_icon_color,
+    crate::object_ids::HashableId, crate::object_ids::ToServerId, crate::workflows::SavedWorkflow,
+    crate::workflows::WorkflowId, crate::workflows::workflow::Workflow, warp_core::ui::icons::Icon,
 };
-
 // Spacing for the embedded workflow card.
 const EMBED_WORKFLOW_SPACING: BlockSpacing = BlockSpacing {
     margin: Margin::uniform(0.)

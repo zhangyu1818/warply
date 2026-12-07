@@ -16,11 +16,10 @@ use warpui::{
     },
 };
 
-use crate::{
-    ai::agent::{AIAgentExchangeId, conversation::AIConversationId},
-    appearance::Appearance,
-    ui_components::dialog::{Dialog, dialog_styles},
-    ui_components::icons::Icon,
+use {
+    crate::ai::agent::AIAgentExchangeId, crate::ui_components::dialog::Dialog,
+    crate::ui_components::dialog::dialog_styles, ai_types::AIConversationId,
+    warp_core::ui::appearance::Appearance, warp_core::ui::icons::Icon,
 };
 
 pub fn init(app: &mut AppContext) {

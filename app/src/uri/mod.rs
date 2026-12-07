@@ -15,14 +15,17 @@ use crate::{view_components::DismissibleToast, workspace::ToastStack};
 
 use crate::settings_view::{SettingsSection, settings_widget_deeplink_target};
 use crate::user_config::{load_launch_configs, load_tab_configs, tab_configs_dir};
-use crate::{ChannelState, OpenPath, quake_mode_window_id, quake_mode_window_is_open};
 use anyhow::{Result, anyhow};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::str::FromStr;
 use url::Url;
-use warp_core::{features::FeatureFlag, safe_info};
 use warpui::{SingletonEntity as _, TypedActionView};
+use {
+    crate::OpenPath, crate::quake_mode_window_id, crate::quake_mode_window_is_open,
+    warp_core::channel::ChannelState,
+};
+use {warp_core::safe_info, warp_features::FeatureFlag};
 
 use warpui::{AppContext, WindowId};
 

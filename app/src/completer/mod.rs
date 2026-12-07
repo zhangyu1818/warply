@@ -13,9 +13,9 @@ use warp_completer::completer::{
     GeneratorContext, PathCompletionContext, PathSeparators, TopLevelCommandCaseSensitivity,
 };
 use warp_completer::signatures::CommandRegistry;
-use warp_core::{features::FeatureFlag, safe_warn};
 use warp_util::path::{EscapeChar, ShellFamily};
 use warpui::{AppContext, SingletonEntity};
+use {warp_core::safe_warn, warp_features::FeatureFlag};
 
 use crate::terminal::model::session::{Session, SessionType};
 use crate::util::AsciiDebug;

@@ -9,11 +9,11 @@ use warpui::{
     ui_components::components::UiComponentStyles,
 };
 
-use crate::{
-    ai::persisted_workspace::{PersistedWorkspace, PersistedWorkspaceEvent},
-    appearance::Appearance,
-    tab_configs::PickerStyle,
-    view_components::{DropdownItem, FilterableDropdown},
+use {
+    crate::ai::persisted_workspace::PersistedWorkspace,
+    crate::ai::persisted_workspace::PersistedWorkspaceEvent, crate::tab_configs::PickerStyle,
+    crate::view_components::DropdownItem, crate::view_components::FilterableDropdown,
+    warp_core::ui::appearance::Appearance,
 };
 
 const DEFAULT_DROPDOWN_WIDTH: f32 = 380.;

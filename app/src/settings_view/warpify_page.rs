@@ -1,4 +1,5 @@
 use std::fmt::Display;
+use warp_core::ui::theme::color::internal_colors;
 
 use markdown_parser::{FormattedText, FormattedTextFragment, FormattedTextLine};
 use regex::Regex;
@@ -18,12 +19,10 @@ use warpui::{
 };
 
 use crate::terminal::warpify::settings::{SshExtensionInstallMode, WarpifySettingsChangedEvent};
-use crate::ui_components::blended_colors;
-use crate::{
-    appearance::Appearance,
-    settings::log_setting_result,
-    terminal::warpify::settings::WarpifySettings,
-    view_components::{SubmittableTextInput, SubmittableTextInputEvent},
+use {
+    crate::settings::log_setting_result, crate::terminal::warpify::settings::WarpifySettings,
+    crate::view_components::SubmittableTextInput,
+    crate::view_components::SubmittableTextInputEvent, warp_core::ui::appearance::Appearance,
 };
 
 use super::SettingsSection;
@@ -531,7 +530,7 @@ impl TitleWidget {
             CONTENT_FONT_SIZE,
             appearance.ui_font_family(),
             appearance.ui_font_family(),
-            blended_colors::text_sub(appearance.theme(), appearance.theme().surface_1()),
+            internal_colors::text_sub(appearance.theme(), appearance.theme().surface_1()),
             self.learn_more_highlight_index.clone(),
         )
         .with_hyperlink_font_color(appearance.theme().accent().into_solid())

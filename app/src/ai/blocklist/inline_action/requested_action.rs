@@ -42,7 +42,7 @@ use crate::ai::blocklist::inline_action::inline_action_header::{
     INLINE_ACTION_HEADER_VERTICAL_PADDING, INLINE_ACTION_HORIZONTAL_PADDING,
 };
 use crate::ai::blocklist::inline_action::inline_action_icons::icon_size;
-use crate::ui_components::blended_colors;
+use warp_core::ui::theme::color::internal_colors;
 
 const REQUESTED_ACTION_CANCEL_LABEL: &str = "Cancel";
 const REQUESTED_ACTION_RUN_LABEL: &str = "Run";
@@ -376,10 +376,10 @@ pub fn render_requested_action_body_text(
         appearance.monospace_font_size(),
         font_family,
         font_family,
-        blended_colors::text_main(theme, theme.background()),
+        internal_colors::text_main(theme, theme.background()),
         Default::default(),
     )
-    .with_color(blended_colors::text_main(theme, theme.background()))
+    .with_color(internal_colors::text_main(theme, theme.background()))
     .set_selectable(true)
 }
 
@@ -503,9 +503,9 @@ pub fn render_keyboard_shortcut_button(
     let theme = appearance.theme();
     Hoverable::new(mouse_state, |mouse_state| {
         let text_color = if mouse_state.is_hovered() {
-            blended_colors::accent(theme).into_solid()
+            internal_colors::accent(theme).into_solid()
         } else {
-            blended_colors::text_main(theme, theme.surface_1())
+            internal_colors::text_main(theme, theme.surface_1())
         };
 
         let mut shortcut_styles = UiComponentStyles {

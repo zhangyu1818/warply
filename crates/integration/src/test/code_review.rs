@@ -6,7 +6,6 @@ use std::{
 
 use command::blocking::Command;
 
-use warp::features::FeatureFlag;
 use warp::{
     integration_testing::{
         code_review::{
@@ -20,6 +19,7 @@ use warp::{
     },
     workspace::WorkspaceAction,
 };
+use warp_features::FeatureFlag;
 use warpui::{
     App, WindowId, async_assert,
     integration::{AssertionCallback, TestStep},

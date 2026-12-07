@@ -11,11 +11,10 @@ use diesel::{Connection, ExpressionMethods, QueryDsl, RunQueryDsl};
 use diesel_migrations::MigrationHarness;
 
 use super::upsert_ai_query_with_limit;
-use crate::ai::agent::conversation::AIConversationId;
 use crate::ai::agent::{AIAgentExchangeId, AIAgentInput, UserQueryMode};
 use crate::ai::blocklist::{AIQueryHistoryOutputStatus, PersistedAIInput, PersistedAIInputType};
-use crate::ai::llms::LLMId;
-
+use ai::llm_id::LLMId;
+use ai_types::AIConversationId;
 /// Builds an in-memory SQLite database with all migrations applied.
 fn test_connection() -> SqliteConnection {
     let mut conn =
@@ -44,7 +43,7 @@ fn make_query(text: &str) -> Arc<PersistedAIInput> {
 }
 
 fn ai_query_count(conn: &mut SqliteConnection) -> i64 {
-    use crate::persistence::schema::ai_queries::dsl::ai_queries;
+    use persistence::schema::ai_queries::dsl::ai_queries;
     ai_queries
         .count()
         .first(conn)
@@ -53,7 +52,7 @@ fn ai_query_count(conn: &mut SqliteConnection) -> i64 {
 
 /// Returns the persisted `exchange_id`s ordered by `id` ascending (i.e. insertion / FIFO order).
 fn remaining_exchange_ids(conn: &mut SqliteConnection) -> Vec<String> {
-    use crate::persistence::schema::ai_queries::dsl::{ai_queries, exchange_id, id};
+    use persistence::schema::ai_queries::dsl::{ai_queries, exchange_id, id};
     ai_queries
         .select(exchange_id)
         .order(id.asc())
@@ -62,7 +61,7 @@ fn remaining_exchange_ids(conn: &mut SqliteConnection) -> Vec<String> {
 }
 
 fn input_json_for_exchange(conn: &mut SqliteConnection, exchange: &str) -> String {
-    use crate::persistence::schema::ai_queries::dsl::{ai_queries, exchange_id, input};
+    use persistence::schema::ai_queries::dsl::{ai_queries, exchange_id, input};
     ai_queries
         .filter(exchange_id.eq(exchange))
         .select(input)

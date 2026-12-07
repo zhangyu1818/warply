@@ -12,11 +12,11 @@ use crate::object_ids::SyncId;
 use crate::search::FuzzyMatchWorkflowResult;
 use crate::search::async_snapshot_data_source::AsyncSnapshotDataSource;
 use crate::search::data_source::{Query, QueryResult};
-use crate::search::mixer::{BoxFuture, DataSourceRunErrorWrapper};
 use crate::settings::AISettings;
 use crate::workflows::SavedWorkflowModel;
+use {crate::search::mixer::DataSourceRunErrorWrapper, warpui::r#async::BoxFuture};
 
-use super::{AcceptSlashCommandOrSavedPrompt, InlineItem};
+use crate::terminal::input::slash_commands::{AcceptSlashCommandOrSavedPrompt, InlineItem};
 
 pub(super) struct SavedPromptCandidate {
     pub(super) id: SyncId,

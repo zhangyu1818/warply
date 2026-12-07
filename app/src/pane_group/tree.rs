@@ -20,8 +20,8 @@ use warpui::{
 
 use super::{ActivationReason, PaneGroup, PaneId};
 use crate::pane_group::{DraggedBorder, PaneGroupAction, get_minimum_pane_size};
-use crate::themes::theme::WarpTheme;
-use warp_core::features::FeatureFlag;
+use warp_core::ui::theme::WarpTheme;
+use warp_features::FeatureFlag;
 
 #[cfg(test)]
 #[path = "tree_tests.rs"]

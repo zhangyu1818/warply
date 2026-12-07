@@ -1,5 +1,6 @@
 use itertools::Itertools;
-use warp_core::{settings::Setting, ui::appearance::Appearance};
+use warp_core::ui::theme::color::internal_colors;
+use {settings::Setting, warp_core::ui::appearance::Appearance};
 
 use warpui::{
     Element, Entity, ModelContext, ModelHandle, SingletonEntity, TypedActionView, View,
@@ -20,24 +21,15 @@ use warpui::{
 use warpui::ui_components::radio_buttons::RadioButtonStateHandle;
 
 use crate::{
-    GlobalResourceHandlesProvider,
-    settings::{
-        AppEditorSettings, CursorBlink, FontSettings, GlobalHotkeyMode, SelectionSettings,
-        ThemeSettings,
-        import::{
-            config::{Config, SettingType},
-            model::{ImportedConfigModel, TerminalTypeAndProfile},
-        },
-        log_setting_result,
-    },
-    terminal::{
-        alt_screen_reporting::AltScreenReporting, keys_settings::KeysSettings,
-        session_settings::SessionSettings,
-    },
-    themes::theme::{CustomTheme, SelectedSystemThemes, ThemeKind},
-    ui_components::blended_colors,
-    user_config::{self, WarpConfig},
-    window_settings::WindowSettings,
+    GlobalResourceHandlesProvider, settings::AppEditorSettings, settings::CursorBlink,
+    settings::FontSettings, settings::GlobalHotkeyMode, settings::SelectionSettings,
+    settings::ThemeSettings, settings::import::config::Config,
+    settings::import::config::SettingType, settings::import::model::ImportedConfigModel,
+    settings::import::model::TerminalTypeAndProfile, settings::log_setting_result,
+    terminal::alt_screen_reporting::AltScreenReporting, terminal::keys_settings::KeysSettings,
+    terminal::session_settings::SessionSettings, themes::theme::CustomTheme,
+    themes::theme::SelectedSystemThemes, themes::theme::ThemeKind, user_config,
+    user_config::WarpConfig, window_settings::WindowSettings,
 };
 
 use super::config::{QuakeModeWindow, ThemeType};
@@ -315,7 +307,7 @@ impl SettingsImportView {
     ) -> Box<dyn warpui::Element> {
         let theme = appearance.theme();
         let font_family = appearance.monospace_font_family();
-        let font_color = blended_colors::text_sub(theme, theme.background());
+        let font_color = internal_colors::text_sub(theme, theme.background());
         let description = Container::new(
             Text::new_inline(setting.setting_type.get_name(), font_family, FONT_SIZE)
                 .with_color(font_color)

@@ -1,7 +1,7 @@
-use crate::ui_components::icons::Icon as UiIcon;
 use ordered_float::OrderedFloat;
 use std::sync::Arc;
 use warp_core::ui::builder;
+use warp_core::ui::icons::Icon as UiIcon;
 use warpui::{
     AppContext, Element, SingletonEntity,
     elements::{
@@ -16,11 +16,12 @@ use crate::search::item::SearchItem;
 use crate::search::{
     command_search::searcher::AcceptedHistoryItem, result_renderer::ItemHighlightState,
 };
-use crate::{
-    appearance::Appearance, terminal::rich_history::render_rich_history,
-    util::time_format::format_approx_duration_from_now,
-};
 use crate::{search::command_search::searcher::CommandSearchItemAction, terminal::HistoryEntry};
+use {
+    crate::terminal::rich_history::render_rich_history,
+    crate::util::time_format::format_approx_duration_from_now,
+    warp_core::ui::appearance::Appearance,
+};
 
 const COMMAND_METADATA_LEFT_MARGIN_FROM_METADATA: f32 = 8.;
 
