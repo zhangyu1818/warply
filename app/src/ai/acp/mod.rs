@@ -4,6 +4,7 @@ pub mod events;
 pub mod mapping;
 pub mod model;
 mod permission;
+mod pi;
 pub mod registry;
 mod thread;
 

@@ -11,8 +11,8 @@ use agent_client_protocol::schema::{
     ReleaseTerminalRequest, ReleaseTerminalResponse, RequestPermissionOutcome,
     RequestPermissionRequest, RequestPermissionResponse, ResourceLink, SelectedPermissionOutcome,
     SessionConfigId, SessionConfigKind, SessionConfigOption, SessionConfigSelectOptions,
-    SessionConfigValueId, SessionNotification, SetSessionConfigOptionRequest, StopReason,
-    TerminalExitStatus, TerminalId, TerminalOutputRequest, TerminalOutputResponse,
+    SessionConfigValueId, SessionNotification, SessionUpdate, SetSessionConfigOptionRequest,
+    StopReason, TerminalExitStatus, TerminalId, TerminalOutputRequest, TerminalOutputResponse,
     WaitForTerminalExitRequest, WaitForTerminalExitResponse, WriteTextFileRequest,
     WriteTextFileResponse,
 };
@@ -39,7 +39,8 @@ use ai_types::AIConversationId;
 
 use super::backend::{adapter_args, adapter_is_available};
 use super::events::AcpEvent;
-use super::mapping::{map_session_update, session_update_label};
+use super::mapping::{chunk_text, map_session_update, session_update_label};
+use super::pi;
 use super::registry::{AcpAgentLaunch, AcpRegistryModel};
 use super::{
     AcpCommands, AcpPermissionRequest, AcpPermissionSelection, AcpPlan, AcpSessionInfo,
@@ -852,6 +853,63 @@ impl AcpAgentModel {
     }
 }
 
+#[derive(Default)]
+struct StartupNotice {
+    /// Text the adapter announced at `session/new` and will also stream once as an agent
+    /// message chunk. That chunk is not part of any response, so it is dropped on arrival and
+    /// this is cleared.
+    suppressed: Option<String>,
+    read: bool,
+    unread_chunks: Vec<SessionNotification>,
+}
+
+async fn publish_session_update(
+    notification: SessionNotification,
+    startup_notice: &Mutex<StartupNotice>,
+    events: &UnboundedSender<AcpRuntimeEvent>,
+    event_target: &Mutex<AcpRunTarget>,
+) -> Result<(), agent_client_protocol::Error> {
+    let session_id = notification.session_id.0.clone();
+    let update_kind = session_update_label(&notification.update);
+    let mut notice = startup_notice.lock().await;
+    if !notice.read && matches!(notification.update, SessionUpdate::AgentMessageChunk(_)) {
+        notice.unread_chunks.push(notification);
+        return Ok(());
+    }
+    if let SessionUpdate::AgentMessageChunk(chunk) = &notification.update {
+        if notice.suppressed.as_deref() == Some(chunk_text(chunk).trim()) {
+            notice.suppressed.take();
+            return Ok(());
+        }
+    }
+    drop(notice);
+    if let Some(event) = map_session_update(notification.update) {
+        let event_summary = acp_event_summary(&event);
+        let target = event_target.lock().await.clone();
+        log::info!(
+            "ACP: received session update session_id={} update={} mapped_event={event_summary}",
+            session_id,
+            update_kind,
+        );
+        if events
+            .unbounded_send(AcpRuntimeEvent::Event { event, target })
+            .is_err()
+        {
+            log::warn!(
+                "ACP: failed to publish mapped event for session_id={}",
+                session_id,
+            );
+        }
+    } else {
+        log::info!(
+            "ACP: ignored session update session_id={} update={}",
+            session_id,
+            update_kind,
+        );
+    }
+    Ok(())
+}
+
 async fn run_conversation_session(
     launch: AcpAgentLaunch,
     default_config_options: HashMap<String, String>,
@@ -896,10 +954,13 @@ async fn run_conversation_session(
     }
     let agent = AcpAgent::from_args(adapter_args(&launch, adapter_path_env.as_deref()))?;
     log::info!("ACP: adapter process configured command={}", command_line,);
+    let is_pi = launch.agent_id == pi::AGENT_ID;
+    let startup_notice = Arc::new(Mutex::new(StartupNotice::default()));
     let event_target = Arc::new(Mutex::new(first_prompt.target.clone()));
     let active_prompt_target = Arc::new(Mutex::new(Some(first_prompt.target.clone())));
     let notifications = events.clone();
     let notification_target = event_target.clone();
+    let notification_startup_notice = startup_notice.clone();
     let permissions = events.clone();
     let permission_target = event_target.clone();
     let terminal_manager = AcpTerminalManager::default();
@@ -923,32 +984,13 @@ async fn run_conversation_session(
         .builder()
         .on_receive_notification(
             async move |notification: SessionNotification, _connection| {
-                let session_id = notification.session_id.0.clone();
-                let update_kind = session_update_label(&notification.update);
-                if let Some(event) = map_session_update(notification.update) {
-                    let event_summary = acp_event_summary(&event);
-                    let target = notification_target.lock().await.clone();
-                    log::info!(
-                        "ACP: received session update session_id={} update={} mapped_event={event_summary}",
-                        session_id,
-                        update_kind,
-                    );
-                    if notifications
-                        .unbounded_send(AcpRuntimeEvent::Event { event, target })
-                        .is_err()
-                    {
-                        log::warn!(
-                            "ACP: failed to publish mapped event for session_id={}",
-                            session_id,
-                        );
-                    }
-                } else {
-                    log::info!(
-                        "ACP: ignored session update session_id={} update={}",
-                        session_id,
-                        update_kind,
-                    );
-                }
+                publish_session_update(
+                    notification,
+                    &notification_startup_notice,
+                    &notifications,
+                    &notification_target,
+                )
+                .await?;
                 Ok(())
             },
             agent_client_protocol::on_receive_notification!(),
@@ -1161,6 +1203,20 @@ async fn run_conversation_session(
                 .send_request(NewSessionRequest::new(first_prompt.cwd.clone()))
                 .block_task()
                 .await?;
+            let unread_chunks = {
+                let mut notice = startup_notice.lock().await;
+                notice.suppressed = if is_pi {
+                    pi::startup_message(session.meta.as_ref())
+                } else {
+                    None
+                };
+                notice.read = true;
+                std::mem::take(&mut notice.unread_chunks)
+            };
+            for notification in unread_chunks {
+                publish_session_update(notification, &startup_notice, &events, &event_target)
+                    .await?;
+            }
             log::info!(
                 "ACP: new_session completed session_id={} config_options={}",
                 session.session_id.0,
@@ -2258,6 +2314,130 @@ for line in sys.stdin:
                 .iter()
                 .any(|(stream_id, event)| stream_id == &second_stream_id
                     && matches!(event, AcpEvent::Failed { .. }))
+        );
+    }
+
+    const PI_STARTUP_NOTICE: &str = "new Pi version available: v0.0.36 (installed v0.0.34)";
+
+    async fn run_fake_pi_acp(agent_id: &str, startup_info: Option<&str>) -> Vec<String> {
+        use agent_client_protocol::schema::TextContent;
+        use std::time::Duration;
+
+        let temp = tempfile::TempDir::new().unwrap();
+        let script_path = temp.path().join("fake_acp.py");
+        std::fs::write(
+            &script_path,
+            r#"import json
+import os
+import sys
+
+session_id = "session-1"
+startup_info = os.environ.get("ACP_TEST_STARTUP_INFO") or None
+
+def line(message):
+    return json.dumps(message, separators=(",", ":")) + "\n"
+
+def agent_chunk(text):
+    return {"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": session_id, "update": {"sessionUpdate": "agent_message_chunk", "content": {"type": "text", "text": text}}}}
+
+def respond(message_id, result):
+    return {"jsonrpc": "2.0", "id": message_id, "result": result}
+
+for line_in in sys.stdin:
+    message = json.loads(line_in)
+    method = message.get("method")
+    if "id" not in message:
+        continue
+    if method == "initialize":
+        out = line(respond(message["id"], {"protocolVersion": 1, "agentCapabilities": {}}))
+    elif method == "session/new":
+        out = line(respond(message["id"], {"sessionId": session_id, "_meta": {"piAcp": {"startupInfo": startup_info}}}))
+        if startup_info is not None:
+            out += line(agent_chunk(startup_info))
+    elif method == "session/prompt":
+        out = line(agent_chunk("model output")) + line(respond(message["id"], {"stopReason": "end_turn"}))
+    else:
+        out = line(respond(message["id"], {}))
+    sys.stdout.write(out)
+    sys.stdout.flush()
+"#,
+        )
+        .unwrap();
+
+        let launch = AcpAgentLaunch {
+            agent_id: agent_id.to_string(),
+            display_name: "Fake pi-acp".to_string(),
+            command_line: vec![
+                "/usr/bin/env".to_string(),
+                "python3".to_string(),
+                script_path.to_string_lossy().to_string(),
+            ],
+            env: vec![(
+                "ACP_TEST_STARTUP_INFO".to_string(),
+                startup_info.unwrap_or_default().to_string(),
+            )],
+            install_command: "python3".to_string(),
+        };
+        let (events_tx, mut events_rx) = mpsc::unbounded();
+        let (prompt_tx, prompt_rx) = mpsc::unbounded();
+        let (_cancel_tx, cancel_rx) = mpsc::unbounded();
+        prompt_tx
+            .unbounded_send(AcpPromptCommand {
+                display_prompt: "prompt".to_string(),
+                content_blocks: vec![ContentBlock::Text(TextContent::new("prompt"))],
+                cwd: temp.path().to_path_buf(),
+                target: AcpRunTarget {
+                    conversation_id: AIConversationId::new(),
+                    response_stream_id: ResponseStreamId::new(),
+                    terminal_view_id: EntityId::new(),
+                    model_id: LLMId::from("fake-model"),
+                    display_name: "Fake Model".to_string(),
+                },
+                cancel_rx,
+            })
+            .unwrap();
+        drop(prompt_tx);
+
+        tokio::time::timeout(
+            Duration::from_secs(5),
+            run_conversation_session(
+                launch,
+                HashMap::new(),
+                prompt_rx,
+                events_tx,
+                std::future::ready(None),
+            ),
+        )
+        .await
+        .unwrap()
+        .unwrap();
+
+        let mut texts = Vec::new();
+        while let Some(event) = events_rx.next().await {
+            if let AcpRuntimeEvent::Event {
+                event: AcpEvent::AssistantTextDelta { text },
+                ..
+            } = event
+            {
+                texts.push(text);
+            }
+        }
+        texts
+    }
+
+    #[tokio::test]
+    async fn pi_startup_notice_is_not_shown_as_agent_output() {
+        assert_eq!(
+            run_fake_pi_acp(pi::AGENT_ID, Some(PI_STARTUP_NOTICE)).await,
+            vec!["model output"]
+        );
+    }
+
+    #[tokio::test]
+    async fn other_agents_stream_pi_style_startup_notice_unchanged() {
+        assert_eq!(
+            run_fake_pi_acp("fake-agent", Some(PI_STARTUP_NOTICE)).await,
+            vec![PI_STARTUP_NOTICE, "model output"]
         );
     }
 }
