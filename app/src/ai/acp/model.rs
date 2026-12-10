@@ -865,6 +865,7 @@ struct StartupNotice {
 
 async fn publish_session_update(
     notification: SessionNotification,
+    is_pi: bool,
     startup_notice: &Mutex<StartupNotice>,
     events: &UnboundedSender<AcpRuntimeEvent>,
     event_target: &Mutex<AcpRunTarget>,
@@ -879,6 +880,10 @@ async fn publish_session_update(
     if let SessionUpdate::AgentMessageChunk(chunk) = &notification.update {
         if notice.suppressed.as_deref() == Some(chunk_text(chunk).trim()) {
             notice.suppressed.take();
+            return Ok(());
+        }
+        if is_pi && pi::is_notification(chunk.meta.as_ref()) {
+            log::debug!("Dropping a Pi extension notification streamed as agent output");
             return Ok(());
         }
     }
@@ -986,6 +991,7 @@ async fn run_conversation_session(
             async move |notification: SessionNotification, _connection| {
                 publish_session_update(
                     notification,
+                    is_pi,
                     &notification_startup_notice,
                     &notifications,
                     &notification_target,
@@ -1214,8 +1220,14 @@ async fn run_conversation_session(
                 std::mem::take(&mut notice.unread_chunks)
             };
             for notification in unread_chunks {
-                publish_session_update(notification, &startup_notice, &events, &event_target)
-                    .await?;
+                publish_session_update(
+                    notification,
+                    is_pi,
+                    &startup_notice,
+                    &events,
+                    &event_target,
+                )
+                .await?;
             }
             log::info!(
                 "ACP: new_session completed session_id={} config_options={}",
@@ -2318,8 +2330,13 @@ for line in sys.stdin:
     }
 
     const PI_STARTUP_NOTICE: &str = "new Pi version available: v0.0.36 (installed v0.0.34)";
+    const PI_EXTENSION_NOTICE: &str = "MCP: 1 servers connected (74 tools)";
 
-    async fn run_fake_pi_acp(agent_id: &str, startup_info: Option<&str>) -> Vec<String> {
+    async fn run_fake_pi_acp(
+        agent_id: &str,
+        startup_info: Option<&str>,
+        extension_notice: Option<&str>,
+    ) -> Vec<String> {
         use agent_client_protocol::schema::TextContent;
         use std::time::Duration;
 
@@ -2333,12 +2350,16 @@ import sys
 
 session_id = "session-1"
 startup_info = os.environ.get("ACP_TEST_STARTUP_INFO") or None
+extension_notice = os.environ.get("ACP_TEST_EXTENSION_NOTICE") or None
 
 def line(message):
     return json.dumps(message, separators=(",", ":")) + "\n"
 
-def agent_chunk(text):
-    return {"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": session_id, "update": {"sessionUpdate": "agent_message_chunk", "content": {"type": "text", "text": text}}}}
+def agent_chunk(text, meta=None):
+    update = {"sessionUpdate": "agent_message_chunk", "content": {"type": "text", "text": text}}
+    if meta is not None:
+        update["_meta"] = meta
+    return {"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": session_id, "update": update}}
 
 def respond(message_id, result):
     return {"jsonrpc": "2.0", "id": message_id, "result": result}
@@ -2355,7 +2376,10 @@ for line_in in sys.stdin:
         if startup_info is not None:
             out += line(agent_chunk(startup_info))
     elif method == "session/prompt":
-        out = line(agent_chunk("model output")) + line(respond(message["id"], {"stopReason": "end_turn"}))
+        out = ""
+        if extension_notice is not None:
+            out += line(agent_chunk(extension_notice, {"piAcp": {"notify": {"level": "info"}}}))
+        out += line(agent_chunk("model output")) + line(respond(message["id"], {"stopReason": "end_turn"}))
     else:
         out = line(respond(message["id"], {}))
     sys.stdout.write(out)
@@ -2372,10 +2396,16 @@ for line_in in sys.stdin:
                 "python3".to_string(),
                 script_path.to_string_lossy().to_string(),
             ],
-            env: vec![(
-                "ACP_TEST_STARTUP_INFO".to_string(),
-                startup_info.unwrap_or_default().to_string(),
-            )],
+            env: vec![
+                (
+                    "ACP_TEST_STARTUP_INFO".to_string(),
+                    startup_info.unwrap_or_default().to_string(),
+                ),
+                (
+                    "ACP_TEST_EXTENSION_NOTICE".to_string(),
+                    extension_notice.unwrap_or_default().to_string(),
+                ),
+            ],
             install_command: "python3".to_string(),
         };
         let (events_tx, mut events_rx) = mpsc::unbounded();
@@ -2428,7 +2458,7 @@ for line_in in sys.stdin:
     #[tokio::test]
     async fn pi_startup_notice_is_not_shown_as_agent_output() {
         assert_eq!(
-            run_fake_pi_acp(pi::AGENT_ID, Some(PI_STARTUP_NOTICE)).await,
+            run_fake_pi_acp(pi::AGENT_ID, Some(PI_STARTUP_NOTICE), None).await,
             vec!["model output"]
         );
     }
@@ -2436,8 +2466,37 @@ for line_in in sys.stdin:
     #[tokio::test]
     async fn other_agents_stream_pi_style_startup_notice_unchanged() {
         assert_eq!(
-            run_fake_pi_acp("fake-agent", Some(PI_STARTUP_NOTICE)).await,
+            run_fake_pi_acp("fake-agent", Some(PI_STARTUP_NOTICE), None).await,
             vec![PI_STARTUP_NOTICE, "model output"]
+        );
+    }
+
+    #[tokio::test]
+    async fn pi_extension_notifications_are_not_shown_as_agent_output() {
+        assert_eq!(
+            run_fake_pi_acp(pi::AGENT_ID, None, Some(PI_EXTENSION_NOTICE)).await,
+            vec!["model output"]
+        );
+    }
+
+    #[tokio::test]
+    async fn other_agents_stream_pi_style_extension_notice_unchanged() {
+        assert_eq!(
+            run_fake_pi_acp("fake-agent", None, Some(PI_EXTENSION_NOTICE)).await,
+            vec![PI_EXTENSION_NOTICE, "model output"]
+        );
+    }
+
+    #[tokio::test]
+    async fn pi_startup_notice_and_extension_notifications_are_not_shown_as_agent_output() {
+        assert_eq!(
+            run_fake_pi_acp(
+                pi::AGENT_ID,
+                Some(PI_STARTUP_NOTICE),
+                Some(PI_EXTENSION_NOTICE),
+            )
+            .await,
+            vec!["model output"]
         );
     }
 }
