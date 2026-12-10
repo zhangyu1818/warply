@@ -40,6 +40,13 @@ fn text_from_chunk(chunk: ContentChunk) -> Option<String> {
     }
 }
 
+pub(super) fn chunk_text(chunk: &ContentChunk) -> &str {
+    match &chunk.content {
+        ContentBlock::Text(text) => text.text.as_str(),
+        _ => "",
+    }
+}
+
 pub fn session_update_label(update: &SessionUpdate) -> &'static str {
     match update {
         SessionUpdate::UserMessageChunk(_) => "user_message_chunk",

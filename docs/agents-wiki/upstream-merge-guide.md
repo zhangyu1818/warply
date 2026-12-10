@@ -126,6 +126,12 @@ Port layout, keyboard, scrolling, accessibility, or rendering fixes. Do not rest
 
 Ignore the commit unless it contains a protocol/UI idea that should be reimplemented in `app/src/ai/acp/` or ACP rendering. Do not restore `app/src/ai/agent_sdk/`.
 
+### Upstream changes how its ACP harness handles one adapter's session updates
+
+Upstream's agent SDK has its own ACP client (`app/src/ai/agent_sdk/driver/harness/`), used for cloud runs. A change there that drives turns, steers, or delivers server messages is rejected with the rest of the SDK.
+
+A change that classifies the session updates of one adapter, such as dropping chunks the adapter tags as non-model output, is a candidate for this fork's `app/src/ai/acp/` when that adapter is listed in the public ACP registry this fork loads. Read the adapter's source and `map_session_update` before deciding, then port the classification from the upstream hunks. Do not restore the harness client for it.
+
 ### Upstream edits prediction APIs
 
 Keep terminal context collection or UI placement improvements. Replace network calls with the OpenAI-compatible terminal suggestions client.
