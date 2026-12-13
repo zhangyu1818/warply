@@ -4,9 +4,9 @@
 //! `FinishedReceivingOutput`. The lightweight tests below exercise the per-conversation
 //! singleton semantics directly; the heavier tests construct a full `TerminalView` to validate
 //! the queued prompts panel's Enter hint.
-use warpui::{App, SingletonEntity, ViewHandle};
+use warpui::{App, SingletonEntity, TypedActionView, ViewHandle};
 
-use super::queued_prompts_panel::QueuedPromptsPanelView;
+use super::queued_prompts_panel::{QueuedPromptsPanelAction, QueuedPromptsPanelView};
 use crate::ai::blocklist::{
     AutofireAction, BlocklistAIHistoryModel, QueuedQuery, QueuedQueryModel, QueuedQueryOrigin,
 };
@@ -262,6 +262,50 @@ fn build_panel_with_active_conversation(
         .read(app, |input, _| input.queued_prompts_panel().cloned())
         .expect("the host input owns a queued prompts panel");
     (panel, conversation_id, input)
+}
+
+#[test]
+fn redetermine_terminal_focus_preserves_focused_queued_prompt_editor() {
+    App::test((), |mut app| async move {
+        initialize_app_for_terminal_view(&mut app);
+
+        let terminal = add_window_with_terminal(&mut app, None);
+        let terminal_view_id = terminal.read(&app, |view, _| view.view_id);
+        let conversation_id =
+            BlocklistAIHistoryModel::handle(&app).update(&mut app, |history, ctx| {
+                let id = history.start_new_conversation(terminal_view_id, false, ctx);
+                history.set_active_conversation_id(id, terminal_view_id, ctx);
+                id
+            });
+        let input = terminal.read(&app, |view, _| view.input.clone());
+        let panel = input
+            .read(&app, |input, _| input.queued_prompts_panel().cloned())
+            .expect("the host input owns a queued prompts panel");
+        let row_id = QueuedQueryModel::handle(&app).update(&mut app, |model, ctx| {
+            model.append(conversation_id, user_query("edit me"), ctx)
+        });
+
+        panel.update(&mut app, |panel, ctx| {
+            panel.handle_action(&QueuedPromptsPanelAction::StartEditingRow(row_id), ctx);
+        });
+        panel.read(&app, |panel, ctx| {
+            assert!(panel.is_inline_edit_editor_focused(ctx));
+        });
+
+        terminal.update(&mut app, |view, ctx| {
+            assert!(
+                !view.redetermine_terminal_focus(ctx),
+                "focused queued-prompt edits should hold focus during async focus reconciliation"
+            );
+        });
+
+        panel.read(&app, |panel, ctx| {
+            assert!(panel.is_inline_edit_editor_focused(ctx));
+        });
+        QueuedQueryModel::handle(&app).read(&app, |model, _| {
+            assert_eq!(model.editing_row(conversation_id), Some(row_id));
+        });
+    });
 }
 
 #[test]
