@@ -9,14 +9,18 @@ use super::{
     CollapsibleElementState, CollapsibleExpansionState, LOAD_OUTPUT_MESSAGE_FOR_CREATING_DIFF,
     LOAD_OUTPUT_MESSAGE_FOR_GENERATING_PLAN, VisualMarkdownLightboxCollection,
     collect_visual_markdown_lightbox_collection, compute_visual_section_width,
-    inline_image_source_label, is_supported_blocklist_image_source, lightbox_trigger_for_section,
-    query_prefix_highlight_len, render_scrollable_collapsible_content, status_message_naming_model,
-    text_sections_with_indices, warping_footer_height,
+    image_tooltip_handles_for_group, inline_image_source_label,
+    is_supported_blocklist_image_source, lightbox_trigger_for_section, query_prefix_highlight_len,
+    render_scrollable_collapsible_content, status_message_naming_model, text_sections_with_indices,
+    warping_footer_height,
 };
 #[cfg(feature = "local_fs")]
 use super::{ResolvedBlocklistImageSources, blocklist_image_asset_source};
 use ui_components::lightbox::{LightboxImage, LightboxImageSource};
-use warpui::{Element, elements::Empty};
+use warpui::{
+    Element,
+    elements::{Empty, MouseStateHandle},
+};
 use {
     crate::ai::agent::AIAgentInput, crate::ai::agent::AIAgentTextSection,
     crate::ai::agent::AgentOutputImage, crate::ai::agent::AgentOutputImageLayout,
@@ -109,6 +113,17 @@ fn text_sections_with_indices_preserve_image_section_alignment_after_empty_text_
         .collect_vec();
 
     assert_eq!(rendered_image_indices, vec![2, 4]);
+}
+
+#[test]
+fn image_tooltip_handles_for_group_uses_available_handles_only() {
+    let handles = [MouseStateHandle::default(), MouseStateHandle::default()];
+
+    assert_eq!(image_tooltip_handles_for_group(&handles, 0, 1).len(), 1);
+    assert_eq!(image_tooltip_handles_for_group(&handles, 1, 4).len(), 1);
+    assert_eq!(image_tooltip_handles_for_group(&handles, 2, 1).len(), 0);
+    assert_eq!(image_tooltip_handles_for_group(&handles, 3, 1).len(), 0);
+    assert_eq!(image_tooltip_handles_for_group(&[], 1, 1).len(), 0);
 }
 
 #[test]
