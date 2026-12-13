@@ -1,15 +1,18 @@
 //! Tests for the auto-fire drain logic that runs from [`super::TerminalView::drain_queued_prompts`].
 //!
 //! `TerminalView` orchestrates the input editor and the singleton `QueuedQueryModel` on
-//! `FinishedReceivingOutput`. Constructing a full `TerminalView` in a unit test would require
-//! dozens of dependencies, so the tests below exercise the per-conversation singleton semantics
-//! that the drain path relies on.
-use warpui::App;
+//! `FinishedReceivingOutput`. The lightweight tests below exercise the per-conversation
+//! singleton semantics directly; the heavier tests construct a full `TerminalView` to validate
+//! the queued prompts panel's Enter hint.
+use warpui::{App, SingletonEntity, TypedActionView, ViewHandle};
 
+use super::queued_prompts_panel::{QueuedPromptsPanelAction, QueuedPromptsPanelView};
 use crate::ai::blocklist::{
     AutofireAction, BlocklistAIHistoryModel, QueuedQuery, QueuedQueryModel, QueuedQueryOrigin,
 };
+use crate::terminal::input::Input;
 use crate::test_util::settings::initialize_settings_for_tests;
+use crate::test_util::terminal::{add_window_with_terminal, initialize_app_for_terminal_view};
 use ai_types::AIConversationId;
 
 fn user_query(text: &str) -> QueuedQuery {
@@ -231,6 +234,150 @@ fn drain_is_isolated_per_conversation() {
             assert_eq!(m.queue(conv_a).len(), 0);
             assert_eq!(m.queue(conv_b).len(), 1);
             assert_eq!(m.queue(conv_b)[0].text(), "b-first");
+        });
+    });
+}
+
+/// Returns the panel the host `Input` owns for a fresh terminal view with an active
+/// conversation. A second panel is never built: two panels on the same terminal view both
+/// react to `EditEntered` and fight over edit-editor focus, and the loser's `Blurred` handler
+/// commits the edit on the shared model out from under the test. Returns the panel, the
+/// conversation id, and the host input.
+fn build_panel_with_active_conversation(
+    app: &mut App,
+) -> (
+    ViewHandle<QueuedPromptsPanelView>,
+    AIConversationId,
+    ViewHandle<Input>,
+) {
+    let terminal = add_window_with_terminal(app, None);
+    let terminal_view_id = terminal.read(app, |view, _| view.view_id);
+    let conversation_id = BlocklistAIHistoryModel::handle(app).update(app, |history, ctx| {
+        let id = history.start_new_conversation(terminal_view_id, false, ctx);
+        history.set_active_conversation_id(id, terminal_view_id, ctx);
+        id
+    });
+    let input = terminal.read(app, |view, _| view.input.clone());
+    let panel = input
+        .read(app, |input, _| input.queued_prompts_panel().cloned())
+        .expect("the host input owns a queued prompts panel");
+    (panel, conversation_id, input)
+}
+
+#[test]
+fn redetermine_terminal_focus_preserves_focused_queued_prompt_editor() {
+    App::test((), |mut app| async move {
+        initialize_app_for_terminal_view(&mut app);
+
+        let terminal = add_window_with_terminal(&mut app, None);
+        let terminal_view_id = terminal.read(&app, |view, _| view.view_id);
+        let conversation_id =
+            BlocklistAIHistoryModel::handle(&app).update(&mut app, |history, ctx| {
+                let id = history.start_new_conversation(terminal_view_id, false, ctx);
+                history.set_active_conversation_id(id, terminal_view_id, ctx);
+                id
+            });
+        let input = terminal.read(&app, |view, _| view.input.clone());
+        let panel = input
+            .read(&app, |input, _| input.queued_prompts_panel().cloned())
+            .expect("the host input owns a queued prompts panel");
+        let row_id = QueuedQueryModel::handle(&app).update(&mut app, |model, ctx| {
+            model.append(conversation_id, user_query("edit me"), ctx)
+        });
+
+        panel.update(&mut app, |panel, ctx| {
+            panel.handle_action(&QueuedPromptsPanelAction::StartEditingRow(row_id), ctx);
+        });
+        panel.read(&app, |panel, ctx| {
+            assert!(panel.is_inline_edit_editor_focused(ctx));
+        });
+
+        terminal.update(&mut app, |view, ctx| {
+            assert!(
+                !view.redetermine_terminal_focus(ctx),
+                "focused queued-prompt edits should hold focus during async focus reconciliation"
+            );
+        });
+
+        panel.read(&app, |panel, ctx| {
+            assert!(panel.is_inline_edit_editor_focused(ctx));
+        });
+        QueuedQueryModel::handle(&app).read(&app, |model, _| {
+            assert_eq!(model.editing_row(conversation_id), Some(row_id));
+        });
+    });
+}
+
+#[test]
+fn draft_explains_when_enter_sends_without_disabling_send_now() {
+    App::test((), |mut app| async move {
+        initialize_app_for_terminal_view(&mut app);
+
+        let (panel, conversation_id, input) = build_panel_with_active_conversation(&mut app);
+        let row_id = QueuedQueryModel::handle(&app).update(&mut app, |model, ctx| {
+            model.append(conversation_id, user_query("send me"), ctx)
+        });
+
+        panel.read(&app, |panel, ctx| {
+            assert_eq!(
+                panel.enter_hint_for_test(ctx),
+                Some("to send next queued item")
+            );
+        });
+
+        input.update(&mut app, |input, ctx| {
+            input.replace_buffer_content("draft", ctx);
+        });
+        panel.read(&app, |panel, ctx| {
+            assert_eq!(
+                panel.send_now_button_disabled_for_test(row_id, ctx),
+                Some(false)
+            );
+            assert_eq!(
+                panel.enter_hint_for_test(ctx),
+                Some("to send when input is empty")
+            );
+        });
+
+        input.update(&mut app, |input, ctx| {
+            input.replace_buffer_content("", ctx);
+        });
+        panel.read(&app, |panel, ctx| {
+            assert_eq!(
+                panel.enter_hint_for_test(ctx),
+                Some("to send next queued item")
+            );
+        });
+    });
+}
+
+#[test]
+fn enter_hint_hidden_during_inline_edit() {
+    // The enter hint hides while a row is in inline edit mode.
+    App::test((), |mut app| async move {
+        initialize_app_for_terminal_view(&mut app);
+
+        let (panel, conversation_id, _) = build_panel_with_active_conversation(&mut app);
+        let row_id = QueuedQueryModel::handle(&app).update(&mut app, |model, ctx| {
+            model.append(conversation_id, user_query("editable"), ctx)
+        });
+
+        panel.read(&app, |panel, ctx| {
+            assert!(panel.enter_hint_for_test(ctx).is_some());
+        });
+
+        // Inline edit hides the hint; cancelling restores it.
+        QueuedQueryModel::handle(&app).update(&mut app, |model, ctx| {
+            model.enter_edit_mode(conversation_id, row_id, ctx);
+        });
+        panel.read(&app, |panel, ctx| {
+            assert!(panel.enter_hint_for_test(ctx).is_none());
+        });
+        QueuedQueryModel::handle(&app).update(&mut app, |model, ctx| {
+            model.cancel_edit(conversation_id, ctx);
+        });
+        panel.read(&app, |panel, ctx| {
+            assert!(panel.enter_hint_for_test(ctx).is_some());
         });
     });
 }
