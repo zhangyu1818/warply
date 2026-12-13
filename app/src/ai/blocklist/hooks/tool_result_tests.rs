@@ -445,6 +445,7 @@ fn a_long_running_commands_real_exit_is_reported_again_on_its_own_action() {
             app.read(|ctx| HookRuntime::as_ref(ctx).shell_completions.pending_count()),
             1
         );
+        settle(&mut app, |_| harness.hooks.adapter.encoded_count() == 1).await;
 
         let poll = read_action("read", &block);
         observe(
