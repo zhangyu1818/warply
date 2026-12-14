@@ -264,27 +264,21 @@ impl QueuedPromptsPanelView {
     /// empty (read live from the host editor, so the decision cannot trail same-update buffer
     /// changes), and the CLI-agent rich input is closed (Enter submits to the CLI agent there).
     pub fn enter_sends_queued_prompt(&self, ctx: &AppContext) -> bool {
-        self.enter_can_target_queue(ctx) && self.host_editor.as_ref(ctx).is_empty(ctx)
-    }
-
-    fn enter_can_target_queue(&self, ctx: &AppContext) -> bool {
         self.should_render(ctx)
+            && self.host_editor.as_ref(ctx).is_empty(ctx)
             && !CLIAgentSessionsModel::as_ref(ctx).is_input_open(self.terminal_view_id)
     }
 
-    fn enter_hint(&self, ctx: &AppContext) -> Option<&'static str> {
-        let conv_id = self.active_conversation_id?;
+    /// Whether the header shows the "⏎ to send" hint: Enter would send, no row is in inline
+    /// edit mode, and the queue has a head row.
+    fn should_show_enter_hint(&self, ctx: &AppContext) -> bool {
+        let Some(conv_id) = self.active_conversation_id else {
+            return false;
+        };
         let queue_model = QueuedQueryModel::as_ref(ctx);
-        let can_show_hint = self.enter_can_target_queue(ctx)
+        self.enter_sends_queued_prompt(ctx)
             && queue_model.editing_row(conv_id).is_none()
-            && queue_model.queue(conv_id).first().is_some();
-        can_show_hint.then(|| {
-            if self.host_editor.as_ref(ctx).is_empty(ctx) {
-                "to send next queued item"
-            } else {
-                "to send when input is empty"
-            }
-        })
+            && queue_model.queue(conv_id).first().is_some()
     }
 
     /// Returns whether the reusable inline edit editor is currently holding focus for an active
@@ -609,8 +603,9 @@ impl QueuedPromptsPanelView {
             .map(|state| state.send_now_button.as_ref(ctx).is_disabled())
     }
 
-    pub(super) fn enter_hint_for_test(&self, ctx: &AppContext) -> Option<&'static str> {
-        self.enter_hint(ctx)
+    /// Test accessor: whether the header currently shows the "⏎ to send" hint.
+    pub(super) fn enter_hint_shown_for_test(&self, ctx: &AppContext) -> bool {
+        self.should_show_enter_hint(ctx)
     }
 
     /// Test helper: replaces the inline edit editor buffer.
@@ -761,7 +756,7 @@ impl View for QueuedPromptsPanelView {
         let header = render_header(
             queue.len(),
             collapsed,
-            self.enter_hint(app),
+            self.should_show_enter_hint(app),
             &self.header_mouse_state,
             app,
         );
@@ -877,7 +872,7 @@ fn updated_index_from_vertical_drag(
 fn render_header(
     count: usize,
     collapsed: bool,
-    enter_hint: Option<&'static str>,
+    show_enter_hint: bool,
     header_mouse_state: &MouseStateHandle,
     app: &AppContext,
 ) -> Box<dyn Element> {
@@ -915,7 +910,7 @@ fn render_header(
             .with_spacing(4.)
             .with_child(chevron)
             .with_child(label);
-        if let Some(enter_hint) = enter_hint {
+        if show_enter_hint {
             // Follow the message-bar hint spacing conventions (see
             // `render_message_bar_items`): 8px between the label and the keycap, 4px between
             // the keycap and its text. The row's 4px flex spacing provides part of each gap.
@@ -930,7 +925,7 @@ fn render_header(
             );
             row.add_child(Container::new(keycap).with_margin_left(4.).finish());
             row.add_child(
-                Text::new(enter_hint, ui_font_family, ui_font_size)
+                Text::new("to send", ui_font_family, ui_font_size)
                     .with_style(Properties {
                         style: Style::Normal,
                         weight: Weight::Normal,
