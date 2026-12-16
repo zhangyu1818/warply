@@ -334,7 +334,10 @@ pub(crate) fn finish_turn_preparation(
     decision: &PromptDecision,
     ctx: &mut AppContext,
 ) -> PromptOutcome {
-    let send = matches!(decision, PromptDecision::Proceed(_));
+    let send = matches!(
+        decision,
+        PromptDecision::Proceed(ticket) if !ticket.0.load(Ordering::Acquire)
+    );
     if !HookRuntime::is_installed(ctx) {
         return PromptOutcome {
             send,

@@ -487,6 +487,90 @@ fn cancelling_the_conversation_drops_a_waiting_prompt() {
 }
 
 #[test]
+fn a_prompt_cancelled_after_its_hook_approved_it_is_not_sent() {
+    App::test((), |mut app| async move {
+        let harness = hook_test_app(&mut app);
+        let binding = prompt_binding();
+        app.update(|ctx| harness.hooks.install_bindings(vec![binding], ctx));
+        let hold = harness.hooks.runner.hold();
+
+        let conversation_id = harness.conversation_id;
+        let preparation = app.update(|ctx| {
+            prepare_turn(
+                Some(user_prompt("first")),
+                Some(test_model()),
+                conversation_id,
+                &harness.active_session,
+                ctx,
+            )
+        });
+        let TurnPreparation::Pending(decision) = preparation else {
+            panic!("the prompt waits");
+        };
+
+        hold.release();
+        let decision = decision.await;
+        assert!(matches!(decision, PromptDecision::Proceed(_)));
+        app.update(|ctx| cancel_pending(conversation_id, ctx));
+        let outcome = app.update(|ctx| finish_turn_preparation(conversation_id, &decision, ctx));
+        assert!(!outcome.send);
+        let_background_work_settle(&mut app).await;
+    });
+}
+
+#[test]
+fn a_prompt_replaced_after_its_hook_approved_it_is_not_sent() {
+    App::test((), |mut app| async move {
+        let harness = hook_test_app(&mut app);
+        let binding = prompt_binding();
+        app.update(|ctx| harness.hooks.install_bindings(vec![binding], ctx));
+        let hold = harness.hooks.runner.hold();
+
+        let conversation_id = harness.conversation_id;
+        let first = app.update(|ctx| {
+            prepare_turn(
+                Some(user_prompt("first")),
+                Some(test_model()),
+                conversation_id,
+                &harness.active_session,
+                ctx,
+            )
+        });
+        let TurnPreparation::Pending(first_decision) = first else {
+            panic!("the first prompt waits");
+        };
+
+        hold.release();
+        let first_decision = first_decision.await;
+        assert!(matches!(first_decision, PromptDecision::Proceed(_)));
+        let second = app.update(|ctx| {
+            prepare_turn(
+                Some(user_prompt("second")),
+                Some(test_model()),
+                conversation_id,
+                &harness.active_session,
+                ctx,
+            )
+        });
+        let TurnPreparation::Pending(second_decision) = second else {
+            panic!("the second prompt waits");
+        };
+
+        let first_outcome =
+            app.update(|ctx| finish_turn_preparation(conversation_id, &first_decision, ctx));
+        assert!(!first_outcome.send);
+        assert!(app.read(|ctx| is_pending(conversation_id, ctx)));
+        let second_decision = second_decision.await;
+        assert!(matches!(second_decision, PromptDecision::Proceed(_)));
+        let second_outcome =
+            app.update(|ctx| finish_turn_preparation(conversation_id, &second_decision, ctx));
+        assert!(second_outcome.send);
+        let_background_work_settle(&mut app).await;
+        assert!(!app.read(|ctx| is_pending(conversation_id, ctx)));
+    });
+}
+
+#[test]
 fn before_the_registry_is_finalized_a_prompt_is_sent_on_the_same_call() {
     App::test((), |mut app| async move {
         let harness = hook_test_app(&mut app);
