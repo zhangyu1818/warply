@@ -50,19 +50,11 @@ runs:
       shell: bash
       run: |
         cd "${{ steps.repo-root.outputs.path }}"
-        if ${{ inputs.install_release_deps == 'true' }}; then
-          ./script/install_cargo_release_deps
+        if ${{ inputs.install_test_deps == 'true' }}; then
+          ./script/macos/install_test_deps
+        elif ${{ inputs.install_release_deps == 'true' }}; then
+          ./script/macos/install_build_deps
+          ./script/install_cargo_release_deps --no-build-deps
         else
-          ./script/install_cargo_build_deps
+          ./script/macos/install_build_deps
         fi
-
-
-    - name: Install test dependencies
-      if: ${{ inputs.install_test_deps == 'true' }}
-      shell: bash
-      run: |
-        brew install fish bash || true
-
-    - name: Install protoc
-      shell: bash
-      run: brew install protobuf
