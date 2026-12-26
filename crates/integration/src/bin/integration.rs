@@ -44,6 +44,8 @@ pub fn main() -> Result<()> {
         }
     }
 
+    warp::init_feature_flags();
+
     let tests = register_tests();
     let test_name = args
         .integration_test_name
@@ -54,7 +56,11 @@ pub fn main() -> Result<()> {
     let Some(builder) = tests.get(test_name).map(|func| func()) else {
         panic!("test not found for args: {:#?}", env::args());
     };
-    let driver = builder.build(test_name, true);
+    let mut driver = builder.build(test_name, true);
+    if !driver.check_should_run_or_cleanup() {
+        println!("Skipping integration test: {test_name}");
+        return Ok(());
+    }
 
     let home =
         std::env::var("HOME").expect("Should have a value for the HOME environment variable");
