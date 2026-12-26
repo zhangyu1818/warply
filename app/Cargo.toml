@@ -4,6 +4,7 @@ default-run = "warply"
 description = "The local-first terminal with ACP agent support"
 edition = "2024"
 autobins = false
+autoexamples = false
 name = "warp"
 version = "0.1.0"
 publish.workspace = true
@@ -12,10 +13,19 @@ license.workspace = true
 [lib]
 name = "warp"
 path = "src/lib.rs"
+# `cargo nextest` invokes `cargo test --no-run` without `--lib`, which compiles the non-test `warp`
+# library in parallel with the `warp` test harness whenever `doctest` is enabled. Disabling doctests
+# on the app crate avoids that ~10+ GB RSS duplicate compilation while library crates keep doctests.
+doctest = false
 
 [[bin]]
 name = "warply"
 path = "src/bin/oss.rs"
+test = false
+
+[[bin]]
+name = "generate_default_settings"
+path = "src/bin/generate_default_settings.rs"
 test = false
 
 [dependencies]
