@@ -1,11 +1,13 @@
 use std::collections::HashMap;
 
+use agent_client_protocol::Error;
 use agent_client_protocol::schema::{
     AvailableCommand, ConfigOptionUpdate, ContentBlock, ContentChunk, CurrentModeUpdate, Plan,
     PlanEntry, PlanEntryPriority, PlanEntryStatus, SessionConfigOption,
     SessionConfigOptionCategory, SessionConfigSelectGroup, SessionConfigSelectOption,
     SessionInfoUpdate, SessionUpdate, TextContent, ToolCall, ToolCallUpdate, ToolCallUpdateFields,
 };
+use serde_json::{Value, json};
 
 use super::AcpToolCall;
 use super::backend::adapter_args;
@@ -14,6 +16,7 @@ use super::events::AcpEvent;
 use super::mapping::map_session_update;
 use super::model::default_config_options_to_apply;
 use super::registry::AcpAgentLaunch;
+use super::turn_failure::{MAX_RENDERED_DATA_CHARS, classify_user_facing_turn_error};
 
 fn test_launch() -> AcpAgentLaunch {
     AcpAgentLaunch {
@@ -360,4 +363,88 @@ fn test_flatten_config_options_preserves_select_values() {
             .collect::<Vec<_>>(),
         vec![("medium", "Medium"), ("xhigh", "XHigh")]
     );
+}
+
+fn rpc_error(code: i32, message: &str, data: Option<Value>) -> Error {
+    let error = Error::new(code, message);
+    match data {
+        Some(data) => error.data(data),
+        None => error,
+    }
+}
+
+#[test]
+fn classify_user_facing_turn_error_handles_auth_and_usage_limit_variants() {
+    let auth_with_detail = rpc_error(
+        -32000,
+        "Authentication required",
+        Some(json!("expired token")),
+    );
+    let Some(message) = classify_user_facing_turn_error("codex", &auth_with_detail) else {
+        panic!("expected an authentication failure message");
+    };
+    assert_eq!(
+        message,
+        "Agent 'codex' authentication failed: Authentication required: expired token. Check or refresh the credentials or API key configured for this agent."
+    );
+
+    let auth_empty = rpc_error(-32000, " ", None);
+    let Some(message) = classify_user_facing_turn_error("claude", &auth_empty) else {
+        panic!("expected an authentication failure message");
+    };
+    assert_eq!(
+        message,
+        "Agent 'claude' authentication failed. Check or refresh the credentials or API key configured for this agent."
+    );
+
+    let no_reset = rpc_error(
+        -32603,
+        "Internal error: API Error: 400 You have reached your specified workspace API usage limits.",
+        Some(json!({ "errorKind": "unknown" })),
+    );
+    let Some(message) = classify_user_facing_turn_error("claude", &no_reset) else {
+        panic!("expected a usage limit message");
+    };
+    assert_eq!(
+        message,
+        "Provider API usage limit reached for agent 'claude': You have reached your specified workspace API usage limits. Check your provider workspace billing and usage limits."
+    );
+
+    let in_data = rpc_error(
+        -32603,
+        "Internal error",
+        Some(json!(
+            "API Error: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-02-01 at 00:00 UTC."
+        )),
+    );
+    let Some(message) = classify_user_facing_turn_error("claude", &in_data) else {
+        panic!("expected a usage limit message");
+    };
+    assert!(message.contains("2027-02-01 at 00:00 UTC"), "{message}");
+    assert!(!message.contains("API Error: 400"), "{message}");
+
+    let unrecognized = rpc_error(-32603, "Internal error: model overloaded", None);
+    assert!(classify_user_facing_turn_error("claude", &unrecognized).is_none());
+    let transport = agent_client_protocol::util::internal_error("transport closed");
+    assert!(classify_user_facing_turn_error("claude", &transport).is_none());
+}
+
+#[test]
+fn overlong_anthropic_usage_limit_payload_is_truncated_to_bound() {
+    let padding = "x".repeat(MAX_RENDERED_DATA_CHARS + 250);
+    let overlong = format!(
+        "API Error: 400 You have reached your specified workspace API usage limits. {padding}"
+    );
+    let error = rpc_error(-32603, "Internal error", Some(json!(overlong)));
+    let Some(message) = classify_user_facing_turn_error("claude", &error) else {
+        panic!("expected a usage limit message");
+    };
+    let expected_prefix = "Provider API usage limit reached for agent 'claude': ";
+    let expected_suffix = ". Check your provider workspace billing and usage limits.";
+    let detail = message
+        .strip_prefix(expected_prefix)
+        .and_then(|rest| rest.strip_suffix(expected_suffix))
+        .expect("expected usage-limit wrapper around truncated detail");
+    assert!(detail.ends_with('…'), "{detail}");
+    assert_eq!(detail.chars().count(), MAX_RENDERED_DATA_CHARS + 1);
 }
