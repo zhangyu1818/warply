@@ -42,6 +42,7 @@ use super::events::AcpEvent;
 use super::mapping::{chunk_text, map_session_update, session_update_label};
 use super::pi;
 use super::registry::{AcpAgentLaunch, AcpRegistryModel};
+use super::turn_failure;
 use super::{
     AcpCommands, AcpPermissionRequest, AcpPermissionSelection, AcpPlan, AcpSessionInfo,
     AcpSessionState, AcpTerminalTrace,
@@ -960,6 +961,7 @@ async fn run_conversation_session(
     let agent = AcpAgent::from_args(adapter_args(&launch, adapter_path_env.as_deref()))?;
     log::info!("ACP: adapter process configured command={}", command_line,);
     let is_pi = launch.agent_id == pi::AGENT_ID;
+    let agent_display_name = launch.display_name.clone();
     let startup_notice = Arc::new(Mutex::new(StartupNotice::default()));
     let event_target = Arc::new(Mutex::new(first_prompt.target.clone()));
     let active_prompt_target = Arc::new(Mutex::new(Some(first_prompt.target.clone())));
@@ -1304,12 +1306,20 @@ async fn run_conversation_session(
                     Ok(response) => response,
                     Err(err) => {
                         *active_prompt_target.lock().await = None;
+                        let message = match turn_failure::classify_user_facing_turn_error(
+                            &agent_display_name,
+                            &err,
+                        ) {
+                            Some(message) => {
+                                log::warn!("ACP: turn failed with a user-facing error: {err}");
+                                message
+                            }
+                            None => err.to_string(),
+                        };
                         publish_runtime_event(
                             &events,
                             &prompt.target,
-                            AcpEvent::Failed {
-                                message: err.to_string(),
-                            },
+                            AcpEvent::Failed { message },
                         );
                         return Ok(());
                     }
@@ -2498,5 +2508,152 @@ for line_in in sys.stdin:
             .await,
             vec!["model output"]
         );
+    }
+
+    async fn run_fake_acp_failed_turn(display_name: &str, error: serde_json::Value) -> Vec<String> {
+        use agent_client_protocol::schema::TextContent;
+        use std::time::Duration;
+
+        let temp = tempfile::TempDir::new().unwrap();
+        let script_path = temp.path().join("fake_acp.py");
+        let error = serde_json::to_string(&error).unwrap();
+        std::fs::write(
+            &script_path,
+            format!(
+                r#"import json
+import sys
+
+session_id = "session-1"
+error = json.loads({error:?})
+
+def line(message):
+    return json.dumps(message, separators=(",", ":")) + "\n"
+
+def respond(message_id, result):
+    return {{"jsonrpc": "2.0", "id": message_id, "result": result}}
+
+for line_in in sys.stdin:
+    message = json.loads(line_in)
+    method = message.get("method")
+    if "id" not in message:
+        continue
+    if method == "initialize":
+        out = line(respond(message["id"], {{"protocolVersion": 1, "agentCapabilities": {{}}}}))
+    elif method == "session/new":
+        out = line(respond(message["id"], {{"sessionId": session_id}}))
+    elif method == "session/prompt":
+        out = line({{"jsonrpc": "2.0", "id": message["id"], "error": error}})
+    else:
+        out = line(respond(message["id"], {{}}))
+    sys.stdout.write(out)
+    sys.stdout.flush()
+"#
+            ),
+        )
+        .unwrap();
+
+        let launch = AcpAgentLaunch {
+            agent_id: "fake-agent".to_string(),
+            display_name: display_name.to_string(),
+            command_line: vec![
+                "/usr/bin/env".to_string(),
+                "python3".to_string(),
+                script_path.to_string_lossy().to_string(),
+            ],
+            env: vec![],
+            install_command: "python3".to_string(),
+        };
+        let (events_tx, mut events_rx) = mpsc::unbounded();
+        let (prompt_tx, prompt_rx) = mpsc::unbounded();
+        let (_cancel_tx, cancel_rx) = mpsc::unbounded();
+        prompt_tx
+            .unbounded_send(AcpPromptCommand {
+                display_prompt: "prompt".to_string(),
+                content_blocks: vec![ContentBlock::Text(TextContent::new("prompt"))],
+                cwd: temp.path().to_path_buf(),
+                target: AcpRunTarget {
+                    conversation_id: AIConversationId::new(),
+                    response_stream_id: ResponseStreamId::new(),
+                    terminal_view_id: EntityId::new(),
+                    model_id: LLMId::from("fake-model"),
+                    display_name: "Fake Model".to_string(),
+                },
+                cancel_rx,
+            })
+            .unwrap();
+        drop(prompt_tx);
+
+        tokio::time::timeout(
+            Duration::from_secs(5),
+            run_conversation_session(
+                launch,
+                HashMap::new(),
+                prompt_rx,
+                events_tx,
+                std::future::ready(None),
+            ),
+        )
+        .await
+        .unwrap()
+        .unwrap();
+
+        let mut failures = Vec::new();
+        while let Some(event) = events_rx.next().await {
+            if let AcpRuntimeEvent::Event {
+                event: AcpEvent::Failed { message },
+                ..
+            } = event
+            {
+                failures.push(message);
+            }
+        }
+        failures
+    }
+
+    #[tokio::test]
+    async fn acp_turn_anthropic_usage_limit_is_not_reported_as_internal_error() {
+        let usage_limit = serde_json::json!({
+            "code": -32603,
+            "message": "Internal error: API Error: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.",
+            "data": { "errorKind": "unknown" },
+        });
+        let failures = run_fake_acp_failed_turn("claude", usage_limit).await;
+        assert_eq!(failures.len(), 1, "{failures:?}");
+        let message = &failures[0];
+        assert!(message.contains("claude"), "{message}");
+        assert!(message.contains("2027-01-01 at 00:00 UTC"), "{message}");
+        assert!(message.contains("billing and usage limits"), "{message}");
+        assert!(!message.contains("Internal error:"), "{message}");
+        assert!(!message.contains("errorKind"), "{message}");
+    }
+
+    #[tokio::test]
+    async fn acp_turn_codex_usage_limit_is_not_reported_as_internal_error() {
+        let usage_limit = serde_json::json!({
+            "code": -32603,
+            "message": "Internal error",
+            "data": { "codexErrorInfo": "usageLimitExceeded" },
+        });
+        let failures = run_fake_acp_failed_turn("codex", usage_limit).await;
+        assert_eq!(failures.len(), 1, "{failures:?}");
+        let message = &failures[0];
+        assert!(message.contains("codex"), "{message}");
+        assert!(message.contains("billing and usage limits"), "{message}");
+        assert!(!message.contains("codexErrorInfo"), "{message}");
+    }
+
+    #[tokio::test]
+    async fn acp_turn_auth_required_is_not_reported_as_internal_error() {
+        let auth_error = serde_json::json!({
+            "code": -32000,
+            "message": "Authentication required",
+        });
+        let failures = run_fake_acp_failed_turn("claude", auth_error).await;
+        assert_eq!(failures.len(), 1, "{failures:?}");
+        let message = &failures[0];
+        assert!(message.contains("claude"), "{message}");
+        assert!(message.contains("Authentication required"), "{message}");
+        assert!(message.contains("credentials or API key"), "{message}");
+        assert!(!message.contains("internal error"), "{message}");
     }
 }

@@ -7,6 +7,7 @@ mod permission;
 mod pi;
 pub mod registry;
 mod thread;
+mod turn_failure;
 
 pub use permission::*;
 pub use thread::*;
